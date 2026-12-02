@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, headline } from "../brand/tokens";
 import { ramp, timecode } from "../lib/anim";
+import { Sfx } from "./Sfx";
 
 /**
  * Film slate (clapperboard). The clapper claps shut at `clapAt` seconds.
@@ -13,7 +14,9 @@ export const Slate: React.FC<{
   clapAt?: number;
   note?: string;
   style?: React.CSSProperties;
-}> = ({ text, timecodeSec, clapAt = 0.3, note, style }) => {
+  /** Play the clap sound (off when the parent schedules its own claps). */
+  sound?: boolean;
+}> = ({ text, timecodeSec, clapAt = 0.3, note, style, sound = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const angle = ramp(frame, [Math.round((clapAt - 0.25) * fps), Math.round(clapAt * fps)], [-28, 0], Easing.in(Easing.cubic));
@@ -22,6 +25,7 @@ export const Slate: React.FC<{
   const stripes = Array.from({ length: 7 }, (_, i) => i);
   return (
     <div style={{ position: "absolute", width: W, ...style }}>
+      {sound ? <Sfx name="clap" at={clapAt} volume={0.55} /> : null}
       <svg viewBox="0 0 300 250" width={W} height={250} style={{ overflow: "visible", display: "block" }}>
         {/* clapper stick */}
         <g transform={`rotate(${angle} 8 66)`}>

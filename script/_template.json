@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0
+    "engine": "chatterbox",
+    "pick": "default",
+    "style": {
+      "exaggeration": 0.6,
+      "cfg": 0.4,
+      "temperature": 0.8,
+      "seed": 7
+    }
   },
   "timing": {
     "leadInSec": 0.25,

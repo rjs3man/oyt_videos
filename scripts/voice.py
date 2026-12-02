@@ -1,51 +1,121 @@
-"""Narration for a take with Kokoro (local TTS, Apache 2.0).
+"""Narration for a take, voiced locally.
 
 Usage:
-  .venv/bin/python scripts/voice.py [take-id] [--all-voices]
+  .venv-chatterbox/bin/python scripts/voice.py [take-id]     (voice.engine = "chatterbox", the default)
+  .venv/bin/python scripts/voice.py [take-id] [--all-voices]  (voice.engine = "kokoro")
+
+Engines (both free, open source, run on this machine):
+  chatterbox  Resemble AI Chatterbox (MIT). Expressive, human-sounding. Built-in default voice.
+              Style knobs in voice.style (and per scene in scene.voiceStyle):
+              exaggeration (0.25 flat … 1.0 very animated), cfg (lower = more relaxed pacing), temperature, seed.
+  kokoro      Kokoro-82M (Apache 2.0). Fast and clean, but flatter. Voices in voice.candidates / voice.pick.
 
 Reads script/<id>.json and writes:
-  public/voice/<id>.wav          narration with the picked voice (script.voice.pick)
+  public/voice/<id>.wav          narration, loudness-normalised
   public/voice/<id>.timing.json  the script plus each scene's start and length, measured from the audio
-  out/voices/<id>.<voice>.wav    one file per candidate voice, with --all-voices (for comparing)
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from kokoro import KPipeline
 
-SR = 24000  # Kokoro's output sample rate
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def trim(audio: np.ndarray, threshold: float = 0.01) -> np.ndarray:
-    """Cut silence Kokoro leaves at both ends, keeping 40 ms of air."""
+def trim(audio: np.ndarray, sr: int, threshold: float = 0.012) -> np.ndarray:
+    """Cut the silence the engine leaves at both ends, keeping a little air."""
     loud = np.where(np.abs(audio) > threshold)[0]
     if len(loud) == 0:
         return audio
-    pad = int(0.04 * SR)
-    return audio[max(0, loud[0] - pad) : min(len(audio), loud[-1] + pad)]
+    return audio[max(0, loud[0] - int(0.05 * sr)) : min(len(audio), loud[-1] + int(0.08 * sr))]
 
 
-def speak(pipeline: KPipeline, text: str, voice: str, speed: float) -> np.ndarray:
-    parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipeline(text, voice=voice, speed=speed)]
-    return trim(np.concatenate(parts))
+WHISPER = ROOT / ".whisper" / "build" / "bin" / "whisper-cli"
+WHISPER_MODEL = ROOT / ".whisper" / "ggml-medium.en.bin"
+HOMOPHONES = {"buy": "by", "bye": "by", "30": "thirty", "60": "sixty", "ok": "okay"}
 
 
-def build(script: dict, pipeline: KPipeline, voice: str):
+def words(text: str) -> list[str]:
+    import re
+    text = re.sub(r"\bah,? ?choo\b", "achoo", text.lower())
+    text = re.sub(r"own ?your ?take ?(\.|dot) ?com", "own your take dot com", text)
+    return [HOMOPHONES.get(w, w) for w in re.findall(r"[a-z0-9']+", text)]
+
+
+# Whisper drops small words even when they're spoken; only check words that carry meaning.
+FILLER = {"a", "an", "the", "and", "then", "so", "it", "to", "at", "of", "in", "on", "or", "um", "oh", "yep", "now", "just"}
+
+
+def missing_words(audio: np.ndarray, sr: int, text: str) -> list[str] | None:
+    """Words of `text` that whisper.cpp doesn't hear in `audio` (None if whisper isn't installed)."""
+    if not (WHISPER.exists() and WHISPER_MODEL.exists()):
+        return None
+    tmp = ROOT / ".whisper" / "check.wav"
+    sf.write(tmp, audio, sr)
+    wav16 = ROOT / ".whisper" / "check16.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(wav16)], check=True)
+    heard = subprocess.run([str(WHISPER), "-m", str(WHISPER_MODEL), "-f", str(wav16), "-nt", "-np"], capture_output=True, text=True).stdout
+    got = set(words(heard))
+    return [w for w in words(text) if w not in got and w not in FILLER]
+
+
+def chatterbox_engine(voice_cfg: dict):
+    import torch
+    from chatterbox.tts import ChatterboxTTS
+
+    torch.set_num_threads(os.cpu_count() or 4)
+    model = ChatterboxTTS.from_pretrained(device="cpu")
+
+    def speak(text: str, scene: dict, _voice: str) -> np.ndarray:
+        style = {"exaggeration": 0.6, "cfg": 0.4, "temperature": 0.8, "seed": 7, **voice_cfg.get("style", {}), **scene.get("voiceStyle", {})}
+        # Expressive voices sometimes slur or skip a word. Let whisper listen, and re-voice (new seed) until it's clean.
+        best, best_missing = None, None
+        for attempt in range(int(voice_cfg.get("maxTries", 4))):
+            torch.manual_seed(int(style["seed"]) + attempt)
+            wav = model.generate(text, exaggeration=style["exaggeration"], cfg_weight=style["cfg"], temperature=style["temperature"])
+            audio = trim(wav.squeeze(0).numpy().astype(np.float32), model.sr)
+            missing = missing_words(audio, model.sr, text)
+            if missing is None:
+                return audio
+            if best is None or len(missing) < len(best_missing):
+                best, best_missing = audio, missing
+            if not missing:
+                break
+            print(f"    {scene['id']}: try {attempt + 1} missed {missing}, re-voicing")
+        if best_missing:
+            print(f"    {scene['id']}: WARNING still not heard: {best_missing}")
+        return best
+
+    return speak, model.sr
+
+
+def kokoro_engine(voice_cfg: dict):
+    from kokoro import KPipeline
+
+    pipeline = KPipeline(lang_code=voice_cfg.get("lang", "a"), repo_id="hexgrad/Kokoro-82M")
+    sr = 24000
+
+    def speak(text: str, _scene: dict, voice: str) -> np.ndarray:
+        parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipeline(text, voice=voice, speed=voice_cfg.get("speed", 1.0))]
+        return trim(np.concatenate(parts), sr)
+
+    return speak, sr
+
+
+def build(script: dict, speak, sr: int, voice: str):
     t = script["timing"]
-    speed = script["voice"].get("speed", 1.0)
     chunks, scenes, cursor = [], [], 0.0
     for scene in script["scenes"]:
-        speech = speak(pipeline, scene["narration"], voice, speed)
-        speech_sec = len(speech) / SR
+        speech = speak(scene["narration"], scene, voice)
+        speech_sec = len(speech) / sr
         lead, tail = t["leadInSec"], t["tailSec"] + scene.get("holdSec", 0.0)
         length = max(t["minSceneSec"], lead + speech_sec + tail)
         silence_after = length - lead - speech_sec
-        chunks += [np.zeros(int(lead * SR), np.float32), speech, np.zeros(int(silence_after * SR), np.float32)]
+        chunks += [np.zeros(int(lead * sr), np.float32), speech, np.zeros(int(round(silence_after * sr)), np.float32)]
         scenes.append({**scene, "startSec": round(cursor, 3), "durationSec": round(length, 3),
                        "speechStartSec": round(cursor + lead, 3), "speechSec": round(speech_sec, 3)})
         cursor += length
@@ -56,26 +126,28 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     take_id = args[0] if args else "take-01"
     script = json.loads((ROOT / "script" / f"{take_id}.json").read_text())
-    pipeline = KPipeline(lang_code=script["voice"].get("lang", "a"), repo_id="hexgrad/Kokoro-82M")
+    voice_cfg = script["voice"]
+    engine = voice_cfg.get("engine", "chatterbox")
+    speak, sr = chatterbox_engine(voice_cfg) if engine == "chatterbox" else kokoro_engine(voice_cfg)
     out = ROOT / "public" / "voice"
     out.mkdir(parents=True, exist_ok=True)
 
-    pick = script["voice"]["pick"]
-    voices = script["voice"]["candidates"] if "--all-voices" in sys.argv else [pick]
+    pick = voice_cfg.get("pick", "default")
+    voices = voice_cfg.get("candidates", [pick]) if "--all-voices" in sys.argv else [pick]
     for voice in voices:
-        audio, scenes, total = build(script, pipeline, voice)
+        audio, scenes, total = build(script, speak, sr, voice)
         if "--all-voices" in sys.argv:
             (ROOT / "out" / "voices").mkdir(parents=True, exist_ok=True)
-            sf.write(ROOT / "out" / "voices" / f"{take_id}.{voice}.wav", audio, SR)
-        print(f"{voice}: {total:.2f}s")
+            sf.write(ROOT / "out" / "voices" / f"{take_id}.{voice}.wav", audio, sr)
+        print(f"{engine}/{voice}: {total:.2f}s")
         if voice == pick:
             # Loudness-normalise for phones and social feeds (-16 LUFS, peaks under -1.5 dB).
             raw = out / f"{take_id}.raw.wav"
-            sf.write(raw, audio, SR)
+            sf.write(raw, audio, sr)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-                            "-ar", str(SR), str(out / f"{take_id}.wav")], check=True)
+                            "-ar", str(sr), str(out / f"{take_id}.wav")], check=True)
             raw.unlink()
-            timing = {**script, "voice": {**script["voice"], "used": pick}, "durationSec": round(total, 3), "scenes": scenes}
+            timing = {**script, "voice": {**voice_cfg, "engine": engine, "used": pick}, "durationSec": round(total, 3), "scenes": scenes}
             (out / f"{take_id}.timing.json").write_text(json.dumps(timing, indent=2, ensure_ascii=False) + "\n")
             for s in scenes:
                 print(f"  {s['id']:<12} {s['startSec']:6.2f}s  +{s['durationSec']:.2f}s  (speech {s['speechSec']:.2f}s)")

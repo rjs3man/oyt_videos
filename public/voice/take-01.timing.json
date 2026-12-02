@@ -7,14 +7,15 @@
     "fps": 30
   },
   "voice": {
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0,
-    "used": "af_heart"
+    "engine": "chatterbox",
+    "pick": "default",
+    "style": {
+      "exaggeration": 0.6,
+      "cfg": 0.4,
+      "temperature": 0.8,
+      "seed": 7
+    },
+    "used": "default"
   },
   "timing": {
     "leadInSec": 0.25,
@@ -30,12 +31,12 @@
       "slate": "TAKE 01",
       "prepSec": 30,
       "window": "day",
-      "narration": "Your one-way video interview. The question appears. Thirty seconds to prep.",
+      "narration": "So you've got a one-way video interview. The question pops up, and you get thirty seconds to prep.",
       "question": "Tell us about a time you solved a hard problem.",
       "startSec": 0.0,
-      "durationSec": 4.967,
+      "durationSec": 5.309,
       "speechStartSec": 0.25,
-      "speechSec": 4.367
+      "speechSec": 4.709
     },
     {
       "id": "s2-freeze",
@@ -45,11 +46,15 @@
       "answerSec": 60,
       "window": "day",
       "holdSec": 0.9,
-      "narration": "The red light comes on, and your mind goes blank.",
-      "startSec": 4.967,
-      "durationSec": 4.055,
-      "speechStartSec": 5.217,
-      "speechSec": 2.555
+      "narration": "Then the red light comes on. And your mind? Totally blank.",
+      "voiceStyle": {
+        "exaggeration": 0.65,
+        "seed": 21
+      },
+      "startSec": 5.309,
+      "durationSec": 4.134,
+      "speechStartSec": 5.559,
+      "speechSec": 2.634
     },
     {
       "id": "s3-wrap",
@@ -58,22 +63,25 @@
       "slate": "TAKE 01",
       "stamp": "THAT'S A WRAP",
       "window": "day",
-      "narration": "The timer keeps running. That was your one take.",
-      "startSec": 9.022,
-      "durationSec": 3.027,
-      "speechStartSec": 9.272,
-      "speechSec": 2.427
+      "narration": "The timer keeps going. And yep, that was your one take.",
+      "voiceStyle": {
+        "exaggeration": 0.5
+      },
+      "startSec": 9.442,
+      "durationSec": 3.536,
+      "speechStartSec": 9.692,
+      "speechSec": 2.936
     },
     {
       "id": "s4-rewind",
       "type": "rewind",
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
-      "narration": "Now rewind. Rehearse it first, with Own Your Take.",
-      "startSec": 12.049,
-      "durationSec": 3.378,
-      "speechStartSec": 12.299,
-      "speechSec": 2.778
+      "narration": "Okay, rewind. What if you'd rehearsed it first, with Own Your Take?",
+      "startSec": 12.979,
+      "durationSec": 4.085,
+      "speechStartSec": 13.229,
+      "speechSec": 3.485
     },
     {
       "id": "s5-practice",
@@ -97,11 +105,11 @@
         "Time use"
       ],
       "window": "night",
-      "narration": "Record it. Watch it back. Fix it. Go again.",
-      "startSec": 15.427,
-      "durationSec": 3.108,
-      "speechStartSec": 15.677,
-      "speechSec": 2.508
+      "narration": "Record it. Watch it back. Fix one thing. Go again.",
+      "startSec": 17.063,
+      "durationSec": 3.205,
+      "speechStartSec": 17.313,
+      "speechSec": 2.605
     },
     {
       "id": "s6-real",
@@ -111,11 +119,11 @@
       "slateNote": "the real one",
       "lockLine": "Your recording. Your call.",
       "window": "day",
-      "narration": "So the real take isn't your first. And every recording stays yours.",
-      "startSec": 18.535,
-      "durationSec": 4.381,
-      "speechStartSec": 18.785,
-      "speechSec": 3.781
+      "narration": "So the real take isn't your first. And every recording? Still yours.",
+      "startSec": 20.268,
+      "durationSec": 4.604,
+      "speechStartSec": 20.518,
+      "speechSec": 4.004
     },
     {
       "id": "s7-end",
@@ -125,12 +133,12 @@
       "url": "ownyourtake.com",
       "note": "Free to start.",
       "narration": "Try a free take at Own Your Take dot com.",
-      "holdSec": 1.1,
-      "startSec": 22.916,
-      "durationSec": 3.766,
-      "speechStartSec": 23.166,
-      "speechSec": 2.066
+      "holdSec": 0.9,
+      "startSec": 24.872,
+      "durationSec": 4.02,
+      "speechStartSec": 25.122,
+      "speechSec": 2.52
     }
   ],
-  "durationSec": 26.682
+  "durationSec": 28.892
 }

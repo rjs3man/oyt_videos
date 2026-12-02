@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0
+    "engine": "chatterbox",
+    "pick": "default",
+    "style": {
+      "exaggeration": 0.6,
+      "cfg": 0.4,
+      "temperature": 0.8,
+      "seed": 7
+    }
   },
   "timing": {
     "leadInSec": 0.25,
@@ -44,7 +45,7 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "In a one-way video interview, nobody nods back. It's just you and a lens."
+      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you... and a lens."
     },
     {
       "id": "s2-weird",
@@ -66,7 +67,7 @@
       },
       "lens": true,
       "bubble": "tumbleweed",
-      "narration": "Talking to a tiny dot feels strange the first time."
+      "narration": "And talking to a tiny dot? Super strange the first time."
     },
     {
       "id": "s3-practice",
@@ -128,7 +129,7 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 1.1,
+      "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com."
     }
   ]

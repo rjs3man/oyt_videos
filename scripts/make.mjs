@@ -1,11 +1,11 @@
 // One command from script JSON to finished files:
-//   node scripts/make.mjs [take-id]      (or: npm run make -- take-01)
-// 1. Kokoro narration + scene timing   -> public/voice/<id>.wav, <id>.timing.json
+//   node scripts/make.mjs [take-id] [--render-only]      (or: npm run make -- take-01)
+// 1. Narration (Chatterbox or Kokoro) + scene timing   -> public/voice/<id>.wav, <id>.timing.json
 // 2. whisper.cpp word captions         -> public/captions/<id>.json
-// 3. Remotion render                   -> out/<id>.mp4
+// 3. Remotion render (+ audio limiter) -> out/<id>.mp4
 // 4. Thumbnail still (script.thumbnailSec) -> out/<id>-still.png
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 
 const id = process.argv[2] ?? "take-01";
 const script = JSON.parse(readFileSync(`script/${id}.json`, "utf8"));
@@ -22,9 +22,16 @@ const browser =
 const browserArgs = browser ? [`--browser-executable=${browser}`] : [];
 const props = [`--props=${JSON.stringify({ id, timing: null, captions: null })}`];
 
-run(".venv/bin/python", ["scripts/voice.py", id]);
-run("node", ["scripts/captions.mjs", id]);
-run("npx", ["remotion", "render", "Take", `out/${id}.mp4`, ...props, ...browserArgs, "--log=error"]);
+// --render-only: keep the existing voice and captions (after a visual-only change).
+if (!process.argv.includes("--render-only")) {
+  const engine = script.voice?.engine ?? "chatterbox";
+  run(engine === "kokoro" ? ".venv/bin/python" : ".venv-chatterbox/bin/python", ["scripts/voice.py", id]);
+  run("node", ["scripts/captions.mjs", id]);
+}
+run("npx", ["remotion", "render", "Take", `out/${id}.raw.mp4`, ...props, ...browserArgs, "--log=error"]);
+// Final audio limiter: voice + music + effects never peak above -1 dB. Video is copied untouched.
+run("ffmpeg", ["-y", "-loglevel", "error", "-i", `out/${id}.raw.mp4`, "-c:v", "copy", "-af", "alimiter=limit=0.89:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", `out/${id}.mp4`]);
+rmSync(`out/${id}.raw.mp4`);
 const frame = Math.round((script.thumbnailSec ?? 2) * fps);
 run("npx", ["remotion", "still", "Take", `out/${id}-still.png`, `--frame=${frame}`, ...props, ...browserArgs, "--log=error"]);
 console.log(`\nDone: out/${id}.mp4 and out/${id}-still.png`);

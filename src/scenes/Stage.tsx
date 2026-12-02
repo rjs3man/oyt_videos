@@ -10,6 +10,7 @@ import { RecLight } from "../components/RecLight";
 import { Slate } from "../components/Slate";
 import { AnswerTimer, PrepRing } from "../components/Timer";
 import { WebcamFrame } from "../components/WebcamFrame";
+import { Sfx } from "../components/Sfx";
 
 const FRAME_LEFT = 81;
 const FRAME_TOP = 600;
@@ -87,6 +88,13 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
           <LockBadge text={scene.badge} style={{ position: "relative", scale: String(badgeP) }} />
         </div>
       ) : null}
+      {scene.bubble ? <Sfx name="pop" at={scene.bubble === "ramble" || scene.bubble === "bullets" ? 0.15 : 0.6} volume={0.3} /> : null}
+      {scene.card ? <Sfx name="flip" at={1.0} volume={0.4} /> : null}
+      {ch.ice === "form" ? <Sfx name="ice" at={sp1 - 0.25} volume={0.6} /> : null}
+      {ch.pose === "sneeze" ? <Sfx name="boing" at={sp0 + 0.2 + 0.6 * (sp1 - sp0)} volume={0.35} /> : null}
+      {scene.stamp ? <Sfx name="stamp" at={Math.max(0.6, D * 0.72)} volume={0.6} /> : null}
+      {scene.rec === "stop" ? <Sfx name="ding" at={D * 0.72 - 0.1} volume={0.3} /> : null}
+      {scene.badge ? <Sfx name="pop" at={sp0 + (sp1 - sp0) * 0.5} volume={0.3} /> : null}
     </AbsoluteFill>
   );
 };
@@ -202,6 +210,11 @@ export const Choice: React.FC<SceneProps> = ({ scene }) => {
           <LockBadge text={scene.badge} style={{ position: "relative", scale: String(pop(frame, fps, tapAt + 0.2)) }} />
         </div>
       ) : null}
+      {options.map((_, i) => (
+        <Sfx key={i} name="pop" at={0.2 + i * 0.15} volume={0.25} />
+      ))}
+      <Sfx name="tick" at={tapAt} volume={0.5} />
+      {scene.badge ? <Sfx name="pop" at={tapAt + 0.2} volume={0.3} /> : null}
     </AbsoluteFill>
   );
 };

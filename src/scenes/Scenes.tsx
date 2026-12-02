@@ -10,6 +10,7 @@ import { RecLight } from "../components/RecLight";
 import { Slate } from "../components/Slate";
 import { AnswerTimer, PrepRing } from "../components/Timer";
 import { WebcamFrame } from "../components/WebcamFrame";
+import { Sfx } from "../components/Sfx";
 import { Choice, Stage } from "./Stage";
 
 // Stage layout (1080×1920). Headline 236–~520, stage 600–1290, captions 1340–1520.
@@ -58,6 +59,9 @@ const Question: React.FC<SceneProps> = ({ scene }) => {
       </div>
       {ringIn > 0.01 ? <PrepRing remaining={remaining} total={prep} style={{ ...TIMER_POS, top: 500, scale: String(ringIn) }} /> : null}
       <Slate text={scene.slate ?? "TAKE 01"} timecodeSec={s} clapAt={0.4} style={{ ...SLATE_POS, scale: String(pop(frame, fps, 0)) }} />
+      <Sfx name="pop" at={1.2} volume={0.35} />
+      <Sfx name="flip" at={1.8} volume={0.4} />
+      <Sfx name="pop" at={2.5} volume={0.3} />
     </AbsoluteFill>
   );
 };
@@ -79,6 +83,9 @@ const Freeze: React.FC<SceneProps> = ({ scene }) => {
       />
       <RecLight on style={REC_POS} />
       <AnswerTimer elapsed={s} limit={scene.answerSec ?? 60} style={TIMER_POS} />
+      <Sfx name="beep" at={0.05} volume={0.25} />
+      <Sfx name="pop" at={0.9} volume={0.3} />
+      <Sfx name="ice" at={sp1 - 0.25} volume={0.6} />
     </AbsoluteFill>
   );
 };
@@ -109,6 +116,8 @@ const Wrap: React.FC<SceneProps> = ({ scene }) => {
           <Stamp text={scene.stamp ?? "THAT'S A WRAP"} p={Math.min(1, stamp)} style={{ position: "relative" }} />
         </Centered>
       ) : null}
+      <Sfx name="ding" at={1.3} volume={0.3} />
+      <Sfx name="stamp" at={1.8} volume={0.6} />
     </AbsoluteFill>
   );
 };
@@ -155,6 +164,8 @@ const Rewind: React.FC<SceneProps> = ({ scene }) => {
       ) : (
         <Chip text="PRACTICE" filled={false} style={{ right: 60, top: 1180, scale: String(Math.min(1, (s - practiceAt) * 8 + 0.4)) }} />
       )}
+      <Sfx name="rewind" at={0} volume={0.4} />
+      <Sfx name="pop" at={practiceAt} volume={0.3} />
     </AbsoluteFill>
   );
 };
@@ -179,7 +190,13 @@ const Practice: React.FC<SceneProps> = ({ scene }) => {
         character={{ mood: k > 0.5 ? "calm" : "tense", tension: lerp(0.8, 0.05, k), pose, talking: pose === "talk" }}
       />
       <RecLight on style={{ left: 214, top: 1030 }} />
-      <Slate text={takes[i]} timecodeSec={s} clapAt={i * per + 0.12} style={{ ...SLATE_POS, left: 40, top: 500, scale: "0.82" }} />
+      <Slate text={takes[i]} timecodeSec={s} clapAt={i * per + 0.12} sound={false} style={{ ...SLATE_POS, left: 40, top: 500, scale: "0.82" }} />
+      {takes.map((_, k) => (
+        <Sfx key={`c${k}`} name="clap" at={k * per + 0.12} volume={0.35} />
+      ))}
+      {(scene.checklist ?? []).map((_, k, all) => (
+        <Sfx key={`t${k}`} name="tick" at={0.25 + (k / all.length) * (D - 0.6) + 0.05} volume={0.35} />
+      ))}
       <ReviewPanel
         progress={(s % per) / per}
         rate={scene.playbackRate ?? "1.5×"}
@@ -213,6 +230,7 @@ const Real: React.FC<SceneProps> = ({ scene }) => {
           <LockBadge text={scene.lockLine} style={{ position: "relative", scale: String(lock) }} />
         </Centered>
       ) : null}
+      {scene.lockLine ? <Sfx name="pop" at={lockAt} volume={0.3} /> : null}
     </AbsoluteFill>
   );
 };

@@ -7,20 +7,21 @@
     "fps": 30
   },
   "voice": {
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0
+    "engine": "chatterbox",
+    "pick": "default",
+    "style": {
+      "exaggeration": 0.6,
+      "cfg": 0.4,
+      "temperature": 0.8,
+      "seed": 7
+    }
   },
   "timing": {
     "leadInSec": 0.25,
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 4.85,
+  "thumbnailSec": 5.3,
   "scenes": [
     {
       "id": "s1-great",
@@ -40,7 +41,7 @@
         "to": 9,
         "limit": 60
       },
-      "narration": "Practice take one. Honestly? Going great."
+      "narration": "Practice take one. And honestly? It's going great."
     },
     {
       "id": "s2-sneeze",
@@ -60,7 +61,10 @@
         "limit": 60
       },
       "holdSec": 0.5,
-      "narration": "Then, right in the middle, a sneeze."
+      "narration": "And then, right in the middle... achoo!",
+      "voiceStyle": {
+        "exaggeration": 0.85
+      }
     },
     {
       "id": "s3-who",
@@ -74,7 +78,10 @@
       },
       "rec": false,
       "bubble": "question",
-      "narration": "So who gets to see that take?"
+      "narration": "So, um... who gets to see that one?",
+      "voiceStyle": {
+        "exaggeration": 0.7
+      }
     },
     {
       "id": "s4-choice",
@@ -86,7 +93,7 @@
       ],
       "pick": 0,
       "badge": "Your recording. Your call.",
-      "narration": "You decide. Keep it in your browser, or save it encrypted to your account."
+      "narration": "You do. Keep it in your browser, or save it encrypted to your account. Your call."
     },
     {
       "id": "s5-practice",
@@ -111,7 +118,7 @@
         "Impact"
       ],
       "window": "night",
-      "narration": "Bloopers are what practice is for. Laugh, fix it, go again."
+      "narration": "Bloopers are what practice is for. Laugh it off, fix it, go again."
     },
     {
       "id": "s6-real",
@@ -132,7 +139,7 @@
         "to": 18,
         "limit": 60
       },
-      "narration": "So by the real take, it all feels familiar."
+      "narration": "So by the real one, it all feels familiar."
     },
     {
       "id": "s7-end",
@@ -141,7 +148,7 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 1.1,
+      "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com."
     }
   ]

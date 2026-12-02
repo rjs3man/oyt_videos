@@ -1,7 +1,7 @@
 // Word-timed captions for a take: whisper.cpp (via @remotion/install-whisper-cpp) on the narration WAV.
 // Usage: node scripts/captions.mjs [take-id]   (default: take-01)
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   downloadWhisperModel,
@@ -15,6 +15,7 @@ const WHISPER_DIR = path.resolve(".whisper");
 const VERSION = "1.7.6";
 const MODEL = process.env.WHISPER_MODEL ?? "medium.en";
 
+const script = JSON.parse(readFileSync(`script/${id}.json`, "utf8"));
 const wav = path.resolve(`public/voice/${id}.wav`);
 if (!existsSync(wav)) throw new Error(`Missing ${wav}. Run: npm run voice -- ${id}`);
 
@@ -77,6 +78,49 @@ for (let i = 0; i < fixed.length; i++) {
       break;
     }
   }
+}
+
+// Check the voice said the script: list script words whisper didn't hear (TTS can skip or garble words).
+const norm = (t) => t.toLowerCase().replace(/ownyourtake\.com/g, "own your take dot com").replace(/\b30\b/g, "thirty").replace(/\b60\b/g, "sixty").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+const heard = new Set(norm(fixed.map((c) => c.text).join(" ")));
+const missing = script.scenes.flatMap((s) => norm(s.narration).filter((w) => !heard.has(w)).map((w) => `${s.id}:${w}`));
+console.log(missing.length ? `CHECK: not heard -> ${missing.join(", ")}` : "Voice check: every script word was heard.");
+// Spell captions like the script. Whisper hears homophones ("buy" for "by") and splits words ("Ah, choo").
+// The voice check above already ran on what whisper heard, so this only changes spelling, not timing.
+{
+  const scriptWords = script.scenes
+    .flatMap((s) => s.narration.replace(/Own Your Take dot com/gi, "ownyourtake.com").split(/\s+/))
+    .filter((w) => w.replace(/[^A-Za-z0-9]/g, "") !== "");
+  const key = (w) => w.toLowerCase().replace(/[^a-z0-9.]/g, "").replace(/\.$/, "");
+  const a = fixed.map((c) => key(c.text));
+  const b = scriptWords.map(key);
+  // Longest-common-subsequence alignment of caption words to script words.
+  const n = a.length, m = b.length;
+  const L = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  const flush = (ci, cj) => {
+    // Unmatched caption tokens [i, ci) correspond to script words [j, cj): respell them.
+    const caps = fixed.slice(i, ci), words = scriptWords.slice(j, cj);
+    if (caps.length === 0) return;
+    if (words.length === 0) { out.push(...caps); return; }
+    const k = Math.min(caps.length, words.length);
+    for (let x = 0; x < k; x++) {
+      const last = x === k - 1;
+      const spoken = last ? words.slice(x).join(" ") : words[x];
+      out.push({ ...caps[x], text: " " + spoken, endMs: last ? caps[caps.length - 1].endMs : caps[x].endMs });
+    }
+  };
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { out.push(fixed[i]); i++; j++; continue; }
+    let ci = i, cj = j;
+    while (ci < n && cj < m && a[ci] !== b[cj]) { if (L[ci + 1][cj] >= L[ci][cj + 1]) ci++; else cj++; }
+    flush(ci, cj);
+    i = ci; j = cj;
+  }
+  flush(n, m);
+  fixed.splice(0, fixed.length, ...out);
 }
 
 mkdirSync("public/captions", { recursive: true });

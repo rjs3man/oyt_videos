@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0
+    "engine": "chatterbox",
+    "pick": "default",
+    "style": {
+      "exaggeration": 0.6,
+      "cfg": 0.4,
+      "temperature": 0.8,
+      "seed": 7
+    }
   },
   "timing": {
     "leadInSec": 0.25,
@@ -30,7 +31,7 @@
       "question": "Why do you want this role?",
       "prepSec": 30,
       "window": "day",
-      "narration": "One-way video interview. Sixty seconds to answer."
+      "narration": "One-way video interview. Sixty seconds. How hard can it be?"
     },
     {
       "id": "s2-ramble",
@@ -53,7 +54,10 @@
         "limit": 60
       },
       "bubble": "ramble",
-      "narration": "You start strong. Then you add one more thing. And another."
+      "narration": "You start strong. Then it's, oh, and one more thing. And another.",
+      "voiceStyle": {
+        "exaggeration": 0.75
+      }
     },
     {
       "id": "s3-cut",
@@ -75,7 +79,7 @@
       },
       "bubble": "ramble",
       "stamp": "CUT!",
-      "narration": "Then the clock cuts you off, mid-sentence."
+      "narration": "And the clock just cuts you off. Mid-sentence."
     },
     {
       "id": "s4-rewind",
@@ -83,7 +87,7 @@
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
       "melt": false,
-      "narration": "So rewind. Rehearse it first, with Own Your Take."
+      "narration": "Okay, rewind. Rehearse it first, with Own Your Take."
     },
     {
       "id": "s5-practice",
@@ -108,7 +112,7 @@
         "Relevance"
       ],
       "window": "night",
-      "narration": "Watch it back at one and a half speed. Trim it. Try again."
+      "narration": "Watch it back at one and a half speed. Trim the extra. Try again."
     },
     {
       "id": "s6-real",
@@ -130,7 +134,7 @@
         "limit": 60
       },
       "bubble": "bullets",
-      "narration": "The real one: three clear points, and time to spare."
+      "narration": "Now? Three clear points, and time to spare."
     },
     {
       "id": "s7-end",
@@ -139,7 +143,7 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 1.1,
+      "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com."
     }
   ]

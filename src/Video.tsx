@@ -26,6 +26,18 @@ export const Take: React.FC<TakeProps> = ({ id, timing, captions }) => {
       })}
       {captions ? <CaptionTrack captions={captions} /> : null}
       <Audio src={staticFile(`voice/${id}.wav`)} />
+      <Audio
+        src={staticFile("sfx/music.wav")}
+        volume={(f) => {
+          const sec = f / fps;
+          // Duck under the voice, easing in and out over ~0.3 s.
+          const gap = Math.min(...timing.scenes.map((sc) => Math.max(0, sc.speechStartSec - sec, sec - (sc.speechStartSec + sc.speechSec))));
+          const duck = Math.max(0, 1 - gap / 0.3);
+          const fadeIn = Math.min(1, sec / 0.6);
+          const fadeOut = Math.min(1, Math.max(0, (timing.durationSec - sec) / 1.2));
+          return (0.22 - 0.12 * duck) * fadeIn * fadeOut;
+        }}
+      />
     </AbsoluteFill>
   );
 };

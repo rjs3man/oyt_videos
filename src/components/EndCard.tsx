@@ -3,6 +3,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { C, headline, BODY_FONT } from "../brand/tokens";
 import { pop, ramp } from "../lib/anim";
 import { CharacterBadge } from "./Character";
+import { Sfx } from "./Sfx";
 
 /** End card on off-white: the waving character, the wordmark (red period), a teal button and the URL. */
 export const EndCard: React.FC<{ logo: string; button: string; url: string; note?: string }> = ({ logo, button, url, note }) => {
@@ -14,6 +15,8 @@ export const EndCard: React.FC<{ logo: string; button: string; url: string; note
   const press = frame > 1.4 * fps && frame < 1.6 * fps ? 0.95 : 1;
   return (
     <>
+      <Sfx name="ding" at={0.05} volume={0.25} />
+      <Sfx name="pop" at={0.35} volume={0.35} />
       <div style={{ position: "absolute", top: 250, left: 0, right: 0, display: "flex", justifyContent: "center", scale: String(a) }}>
         <CharacterBadge mood="calm" pose="wave" size={360} />
       </div>
