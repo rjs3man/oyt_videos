@@ -2,7 +2,8 @@
 # One-time setup for a fresh Linux machine or cloud session (CPU only is fine).
 #   bash scripts/setup.sh
 # Installs: Node deps, the Kokoro/spaCy Python env (.venv), whisper.cpp + medium.en (on first captions run),
-# and the Voicebox backend (../voicebox, pinned) for the Aiden voice. Safe to re-run.
+# the Voicebox backend (../voicebox, pinned) for the Aiden voice, and (OYT_PREFETCH=1, default) the whisper
+# and Aiden models. Safe to re-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
@@ -41,8 +42,20 @@ grep -vE "LuxTTS|linacodec|Zipvoice|find-links|piper" "$VOICEBOX_DIR/backend/req
 VIRTUAL_ENV="$VOICEBOX_DIR/.venv" uv pip install -q "${CPU_TORCH[@]}" "torch>=2.10.0" "torchaudio>=2.10.0" -r "$VOICEBOX_DIR/.req-cpu.txt"
 VIRTUAL_ENV="$VOICEBOX_DIR/.venv" uv pip install -q --no-deps "qwen-tts>=0.1.1"
 
+if [ "${OYT_PREFETCH:-1}" = "1" ]; then
+  echo "== Prefetch: whisper.cpp (captions) and the Aiden voice model, so the first video starts right away"
+  node -e '
+    const { installWhisperCpp, downloadWhisperModel } = require("@remotion/install-whisper-cpp");
+    (async () => {
+      await installWhisperCpp({ to: ".whisper", version: "1.7.6", printOutput: false });
+      await downloadWhisperModel({ model: "medium.en", folder: ".whisper", printOutput: false });
+      console.log("whisper.cpp ready");
+    })().catch((e) => { console.error(e); process.exit(1); });' || echo "(whisper prefetch failed; it will run on first use)"
+  (bash scripts/voicebox.sh && bash scripts/voicebox.sh stop) || echo "(Voicebox model prefetch failed; run scripts/voicebox.sh later)"
+fi
+
 echo
 echo "Setup done. Next:"
-echo "  bash scripts/voicebox.sh          # start Voicebox + download the Aiden model (first time: a few GB)"
+echo "  bash scripts/voicebox.sh          # start Voicebox (the Aiden model is already downloaded if prefetch ran)"
 echo "  npm run make -- take-01           # voice, caption and render a video"
 echo "  node scripts/verify.mjs take-01   # check captions and frames"
