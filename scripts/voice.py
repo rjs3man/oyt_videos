@@ -9,6 +9,7 @@ Reads script/<id>.json and writes:
   out/voices/<id>.<voice>.wav    one file per candidate voice, with --all-voices (for comparing)
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -68,7 +69,12 @@ def main():
             sf.write(ROOT / "out" / "voices" / f"{take_id}.{voice}.wav", audio, SR)
         print(f"{voice}: {total:.2f}s")
         if voice == pick:
-            sf.write(out / f"{take_id}.wav", audio, SR)
+            # Loudness-normalise for phones and social feeds (-16 LUFS, peaks under -1.5 dB).
+            raw = out / f"{take_id}.raw.wav"
+            sf.write(raw, audio, SR)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                            "-ar", str(SR), str(out / f"{take_id}.wav")], check=True)
+            raw.unlink()
             timing = {**script, "voice": {**script["voice"], "used": pick}, "durationSec": round(total, 3), "scenes": scenes}
             (out / f"{take_id}.timing.json").write_text(json.dumps(timing, indent=2, ensure_ascii=False) + "\n")
             for s in scenes:

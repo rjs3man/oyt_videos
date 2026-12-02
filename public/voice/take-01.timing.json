@@ -71,9 +71,9 @@
       "chip": "REWIND",
       "narration": "Now rewind. Rehearse it first, with Own Your Take.",
       "startSec": 12.055,
-      "durationSec": 3.38,
+      "durationSec": 3.375,
       "speechStartSec": 12.305,
-      "speechSec": 2.78
+      "speechSec": 2.775
     },
     {
       "id": "s5-practice",
@@ -98,9 +98,9 @@
       ],
       "window": "night",
       "narration": "Record it. Watch it back. Fix it. Go again.",
-      "startSec": 15.434,
+      "startSec": 15.431,
       "durationSec": 3.107,
-      "speechStartSec": 15.684,
+      "speechStartSec": 15.681,
       "speechSec": 2.507
     },
     {
@@ -112,9 +112,9 @@
       "lockLine": "Your recording. Your call.",
       "window": "day",
       "narration": "So the real take isn't your first. And every recording stays yours.",
-      "startSec": 18.541,
+      "startSec": 18.538,
       "durationSec": 4.381,
-      "speechStartSec": 18.791,
+      "speechStartSec": 18.788,
       "speechSec": 3.781
     },
     {
@@ -126,11 +126,11 @@
       "note": "No account needed.",
       "narration": "Try a free take. No account needed.",
       "holdSec": 1.1,
-      "startSec": 22.922,
-      "durationSec": 3.872,
-      "speechStartSec": 23.172,
-      "speechSec": 2.172
+      "startSec": 22.918,
+      "durationSec": 3.871,
+      "speechStartSec": 23.168,
+      "speechSec": 2.171
     }
   ],
-  "durationSec": 26.793
+  "durationSec": 26.79
 }
