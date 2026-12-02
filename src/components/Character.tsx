@@ -21,6 +21,8 @@ export type CharacterProps = {
   look?: number;
   /** 0–1 progress of the sneeze gag (pose "sneeze"): wind-up "ah…" until 0.6, then "CHOO". */
   sneeze?: number;
+  /** Dressed for the corner office: collar and tie. */
+  tie?: boolean;
 };
 
 /**
@@ -36,6 +38,7 @@ export const Character: React.FC<CharacterProps> = ({
   ice = 0,
   look = 0,
   sneeze = 0,
+  tie = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -152,6 +155,14 @@ export const Character: React.FC<CharacterProps> = ({
       {/* body */}
       <path d={wobblePath("body", frame, [neck, [hx, 470], [hx, 600]])} {...ink} />
       <path d={wobblePath("sh", frame, [Ls, [hx, sy], Rs])} {...ink} />
+      {tie ? (
+        <g>
+          <path d={wobblePath("collarL", frame, [[hx - 30, sy - 4], [hx - 4, sy + 22]], 1)} {...ink} strokeWidth={7} />
+          <path d={wobblePath("collarR", frame, [[hx + 30, sy - 4], [hx + 4, sy + 22]], 1)} {...ink} strokeWidth={7} />
+          <path d={`M${hx - 10} ${sy + 14} L${hx + 10} ${sy + 14} L${hx + 6} ${sy + 30} L${hx - 6} ${sy + 30} Z`} fill={C.ink} />
+          <path d={`M${hx - 6} ${sy + 30} L${hx + 6} ${sy + 30} L${hx + 16} ${sy + 118} L${hx} ${sy + 138} L${hx - 16} ${sy + 118} Z`} fill={C.teal} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+        </g>
+      ) : null}
       <path d={wobblePath("armL", frame, [Ls, armL[0], armL[1]])} {...ink} />
       <path d={wobblePath("armR", frame, [Rs, armR[0], armR[1]])} {...ink} />
       <circle cx={armL[1][0]} cy={armL[1][1]} r={11} fill={C.ink} />

@@ -3,10 +3,11 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { C, headline, BODY_FONT } from "../brand/tokens";
 import { pop, ramp } from "../lib/anim";
 import { CharacterBadge } from "./Character";
+import { Headline } from "./Bits";
 import { Sfx } from "./Sfx";
 
 /** End card on off-white: the waving character, the wordmark (red period), a teal button and the URL. */
-export const EndCard: React.FC<{ logo: string; button: string; url: string; note?: string }> = ({ logo, button, url, note }) => {
+export const EndCard: React.FC<{ logo: string; button: string; url: string; note?: string; tagline?: string }> = ({ logo, button, url, note, tagline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = pop(frame, fps, 0.05);
@@ -17,13 +18,14 @@ export const EndCard: React.FC<{ logo: string; button: string; url: string; note
     <>
       <Sfx name="ding" at={0.05} volume={0.25} />
       <Sfx name="pop" at={0.35} volume={0.35} />
-      <div style={{ position: "absolute", top: 250, left: 0, right: 0, display: "flex", justifyContent: "center", scale: String(a) }}>
-        <CharacterBadge mood="calm" pose="wave" size={360} />
+      {tagline ? <Headline text={tagline} at={0.05} size={80} /> : null}
+      <div style={{ position: "absolute", top: tagline ? 470 : 250, left: 0, right: 0, display: "flex", justifyContent: "center", scale: String(a) }}>
+        <CharacterBadge mood="calm" pose="wave" size={tagline ? 250 : 360} />
       </div>
       <div
         style={{
           position: "absolute",
-          top: 690,
+          top: tagline ? 780 : 690,
           left: 60,
           right: 60,
           textAlign: "center",
@@ -40,7 +42,7 @@ export const EndCard: React.FC<{ logo: string; button: string; url: string; note
         {logo}
         <span style={{ color: C.rec }}>.</span>
       </div>
-      <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", top: tagline ? 930 : 880, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
         <div
           style={{
             padding: "30px 64px",
@@ -59,7 +61,7 @@ export const EndCard: React.FC<{ logo: string; button: string; url: string; note
       <div
         style={{
           position: "absolute",
-          top: 1060,
+          top: tagline ? 1100 : 1060,
           left: 0,
           right: 0,
           textAlign: "center",

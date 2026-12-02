@@ -13,10 +13,11 @@ export const FRAME_H = 680;
 export const WebcamFrame: React.FC<{
   character: CharacterProps;
   daylight?: number;
+  setting?: "home" | "office";
   overlay?: React.ReactNode;
   style?: React.CSSProperties;
   children?: React.ReactNode;
-}> = ({ character, daylight = 1, overlay, style, children }) => (
+}> = ({ character, daylight = 1, setting = "home", overlay, style, children }) => (
   <div
     style={{
       position: "absolute",
@@ -31,9 +32,9 @@ export const WebcamFrame: React.FC<{
     }}
   >
     <svg viewBox={`0 0 ${FRAME_W} ${FRAME_H}`} width={FRAME_W} height={FRAME_H} style={{ display: "block" }}>
-      <Room daylight={daylight} />
+      <Room daylight={daylight} setting={setting} />
       <Character {...character} />
-      <Desk />
+      <Desk setting={setting} />
       {overlay}
     </svg>
     {children}

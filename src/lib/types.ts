@@ -25,6 +25,8 @@ export type Scene = {
   checklist?: string[];
   lockLine?: string;
   logo?: string;
+  /** End card: big headline above the logo (the call to action). */
+  tagline?: string;
   button?: string;
   url?: string;
   note?: string;
@@ -42,7 +44,15 @@ export type Scene = {
     sweat?: boolean;
     /** true: frozen in ice; "form": freezes as the narration ends; "melt": thaws. */
     ice?: boolean | "form" | "melt";
+    /** Dressed for the office: collar and tie. */
+    tie?: boolean;
   };
+  /** Where the webcam scene is: the bedroom desk (default) or a corner office (the dream). */
+  setting?: "home" | "office";
+  /** Soft daydream clouds around the frame, with a small "daydream" label. */
+  dream?: boolean;
+  /** Several question cards that flip in turn (e.g. "Why banking?", "Why consulting?"). */
+  cards?: string[];
   /** REC light: true = on; "stop" = turns off near the end. */
   rec?: boolean | "stop";
   timer?: { kind: "prep" | "answer"; from: number; to: number; limit?: number };

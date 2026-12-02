@@ -6,7 +6,7 @@ import { ThoughtBubble } from "./Bits";
 
 // All bubbles draw in the webcam's 900×680 SVG space, to the right of the head.
 
-export type BubbleKind = "tumbleweed" | "question" | "crickets" | "ramble" | "bullets";
+export type BubbleKind = "tumbleweed" | "question" | "crickets" | "ramble" | "bullets" | "office";
 
 const ink = { stroke: C.ink, strokeWidth: 7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -156,8 +156,53 @@ const Crickets: React.FC<{ show: number; p: number }> = ({ show, p }) => {
   );
 };
 
+/** Thought bubble with the dream: a tiny city skyline. */
+const OfficeDream: React.FC<{ show: number }> = ({ show }) => {
+  const frame = useCurrentFrame();
+  const cx = 690;
+  const cy = 128;
+  const b: [number, number, number][] = [[588, 60, 34], [626, 30, 30], [660, 75, 36], [700, 15, 32], [736, 50, 34], [774, 80, 30]];
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${show}) translate(${-cx} ${-cy})`}>
+      <path d={wobbleCircle("od3", frame, 560, 292, 9, 1)} fill={C.bg} {...ink} strokeWidth={6} />
+      <path d={wobbleCircle("od2", frame, 592, 250, 15, 1)} fill={C.bg} {...ink} strokeWidth={6} />
+      <ellipse cx={cx} cy={cy} rx={170} ry={98} fill={C.tealSoft} stroke={C.ink} strokeWidth={7} />
+      <clipPath id="odClip">
+        <ellipse cx={cx} cy={cy} rx={160} ry={88} />
+      </clipPath>
+      <g clipPath="url(#odClip)">
+        {b.map(([x, top, w], i) => (
+          <g key={i}>
+            <rect x={x} y={70 + top} width={w} height={140} fill={C.bg} stroke={C.ink} strokeWidth={5} />
+            {[0, 1, 2].map((r) => (
+              <rect key={r} x={x + 8} y={84 + top + r * 22} width={w - 16} height={9} rx={2} fill={(i + r) % 2 ? C.teal : C.line} />
+            ))}
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+};
+
+/** Daydream clouds around the webcam frame (900×680 space). */
+export const DreamClouds: React.FC<{ show: number }> = ({ show }) => {
+  const frame = useCurrentFrame();
+  if (show <= 0) return null;
+  const puffs: [number, number, number][] = [];
+  for (let x = 0; x <= 900; x += 90) puffs.push([x, -6, 46], [x + 45, 686, 46]);
+  for (let y = 60; y <= 620; y += 90) puffs.push([-6, y, 44], [906, y + 45, 44]);
+  return (
+    <g opacity={show}>
+      {puffs.map(([x, y, r], i) => (
+        <path key={i} d={wobbleCircle(`dc${i}`, frame, x, y, r, 2)} fill={C.bg} stroke={C.line} strokeWidth={5} />
+      ))}
+    </g>
+  );
+};
+
 export const Bubble: React.FC<{ kind: BubbleKind; show: number; p: number }> = ({ kind, show, p }) => {
   if (show <= 0) return null;
+  if (kind === "office") return <OfficeDream show={show} />;
   if (kind === "tumbleweed") return <ThoughtBubble show={show} roll={p} />;
   if (kind === "question") return <Questions show={show} p={p} />;
   if (kind === "crickets") return <Crickets show={show} p={p} />;

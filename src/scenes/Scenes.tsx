@@ -238,7 +238,7 @@ const Real: React.FC<SceneProps> = ({ scene }) => {
 /** 7. End card. */
 const End: React.FC<SceneProps> = ({ scene }) => (
   <AbsoluteFill>
-    <EndCard logo={scene.logo ?? "Own Your Take"} button={scene.button ?? "Try a free take"} url={scene.url ?? "ownyourtake.com"} note={scene.note} />
+    <EndCard logo={scene.logo ?? "Own Your Take"} button={scene.button ?? "Try a free take"} url={scene.url ?? "ownyourtake.com"} note={scene.note} tagline={scene.tagline} />
   </AbsoluteFill>
 );
 

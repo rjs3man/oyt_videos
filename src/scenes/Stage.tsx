@@ -4,7 +4,7 @@ import { C, BODY_FONT } from "../brand/tokens";
 import { lerp, pop, ramp } from "../lib/anim";
 import type { SceneProps } from "../lib/types";
 import { Chip, Headline, LockBadge, QuestionCard, Stamp } from "../components/Bits";
-import { Bubble, LensTile, SneezeBurst } from "../components/Bubbles";
+import { Bubble, DreamClouds, LensTile, SneezeBurst } from "../components/Bubbles";
 import { CharacterBadge } from "../components/Character";
 import { RecLight } from "../components/RecLight";
 import { Slate } from "../components/Slate";
@@ -57,9 +57,11 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
       <WebcamFrame
         style={{ left: FRAME_LEFT, top: FRAME_TOP }}
         daylight={scene.window === "night" ? 0 : 1}
-        character={{ mood, tension, pose: ch.pose, talking, sweat: ch.sweat ? ramp(frame, [f(0.4), f(1.2)]) : 0, ice, sneeze }}
+        setting={scene.setting}
+        character={{ mood, tension, pose: ch.pose, talking, sweat: ch.sweat ? ramp(frame, [f(0.4), f(1.2)]) : 0, ice, sneeze, tie: ch.tie }}
         overlay={
           <>
+            {scene.dream ? <DreamClouds show={ramp(frame, [0, f(0.6)])} /> : null}
             {scene.lens ? <LensTile show={Math.min(1, pop(frame, fps, 0.3))} /> : null}
             {scene.bubble ? <Bubble kind={scene.bubble} show={bubbleShow} p={bubbleP} /> : null}
             {sneeze >= 0.6 ? <SneezeBurst p={(sneeze - 0.6) / 0.4} /> : null}
@@ -69,6 +71,33 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
       {scene.card ? (
         <div style={{ position: "absolute", left: 220, top: 960, scale: String(card), opacity: Math.min(1, card * 2) }}>
           <QuestionCard flip={flip} text={scene.card} />
+        </div>
+      ) : null}
+      {scene.cards && scene.cards.length ? (
+        (() => {
+          // Each card gets an equal share of the narration and flips over at the start of its share.
+          const n = scene.cards.length;
+          const t0 = Math.max(0.3, sp0 + (sp1 - sp0) * 0.35);
+          const per = Math.max(0.5, (sp1 + 0.2 - t0) / n);
+          const k = Math.min(n - 1, Math.max(0, Math.floor((s - t0) / per)));
+          const local = s - t0 - k * per;
+          const flipK = s < t0 ? 0 : ramp(Math.round(local * fps), [0, f(0.35)], [0, 1], Easing.inOut(Easing.cubic));
+          const show = pop(frame, fps, Math.max(0.2, t0 - 0.4));
+          return (
+            <div style={{ position: "absolute", left: 220, top: 960, scale: String(show), opacity: Math.min(1, show * 2) }}>
+              <QuestionCard flip={flipK} text={scene.cards[k]} />
+            </div>
+          );
+        })()
+      ) : null}
+      {scene.cards ? scene.cards.map((_, k, all) => {
+        const t0 = Math.max(0.3, sp0 + (sp1 - sp0) * 0.35);
+        const per = Math.max(0.5, (sp1 + 0.2 - t0) / all.length);
+        return <Sfx key={`cf${k}`} name="flip" at={t0 + k * per} volume={0.35} />;
+      }) : null}
+      {scene.dream ? (
+        <div style={{ position: "absolute", right: 70, top: 1196, padding: "8px 18px", borderRadius: 999, background: C.bg, border: `4px solid ${C.line}`, fontFamily: "sans-serif", fontWeight: 800, fontSize: 30, color: C.teal, letterSpacing: "0.08em" }}>
+          DAYDREAM
         </div>
       ) : null}
       {scene.rec !== undefined ? <RecLight on={rec} style={{ left: 118, top: 1176 }} /> : null}

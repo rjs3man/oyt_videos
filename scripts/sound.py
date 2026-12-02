@@ -1,6 +1,6 @@
 """Original sound design, synthesised from scratch (nothing sampled, nothing to license).
 
-Usage: .venv-chatterbox/bin/python scripts/sound.py
+Usage: .venv/bin/python scripts/sound.py
 Writes public/sfx/*.wav: a light lo-fi music bed and the effects the scenes trigger.
 """
 from pathlib import Path
