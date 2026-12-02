@@ -82,13 +82,15 @@ export const Slate: React.FC<{
         <div
           style={{
             position: "absolute",
-            top: 256,
-            left: 0,
-            width: W,
-            textAlign: "center",
-            color: C.teal,
+            top: 258,
+            left: 30,
+            padding: "6px 18px",
+            borderRadius: 999,
+            background: C.teal,
+            color: C.bg,
             ...headline,
-            fontSize: 38,
+            fontSize: 34,
+            whiteSpace: "nowrap",
           }}
         >
           {note}

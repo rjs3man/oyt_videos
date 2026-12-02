@@ -181,7 +181,7 @@ const Practice: React.FC<SceneProps> = ({ scene }) => {
         progress={(s % per) / per}
         rate={scene.playbackRate ?? "1.5×"}
         items={scene.checklist ?? []}
-        ticked={ramp(frame, [f(0.25), f(D - 0.15)], [0, (scene.checklist ?? []).length], (t) => t)}
+        ticked={ramp(frame, [f(0.25), f(D - 0.35)], [0, (scene.checklist ?? []).length], (t) => t)}
         style={{ left: 90, top: 1140 }}
       />
     </AbsoluteFill>
@@ -206,7 +206,7 @@ const Real: React.FC<SceneProps> = ({ scene }) => {
       <AnswerTimer elapsed={s + 2} limit={scene.answerSec ?? 60} style={TIMER_POS} />
       <Slate text={scene.slate ?? "TAKE 08"} note={scene.slateNote} timecodeSec={s} clapAt={0.3} style={{ ...SLATE_POS, scale: String(pop(frame, fps, 0)) }} />
       {lock > 0.01 && scene.lockLine ? (
-        <Centered top={1190}>
+        <Centered top={1258}>
           <LockBadge text={scene.lockLine} style={{ position: "relative", scale: String(lock) }} />
         </Centered>
       ) : null}

@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { C, STROKE } from "../brand/tokens";
-import { jit, lerp, lerpPt, Pt, wobbleCircle, wobblePath } from "../lib/anim";
+import { jit, lerp, lerpPt, Pt, wobbleCircle, wobblePath, wobblePoly } from "../lib/anim";
 
 export type Pose = "rest" | "talk" | "wave" | "thumbs" | "think" | "flail";
 
@@ -165,7 +165,7 @@ export const Character: React.FC<CharacterProps> = ({
       {ice > 0 ? (
         <g>
           <path
-            d={wobblePath("ice", frame, [[262, 600], [262, iceTop + 30], [276, iceTop], [624, iceTop], [638, iceTop + 30], [638, 600]], 1.6)}
+            d={wobblePoly("ice", frame, [[262, 600], [262, iceTop + 16], [278, iceTop], [622, iceTop], [638, iceTop + 16], [638, 600]], 1.6)}
             fill={C.ice}
             stroke={C.teal}
             strokeWidth={7}

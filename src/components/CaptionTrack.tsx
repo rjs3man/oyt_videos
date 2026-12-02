@@ -12,7 +12,7 @@ export const CaptionTrack: React.FC<{ captions: Caption[]; top?: number }> = ({ 
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
   const { pages } = useMemo(
-    () => createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: 700 }),
+    () => createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: 1000 }),
     [captions],
   );
   const page = pages.find((p, i) => ms >= p.startMs && ms < (pages[i + 1]?.startMs ?? p.startMs + p.durationMs + 400));

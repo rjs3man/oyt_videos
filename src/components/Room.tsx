@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolateColors, useCurrentFrame } from "remotion";
 import { C, STROKE } from "../brand/tokens";
-import { wobbleCircle, wobblePath } from "../lib/anim";
+import { wobbleCircle, wobblePath, wobblePoly } from "../lib/anim";
 
 /** The generic room behind the webcam view: window (day 1 → night 0), a shelf, the desk and a mug. */
 export const Room: React.FC<{ daylight: number }> = ({ daylight }) => {
@@ -36,15 +36,15 @@ export const Room: React.FC<{ daylight: number }> = ({ daylight }) => {
           <circle key={i} cx={x} cy={y + (1 - daylight) * 0 + daylight * 200} r={Math.floor(frame / 8 + i) % 3 === 0 ? 3 : 4.5} fill={C.bg} />
         ))}
       </g>
-      <path d={wobblePath("winf", frame, [[74, 64], [286, 64], [286, 240], [74, 240], [74, 64]], 1.2)} {...ink} strokeWidth={8} />
+      <path d={wobblePoly("winf", frame, [[74, 64], [286, 64], [286, 240], [74, 240]], 1.2, true)} {...ink} strokeWidth={8} />
       <path d={wobblePath("winv", frame, [[180, 64], [180, 240]], 1)} {...ink} strokeWidth={6} />
       <path d={wobblePath("winh", frame, [[74, 152], [286, 152]], 1)} {...ink} strokeWidth={6} />
       {/* shelf, books, plant */}
       <path d={wobblePath("shelf", frame, [[640, 214], [846, 214]], 1)} {...ink} strokeWidth={8} />
-      <path d={wobblePath("b1", frame, [[662, 212], [662, 140], [688, 140], [688, 212]], 1)} {...ink} strokeWidth={6} />
-      <path d={wobblePath("b2", frame, [[694, 212], [694, 156], [716, 156], [716, 212]], 1)} {...ink} strokeWidth={6} />
-      <path d={wobblePath("b3", frame, [[724, 212], [744, 150], [764, 156], [746, 212]], 1)} {...ink} strokeWidth={6} />
-      <path d={wobblePath("pot", frame, [[786, 212], [780, 172], [830, 172], [824, 212]], 1)} fill={C.tealSoft} {...{ stroke: C.ink, strokeWidth: 6, strokeLinejoin: "round" }} />
+      <path d={wobblePoly("b1", frame, [[662, 212], [662, 140], [688, 140], [688, 212]], 1)} {...ink} strokeWidth={6} />
+      <path d={wobblePoly("b2", frame, [[694, 212], [694, 156], [716, 156], [716, 212]], 1)} {...ink} strokeWidth={6} />
+      <path d={wobblePoly("b3", frame, [[724, 212], [744, 150], [764, 156], [746, 212]], 1)} {...ink} strokeWidth={6} />
+      <path d={wobblePoly("pot", frame, [[786, 212], [780, 172], [830, 172], [824, 212]], 1, true)} fill={C.tealSoft} {...{ stroke: C.ink, strokeWidth: 6, strokeLinejoin: "round" }} />
       <path d={wobblePath("lf1", frame, [[805, 172], [790, 140], [776, 128]], 1.2)} {...ink} strokeWidth={6} />
       <path d={wobblePath("lf2", frame, [[805, 172], [808, 136], [812, 112]], 1.2)} {...ink} strokeWidth={6} />
       <path d={wobblePath("lf3", frame, [[805, 172], [826, 146], [846, 136]], 1.2)} {...ink} strokeWidth={6} />
@@ -65,7 +65,7 @@ export const Desk: React.FC = () => {
       <rect x={-10} y={592} width={920} height={100} fill={C.line} />
       <path d={wobblePath("desk", frame, [[-10, 592], [910, 592]], 1)} stroke={C.ink} strokeWidth={STROKE} strokeLinecap="round" />
       <path
-        d={wobblePath("mug", frame, [[724, 590], [722, 512], [800, 512], [798, 590]], 1)}
+        d={wobblePoly("mug", frame, [[724, 590], [722, 512], [800, 512], [798, 590]], 1, true)}
         fill={C.bg}
         stroke={C.ink}
         strokeWidth={7}

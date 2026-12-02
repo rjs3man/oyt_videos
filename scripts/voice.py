@@ -6,7 +6,7 @@ Usage:
 Reads script/<id>.json and writes:
   public/voice/<id>.wav          narration with the picked voice (script.voice.pick)
   public/voice/<id>.timing.json  the script plus each scene's start and length, measured from the audio
-  public/voice/<id>.<voice>.wav  one file per candidate voice, with --all-voices (for comparing)
+  out/voices/<id>.<voice>.wav    one file per candidate voice, with --all-voices (for comparing)
 """
 import json
 import sys
@@ -64,7 +64,8 @@ def main():
     for voice in voices:
         audio, scenes, total = build(script, pipeline, voice)
         if "--all-voices" in sys.argv:
-            sf.write(out / f"{take_id}.{voice}.wav", audio, SR)
+            (ROOT / "out" / "voices").mkdir(parents=True, exist_ok=True)
+            sf.write(ROOT / "out" / "voices" / f"{take_id}.{voice}.wav", audio, SR)
         print(f"{voice}: {total:.2f}s")
         if voice == pick:
             sf.write(out / f"{take_id}.wav", audio, SR)

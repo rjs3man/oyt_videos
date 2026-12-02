@@ -77,3 +77,9 @@ export const timecode = (sec: number, fps: number) => {
   const h = Math.floor(total / 3600);
   return [h, m, s, f].map((v) => String(v).padStart(2, "0")).join(":");
 };
+
+/** A hand-drawn polyline with straight segments (boxy shapes: windows, mugs, ice). */
+export const wobblePoly = (seed: string, frame: number, pts: Pt[], amp = 1.6, closed = false) => {
+  const p = pts.map(([x, y], i): Pt => [x + jit(`${seed}${i}x`, frame, amp), y + jit(`${seed}${i}y`, frame, amp)]);
+  return p.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ") + (closed ? " Z" : "");
+};

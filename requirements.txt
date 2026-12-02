@@ -1,0 +1,5 @@
+# Narration (Python 3.10–3.12). CPU-only PyTorch keeps the install small:
+#   uv pip install --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match -r requirements.txt
+kokoro==0.9.4
+soundfile==0.14.0
+torch

@@ -20,6 +20,7 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
+  "thumbnailSec": 8.5,
   "scenes": [
     {
       "id": "s1-question",

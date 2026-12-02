@@ -92,20 +92,19 @@ export const Headline: React.FC<{ text: string; at?: number; top?: number; size?
     >
       {parts.map((part, i) =>
         part.startsWith("*") ? (
-          <span key={i} style={{ position: "relative", color: C.teal, whiteSpace: "nowrap" }}>
+          <span key={i} style={{ position: "relative", display: "inline-block", color: C.teal, whiteSpace: "nowrap" }}>
             {part.slice(1, -1)}
             <svg
               viewBox="0 0 100 12"
               preserveAspectRatio="none"
-              style={{ position: "absolute", left: 0, bottom: -10, width: "100%", height: 16, overflow: "visible" }}
+              style={{ position: "absolute", left: 0, bottom: -4, width: "100%", height: 16, overflow: "visible" }}
             >
               <path
                 d={wobblePath(`ul${i}`, frame, [[2, 8], [30, 4], [62, 9], [98, 4]], 1)}
                 stroke={C.teal}
-                strokeWidth={6}
+                strokeWidth={5}
                 fill="none"
                 strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
                 pathLength={1}
                 strokeDasharray="1 1"
                 strokeDashoffset={1 - ramp(frame, [Math.round((at + 0.3) * fps), Math.round((at + 0.7) * fps)])}
@@ -233,7 +232,7 @@ export const ReviewPanel: React.FC<{ progress: number; rate: string; items: stri
       {items.map((item, i) => {
         const on = Math.max(0, Math.min(1, ticked - i));
         return (
-          <div key={item} style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: BODY_FONT, fontWeight: 700, fontSize: 36, color: C.ink }}>
+          <div key={item} style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: BODY_FONT, fontWeight: 700, fontSize: 40, color: C.ink }}>
             <div
               style={{
                 width: 40,
