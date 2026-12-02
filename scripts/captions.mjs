@@ -1,0 +1,58 @@
+// Word-timed captions for a take: whisper.cpp (via @remotion/install-whisper-cpp) on the narration WAV.
+// Usage: node scripts/captions.mjs [take-id]   (default: take-01)
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import {
+  downloadWhisperModel,
+  installWhisperCpp,
+  toCaptions,
+  transcribe,
+} from "@remotion/install-whisper-cpp";
+
+const id = process.argv[2] ?? "take-01";
+const WHISPER_DIR = path.resolve(".whisper");
+const VERSION = "1.7.6";
+const MODEL = process.env.WHISPER_MODEL ?? "medium.en";
+
+const wav = path.resolve(`public/voice/${id}.wav`);
+if (!existsSync(wav)) throw new Error(`Missing ${wav}. Run: npm run voice -- ${id}`);
+
+await installWhisperCpp({ to: WHISPER_DIR, version: VERSION });
+await downloadWhisperModel({ model: MODEL, folder: WHISPER_DIR });
+
+// whisper.cpp needs 16 kHz mono 16-bit PCM.
+const tmp = path.resolve(`.whisper/${id}-16k.wav`);
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", wav, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", tmp]);
+
+const output = await transcribe({
+  inputPath: tmp,
+  whisperPath: WHISPER_DIR,
+  whisperCppVersion: VERSION,
+  model: MODEL,
+  tokenLevelTimestamps: true,
+  printOutput: false,
+});
+const { captions } = toCaptions({ whisperCppOutput: output });
+
+// Tidy whisper's tokens: drop quote marks and empty tokens, start sentences with a capital.
+const fixed = [];
+for (const c of captions) {
+  let text = c.text.replace(/["\u201c\u201d]/g, "");
+  if (text.trim() === "") continue;
+  const prev = fixed[fixed.length - 1];
+  if (!prev || /[.!?]\s*$/.test(prev.text)) text = text.replace(/^(\s*)([a-z])/, (_, sp, ch) => sp + ch.toUpperCase());
+  fixed.push({ ...c, text });
+}
+
+// The product name: "with own your take" -> "with Own Your Take".
+for (let i = 1; i + 2 < fixed.length; i++) {
+  const words = [i, i + 1, i + 2].map((j) => fixed[j].text.trim().toLowerCase());
+  if (fixed[i - 1].text.trim().toLowerCase() === "with" && words.join(" ") === "own your take") {
+    for (const j of [i, i + 1, i + 2]) fixed[j].text = fixed[j].text.replace(/[a-z]/, (ch) => ch.toUpperCase());
+  }
+}
+
+mkdirSync("public/captions", { recursive: true });
+writeFileSync(`public/captions/${id}.json`, JSON.stringify(fixed, null, 2) + "\n");
+console.log(`Wrote public/captions/${id}.json (${fixed.length} words, model ${MODEL})`);

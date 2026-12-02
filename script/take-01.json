@@ -1,0 +1,105 @@
+{
+  "id": "take-01",
+  "title": "The Freeze",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "headline": "One take. Hidden question.",
+      "slate": "TAKE 01",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "Your one-way video interview. The question appears. Thirty seconds to prep.",
+      "question": "Tell us about a time you solved a hard problem."
+    },
+    {
+      "id": "s2-freeze",
+      "type": "freeze",
+      "headline": "You *freeze*. The clock doesn't.",
+      "slate": "TAKE 01",
+      "answerSec": 60,
+      "window": "day",
+      "holdSec": 0.9,
+      "narration": "The red light comes on, and your mind goes blank."
+    },
+    {
+      "id": "s3-wrap",
+      "type": "wrap",
+      "headline": "That was the take.",
+      "slate": "TAKE 01",
+      "stamp": "THAT'S A WRAP",
+      "window": "day",
+      "narration": "The timer keeps running. That was your one take."
+    },
+    {
+      "id": "s4-rewind",
+      "type": "rewind",
+      "headline": "Rewind. Rehearse it first.",
+      "chip": "REWIND",
+      "narration": "Now rewind. Rehearse it first, with Own Your Take."
+    },
+    {
+      "id": "s5-practice",
+      "type": "practice",
+      "headline": "Record it. Watch it. Fix it.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05",
+        "TAKE 06",
+        "TAKE 07"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Structure",
+        "Relevance",
+        "Specificity",
+        "Impact",
+        "Delivery",
+        "Time use"
+      ],
+      "window": "night",
+      "narration": "Record it. Watch it back. Fix it. Go again."
+    },
+    {
+      "id": "s6-real",
+      "type": "real",
+      "headline": "Walk in having already done it.",
+      "slate": "TAKE 08",
+      "slateNote": "the real one",
+      "lockLine": "Your recording. Your call.",
+      "window": "day",
+      "narration": "So the real take isn't your first. And every recording stays yours."
+    },
+    {
+      "id": "s7-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com/demo",
+      "note": "No account needed.",
+      "narration": "Try a free take. No account needed.",
+      "holdSec": 1.1
+    }
+  ]
+}
