@@ -99,7 +99,16 @@ node scripts/verify.mjs take-NN
   with 'phone'") and re-run. "OwnYourTake" as one word, "buy" for "by" are fine.
 - Fix, re-run, re-verify. Report what you checked and anything you could not.
 
-## 5. Present
+## 5. Instagram copy
+
+Give every script a `"social"` block: `caption` (2–4 short paragraphs in the same voice, ending with
+"Your dream job deserves your best take. Try a free take at ownyourtake.com (link in bio)."), `hashtags`
+(generic ones only: #interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips …, never
+company, school or platform names) and `alt` (one plain sentence describing what happens). Then run
+`node scripts/posting-kit.mjs` to build `posting/<id>/` (video, cover, caption, alt). `POSTING.md` tells whoever
+posts how to do it and what not to change.
+
+## 6. Present
 
 Put the finished MP4s on one simple page (an Artifact with each video in a card: title, one-line story,
 length) and send the MP4 files. Commit with clear messages; don't push anywhere unless asked.

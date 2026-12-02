@@ -4,7 +4,7 @@ import { C, headline, BODY_FONT } from "../brand/tokens";
 import { ramp, wobbleCircle, wobblePath } from "../lib/anim";
 
 /** The hidden question card: shows "?" on its back, then flips (flip 0→1) to the question. */
-export const QuestionCard: React.FC<{ flip: number; text: string; style?: React.CSSProperties }> = ({ flip, text, style }) => {
+export const QuestionCard: React.FC<{ flip: number; text: string; label?: string; style?: React.CSSProperties }> = ({ flip, text, label = "QUESTION 1 OF 1", style }) => {
   const deg = flip * 180;
   const face: React.CSSProperties = {
     position: "absolute",
@@ -25,7 +25,7 @@ export const QuestionCard: React.FC<{ flip: number; text: string; style?: React.
           <div style={{ ...headline, fontSize: 150, color: C.teal, lineHeight: 1 }}>?</div>
         </div>
         <div style={{ ...face, background: C.bg, transform: "rotateY(180deg)" }}>
-          <div style={{ ...headline, fontSize: 26, letterSpacing: "0.14em", color: C.teal, marginBottom: 12 }}>QUESTION 1 OF 1</div>
+          <div style={{ ...headline, fontSize: 26, letterSpacing: "0.14em", color: C.teal, marginBottom: 12 }}>{label}</div>
           <div style={{ fontFamily: BODY_FONT, fontWeight: 700, fontSize: 44, lineHeight: 1.18, color: C.ink }}>{text}</div>
         </div>
       </div>

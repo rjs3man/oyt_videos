@@ -85,7 +85,7 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
           const show = pop(frame, fps, Math.max(0.2, t0 - 0.4));
           return (
             <div style={{ position: "absolute", left: 220, top: 960, scale: String(show), opacity: Math.min(1, show * 2) }}>
-              <QuestionCard flip={flipK} text={scene.cards[k]} />
+              <QuestionCard flip={flipK} text={scene.cards[k]} label="THE QUESTION" />
             </div>
           );
         })()

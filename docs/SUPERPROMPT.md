@@ -56,10 +56,12 @@ in the preview instead of answering; the 2-minute answer you have to say in 45 s
    `out/check/take-NN-captions.png` and `out/check/take-NN-scenes.png` yourself, and transcribe any line the
    voice check flags. Fix and re-run until clean. In particular the brand name must be heard as "Own Your
    Take" (not "On Your Take").
-5. Present all finished videos on one simple page (an Artifact: one card per video with its title, one-line
+5. Write each video's Instagram `social` block (caption, hashtags, alt text) and run
+   `node scripts/posting-kit.mjs`, so `posting/` is ready for whoever posts (see `POSTING.md`).
+6. Present all finished videos on one simple page (an Artifact: one card per video with its title, one-line
    story and length) and also send me the MP4s.
-6. Commit with clear messages (scripts, any new components). Don't push until I say so.
-7. Finish with a short summary: what each video is about, lengths, anything you couldn't verify.
+7. Commit with clear messages (scripts, any new components, the posting kit) and push to `main`.
+8. Finish with a short summary: what each video is about, lengths, anything you couldn't verify.
 
 ## Rules that override any idea
 
