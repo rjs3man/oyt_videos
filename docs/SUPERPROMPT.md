@@ -1,7 +1,7 @@
 # Superprompt: make new Own Your Take videos
 
 Paste everything below the line into a new Claude Code cloud session that has the `oyt-videos` repository
-attached (for example `rjs3man/oyt-videos`). Edit the **Ideas** list first, or leave it and Claude will pick.
+attached (for example `rjs3man/oyt_videos`). Edit the **Ideas** list first, or leave it and Claude will pick.
 
 ---
 
