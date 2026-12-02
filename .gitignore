@@ -9,3 +9,5 @@ out
 # Local tools and models
 .venv
 .whisper
+
+.venv-chatterbox
