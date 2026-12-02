@@ -65,6 +65,20 @@ for (let i = 1; i + 2 < fixed.length; i++) {
   }
 }
 
+// The web address is spoken as "Own Your Take dot com"; show it as ownyourtake.com.
+const letters = (w) => w.toLowerCase().replace(/[^a-z]/g, "");
+for (let i = 0; i < fixed.length; i++) {
+  for (let n = 6; n >= 1; n--) {
+    const span = fixed.slice(i, i + n);
+    if (span.length < n) continue;
+    if (["ownyourtakedotcom", "ownyourtakecom"].includes(span.map((c) => letters(c.text)).join(""))) {
+      const trail = span[n - 1].text.match(/[.,!?]*$/)[0];
+      fixed.splice(i, n, { ...span[0], text: " ownyourtake.com" + trail, endMs: span[n - 1].endMs });
+      break;
+    }
+  }
+}
+
 mkdirSync("public/captions", { recursive: true });
 writeFileSync(`public/captions/${id}.json`, JSON.stringify(fixed, null, 2) + "\n");
 console.log(`Wrote public/captions/${id}.json (${fixed.length} words, model ${MODEL})`);

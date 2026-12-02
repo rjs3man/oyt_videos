@@ -78,7 +78,7 @@ The arc that works: **the moment that goes wrong → rewind → practice montage
 - This is practice, not judgment. Never say or imply that the product scores, predicts, grades or improves your odds of getting hired.
 - Never claim any analysis of face, emotion, eye contact, posture, voice or accent.
 - No vendor names (say "one-way video interview"), no testimonials, numbers, star ratings or logos, and no schools.
-- The only product facts to use: the demo at ownyourtake.com/demo needs no account; recordings belong to the user; users choose browser-only or encrypted in their account.
+- The only product facts to use: it's free to start at ownyourtake.com (sign-up needed; there is no account-free demo); recordings belong to the user; users choose browser-only or encrypted in their account. Send viewers to the main page, ownyourtake.com.
 - Keep the voice direct and confident, and keep it fun. The pressure comes from the real interview, never from threats.
 
 ## One-time setup

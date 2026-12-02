@@ -107,9 +107,9 @@
       "window": "night",
       "narration": "So get the strange part out of the way in practice, with Own Your Take. Record, watch it back, go again.",
       "startSec": 8.721,
-      "durationSec": 6.365,
+      "durationSec": 6.367,
       "speechStartSec": 8.971,
-      "speechSec": 5.765
+      "speechSec": 5.767
     },
     {
       "id": "s4-real",
@@ -133,25 +133,25 @@
       "lens": true,
       "badge": "Your recording. Your call.",
       "narration": "By the real one, the lens is old news. And every take stays yours.",
-      "startSec": 15.087,
-      "durationSec": 4.625,
-      "speechStartSec": 15.337,
-      "speechSec": 4.025
+      "startSec": 15.088,
+      "durationSec": 4.621,
+      "speechStartSec": 15.338,
+      "speechSec": 4.021
     },
     {
       "id": "s5-end",
       "type": "end",
       "logo": "Own Your Take",
       "button": "Try a free take",
-      "url": "ownyourtake.com/demo",
-      "note": "No account needed.",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
       "holdSec": 1.1,
-      "narration": "Try a free take. No account needed.",
-      "startSec": 19.712,
-      "durationSec": 3.872,
-      "speechStartSec": 19.962,
-      "speechSec": 2.172
+      "narration": "Try a free take at Own Your Take dot com.",
+      "startSec": 19.709,
+      "durationSec": 3.766,
+      "speechStartSec": 19.959,
+      "speechSec": 2.066
     }
   ],
-  "durationSec": 23.583
+  "durationSec": 23.475
 }

@@ -1,9 +1,25 @@
 {
   "id": "take-04",
   "title": "The Lens",
-  "format": { "width": 1080, "height": 1920, "fps": 30 },
-  "voice": { "lang": "a", "candidates": ["af_heart", "am_michael"], "pick": "af_heart", "speed": 1.0 },
-  "timing": { "leadInSec": 0.25, "tailSec": 0.35, "minSceneSec": 2.4 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
   "thumbnailSec": 3.6,
   "scenes": [
     {
@@ -12,9 +28,19 @@
       "headline": "No faces. Just a lens.",
       "window": "day",
       "slate": "TAKE 01",
-      "character": { "mood": "calm", "tension": 0.25, "tensionTo": 0.6, "pose": "wave" },
+      "character": {
+        "mood": "calm",
+        "tension": 0.25,
+        "tensionTo": 0.6,
+        "pose": "wave"
+      },
       "rec": true,
-      "timer": { "kind": "answer", "from": 0, "to": 5, "limit": 60 },
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 5,
+        "limit": 60
+      },
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
@@ -25,9 +51,19 @@
       "type": "stage",
       "headline": "Talking to a dot is *weird*.",
       "window": "day",
-      "character": { "mood": "tense", "tension": 0.85, "talking": "speech", "sweat": true },
+      "character": {
+        "mood": "tense",
+        "tension": 0.85,
+        "talking": "speech",
+        "sweat": true
+      },
       "rec": true,
-      "timer": { "kind": "answer", "from": 5, "to": 12, "limit": 60 },
+      "timer": {
+        "kind": "answer",
+        "from": 5,
+        "to": 12,
+        "limit": 60
+      },
       "lens": true,
       "bubble": "tumbleweed",
       "narration": "Talking to a tiny dot feels strange the first time."
@@ -36,10 +72,29 @@
       "id": "s3-practice",
       "type": "practice",
       "headline": "So get weird in practice.",
-      "takes": ["TAKE 02", "TAKE 03", "TAKE 04", "TAKE 05", "TAKE 06", "TAKE 07"],
-      "poses": ["flail", "rest", "think", "talk", "talk", "wave"],
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05",
+        "TAKE 06",
+        "TAKE 07"
+      ],
+      "poses": [
+        "flail",
+        "rest",
+        "think",
+        "talk",
+        "talk",
+        "wave"
+      ],
       "playbackRate": "1.5×",
-      "checklist": ["Delivery", "Structure", "Relevance", "Impact"],
+      "checklist": [
+        "Delivery",
+        "Structure",
+        "Relevance",
+        "Impact"
+      ],
       "window": "night",
       "narration": "So get the strange part out of the way in practice, with Own Your Take. Record, watch it back, go again."
     },
@@ -50,9 +105,18 @@
       "window": "day",
       "slate": "TAKE 08",
       "slateNote": "the real one",
-      "character": { "mood": "calm", "pose": "talk", "talking": "speech" },
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
       "rec": true,
-      "timer": { "kind": "answer", "from": 0, "to": 20, "limit": 60 },
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 20,
+        "limit": 60
+      },
       "lens": true,
       "badge": "Your recording. Your call.",
       "narration": "By the real one, the lens is old news. And every take stays yours."
@@ -62,10 +126,10 @@
       "type": "end",
       "logo": "Own Your Take",
       "button": "Try a free take",
-      "url": "ownyourtake.com/demo",
-      "note": "No account needed.",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
       "holdSec": 1.1,
-      "narration": "Try a free take. No account needed."
+      "narration": "Try a free take at Own Your Take dot com."
     }
   ]
 }

@@ -1,9 +1,25 @@
 {
   "id": "take-05",
   "title": "Your story name",
-  "format": { "width": 1080, "height": 1920, "fps": 30 },
-  "voice": { "lang": "a", "candidates": ["af_heart", "am_michael"], "pick": "af_heart", "speed": 1.0 },
-  "timing": { "leadInSec": 0.25, "tailSec": 0.35, "minSceneSec": 2.4 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
   "thumbnailSec": 5,
   "scenes": [
     {
@@ -12,9 +28,21 @@
       "headline": "The *problem*, in five words.",
       "window": "day",
       "slate": "TAKE 01",
-      "character": { "mood": "tense", "tension": 0.6, "tensionTo": 0.9, "pose": "talk", "talking": "speech", "sweat": true },
+      "character": {
+        "mood": "tense",
+        "tension": 0.6,
+        "tensionTo": 0.9,
+        "pose": "talk",
+        "talking": "speech",
+        "sweat": true
+      },
       "rec": true,
-      "timer": { "kind": "answer", "from": 0, "to": 20, "limit": 60 },
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 20,
+        "limit": 60
+      },
       "bubble": "tumbleweed",
       "narration": "One or two short sentences about the moment that goes wrong."
     },
@@ -30,10 +58,27 @@
       "id": "s3-practice",
       "type": "practice",
       "headline": "Record it. Watch it. Fix it.",
-      "takes": ["TAKE 02", "TAKE 03", "TAKE 04", "TAKE 05"],
-      "poses": ["flail", "think", "talk", "thumbs"],
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05"
+      ],
+      "poses": [
+        "flail",
+        "think",
+        "talk",
+        "thumbs"
+      ],
       "playbackRate": "1.5×",
-      "checklist": ["Structure", "Relevance", "Specificity", "Impact", "Delivery", "Time use"],
+      "checklist": [
+        "Structure",
+        "Relevance",
+        "Specificity",
+        "Impact",
+        "Delivery",
+        "Time use"
+      ],
       "window": "night",
       "narration": "Record it, watch it back, fix it, go again."
     },
@@ -44,9 +89,18 @@
       "window": "day",
       "slate": "TAKE 06",
       "slateNote": "the real one",
-      "character": { "mood": "calm", "pose": "talk", "talking": "speech" },
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
       "rec": true,
-      "timer": { "kind": "answer", "from": 0, "to": 30, "limit": 60 },
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 30,
+        "limit": 60
+      },
       "badge": "Your recording. Your call.",
       "narration": "So the real take isn't your first. And every take stays yours."
     },
@@ -55,10 +109,10 @@
       "type": "end",
       "logo": "Own Your Take",
       "button": "Try a free take",
-      "url": "ownyourtake.com/demo",
-      "note": "No account needed.",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
       "holdSec": 1.1,
-      "narration": "Try a free take. No account needed."
+      "narration": "Try a free take at Own Your Take dot com."
     }
   ]
 }

@@ -33,9 +33,9 @@
       "window": "day",
       "narration": "One-way video interview. Sixty seconds to answer.",
       "startSec": 0.0,
-      "durationSec": 3.612,
+      "durationSec": 3.606,
       "speechStartSec": 0.25,
-      "speechSec": 3.012
+      "speechSec": 3.006
     },
     {
       "id": "s2-ramble",
@@ -59,9 +59,9 @@
       },
       "bubble": "ramble",
       "narration": "You start strong. Then you add one more thing. And another.",
-      "startSec": 3.612,
+      "startSec": 3.606,
       "durationSec": 3.571,
-      "speechStartSec": 3.862,
+      "speechStartSec": 3.856,
       "speechSec": 2.971
     },
     {
@@ -85,10 +85,10 @@
       "bubble": "ramble",
       "stamp": "CUT!",
       "narration": "Then the clock cuts you off, mid-sentence.",
-      "startSec": 7.183,
-      "durationSec": 2.565,
-      "speechStartSec": 7.433,
-      "speechSec": 1.965
+      "startSec": 7.178,
+      "durationSec": 2.566,
+      "speechStartSec": 7.428,
+      "speechSec": 1.966
     },
     {
       "id": "s4-rewind",
@@ -97,9 +97,9 @@
       "chip": "REWIND",
       "melt": false,
       "narration": "So rewind. Rehearse it first, with Own Your Take.",
-      "startSec": 9.748,
+      "startSec": 9.744,
       "durationSec": 3.384,
-      "speechStartSec": 9.998,
+      "speechStartSec": 9.994,
       "speechSec": 2.784
     },
     {
@@ -126,9 +126,9 @@
       ],
       "window": "night",
       "narration": "Watch it back at one and a half speed. Trim it. Try again.",
-      "startSec": 13.132,
+      "startSec": 13.128,
       "durationSec": 3.804,
-      "speechStartSec": 13.382,
+      "speechStartSec": 13.378,
       "speechSec": 3.204
     },
     {
@@ -152,9 +152,9 @@
       },
       "bubble": "bullets",
       "narration": "The real one: three clear points, and time to spare.",
-      "startSec": 16.936,
+      "startSec": 16.932,
       "durationSec": 3.373,
-      "speechStartSec": 17.186,
+      "speechStartSec": 17.182,
       "speechSec": 2.773
     },
     {
@@ -162,15 +162,15 @@
       "type": "end",
       "logo": "Own Your Take",
       "button": "Try a free take",
-      "url": "ownyourtake.com/demo",
-      "note": "No account needed.",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
       "holdSec": 1.1,
-      "narration": "Try a free take. No account needed.",
-      "startSec": 20.309,
-      "durationSec": 3.872,
-      "speechStartSec": 20.559,
-      "speechSec": 2.171
+      "narration": "Try a free take at Own Your Take dot com.",
+      "startSec": 20.304,
+      "durationSec": 3.766,
+      "speechStartSec": 20.554,
+      "speechSec": 2.066
     }
   ],
-  "durationSec": 24.18
+  "durationSec": 24.071
 }

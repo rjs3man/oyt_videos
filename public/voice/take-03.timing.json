@@ -21,7 +21,7 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 6.2,
+  "thumbnailSec": 4.85,
   "scenes": [
     {
       "id": "s1-great",
@@ -130,9 +130,9 @@
       "window": "night",
       "narration": "Bloopers are what practice is for. Laugh, fix it, go again.",
       "startSec": 12.836,
-      "durationSec": 3.968,
+      "durationSec": 3.965,
       "speechStartSec": 13.086,
-      "speechSec": 3.368
+      "speechSec": 3.365
     },
     {
       "id": "s6-real",
@@ -154,25 +154,25 @@
         "limit": 60
       },
       "narration": "So by the real take, it all feels familiar.",
-      "startSec": 16.804,
-      "durationSec": 2.991,
-      "speechStartSec": 17.054,
-      "speechSec": 2.391
+      "startSec": 16.801,
+      "durationSec": 2.986,
+      "speechStartSec": 17.051,
+      "speechSec": 2.386
     },
     {
       "id": "s7-end",
       "type": "end",
       "logo": "Own Your Take",
       "button": "Try a free take",
-      "url": "ownyourtake.com/demo",
-      "note": "No account needed.",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
       "holdSec": 1.1,
-      "narration": "Try a free take. No account needed.",
-      "startSec": 19.795,
-      "durationSec": 3.872,
-      "speechStartSec": 20.045,
-      "speechSec": 2.171
+      "narration": "Try a free take at Own Your Take dot com.",
+      "startSec": 19.787,
+      "durationSec": 3.766,
+      "speechStartSec": 20.037,
+      "speechSec": 2.066
     }
   ],
-  "durationSec": 23.666
+  "durationSec": 23.553
 }
