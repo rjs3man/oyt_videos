@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
     },
+    "tempo": 1.06,
     "used": "default"
   },
   "timing": {
@@ -34,9 +33,9 @@
       "window": "day",
       "narration": "One-way video interview. Sixty seconds. How hard can it be?",
       "startSec": 0.0,
-      "durationSec": 3.919,
+      "durationSec": 4.521,
       "speechStartSec": 0.25,
-      "speechSec": 3.319
+      "speechSec": 3.921
     },
     {
       "id": "s2-ramble",
@@ -59,14 +58,11 @@
         "limit": 60
       },
       "bubble": "ramble",
-      "narration": "You start strong. Then it's, oh, and one more thing. And another.",
-      "voiceStyle": {
-        "exaggeration": 0.75
-      },
-      "startSec": 3.919,
-      "durationSec": 3.924,
-      "speechStartSec": 4.169,
-      "speechSec": 3.324
+      "narration": "You start strong. Then it's, oh, and one more thing [chuckle] and another.",
+      "startSec": 4.521,
+      "durationSec": 5.551,
+      "speechStartSec": 4.771,
+      "speechSec": 4.951
     },
     {
       "id": "s3-cut",
@@ -88,11 +84,12 @@
       },
       "bubble": "ramble",
       "stamp": "CUT!",
-      "narration": "And the clock just cuts you off. Mid-sentence.",
-      "startSec": 7.843,
-      "durationSec": 3.076,
-      "speechStartSec": 8.093,
-      "speechSec": 2.476
+      "narration": "[groan] And the clock just cuts you off. Mid-sentence.",
+      "bubbleFrom": 0.55,
+      "startSec": 10.072,
+      "durationSec": 4.161,
+      "speechStartSec": 10.322,
+      "speechSec": 3.561
     },
     {
       "id": "s4-rewind",
@@ -101,10 +98,10 @@
       "chip": "REWIND",
       "melt": false,
       "narration": "Okay, rewind. Rehearse it first, with Own Your Take.",
-      "startSec": 10.919,
-      "durationSec": 3.1,
-      "speechStartSec": 11.169,
-      "speechSec": 2.5
+      "startSec": 14.233,
+      "durationSec": 3.577,
+      "speechStartSec": 14.483,
+      "speechSec": 2.977
     },
     {
       "id": "s5-practice",
@@ -130,10 +127,10 @@
       ],
       "window": "night",
       "narration": "Watch it back at one and a half speed. Trim the extra. Try again.",
-      "startSec": 14.019,
-      "durationSec": 3.939,
-      "speechStartSec": 14.269,
-      "speechSec": 3.339
+      "startSec": 17.81,
+      "durationSec": 4.508,
+      "speechStartSec": 18.06,
+      "speechSec": 3.908
     },
     {
       "id": "s6-real",
@@ -156,10 +153,10 @@
       },
       "bubble": "bullets",
       "narration": "Now? Three clear points, and time to spare.",
-      "startSec": 17.957,
-      "durationSec": 3.052,
-      "speechStartSec": 18.207,
-      "speechSec": 2.452
+      "startSec": 22.318,
+      "durationSec": 3.09,
+      "speechStartSec": 22.568,
+      "speechSec": 2.49
     },
     {
       "id": "s7-end",
@@ -170,11 +167,11 @@
       "note": "Free to start.",
       "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 21.009,
-      "durationSec": 4.02,
-      "speechStartSec": 21.259,
-      "speechSec": 2.52
+      "startSec": 25.408,
+      "durationSec": 3.604,
+      "speechStartSec": 25.658,
+      "speechSec": 2.104
     }
   ],
-  "durationSec": 25.029
+  "durationSec": 29.012
 }

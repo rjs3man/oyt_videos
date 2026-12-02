@@ -86,8 +86,8 @@ export const Slate: React.FC<{
         <div
           style={{
             position: "absolute",
-            top: 258,
-            left: 30,
+            top: 176,
+            left: 310,
             padding: "6px 18px",
             borderRadius: 999,
             background: C.teal,

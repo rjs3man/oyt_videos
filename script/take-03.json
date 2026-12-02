@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
-    }
+    },
+    "tempo": 1.06
   },
   "timing": {
     "leadInSec": 0.25,
@@ -61,10 +60,7 @@
         "limit": 60
       },
       "holdSec": 0.5,
-      "narration": "And then, right in the middle... achoo!",
-      "voiceStyle": {
-        "exaggeration": 0.85
-      }
+      "narration": "And then, right in the middle [sniff] achoo!"
     },
     {
       "id": "s3-who",
@@ -78,10 +74,7 @@
       },
       "rec": false,
       "bubble": "question",
-      "narration": "So, um... who gets to see that one?",
-      "voiceStyle": {
-        "exaggeration": 0.7
-      }
+      "narration": "[chuckle] So, um, who gets to see that one?"
     },
     {
       "id": "s4-choice",
@@ -118,7 +111,7 @@
         "Impact"
       ],
       "window": "night",
-      "narration": "Bloopers are what practice is for. Laugh it off, fix it, go again."
+      "narration": "[laugh] Bloopers are what practice is for. Laugh it off, fix it, go again."
     },
     {
       "id": "s6-real",

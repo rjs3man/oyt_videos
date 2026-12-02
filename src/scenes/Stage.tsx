@@ -39,8 +39,8 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
     ch.ice === true ? 1 : ch.ice === "form" ? Math.min(1, ramp(frame, [f(sp1 - 0.25), f(sp1 + 0.25)], [0, 1], Easing.out(Easing.back(1.4)))) : ch.ice === "melt" ? 1 - ramp(frame, [f(0.15), f(1.2)], [0, 1], linear) : 0;
   const sneeze = ch.pose === "sneeze" ? ramp(frame, [f(sp0 + 0.2), f(sp1 + 0.2)], [0, 1], linear) : 0;
 
-  const bubbleShow = scene.bubble ? Math.min(1, pop(frame, fps, scene.bubble === "ramble" || scene.bubble === "bullets" ? 0.15 : 0.6, 10)) : 0;
-  const bubbleP = ramp(frame, [f(0.2), f(Math.max(0.5, D - 0.3))], [0, 1], linear);
+  const bubbleShow = scene.bubble ? (scene.bubbleFrom ? 1 : Math.min(1, pop(frame, fps, scene.bubble === "ramble" || scene.bubble === "bullets" ? 0.15 : 0.6, 10))) : 0;
+  const bubbleP = ramp(frame, [f(0.2), f(Math.max(0.5, D - 0.3))], [scene.bubbleFrom ?? 0, 1], linear);
 
   const rec = scene.rec === "stop" ? s < D * 0.72 : Boolean(scene.rec);
   const timer = scene.timer;
@@ -75,7 +75,7 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
       {timer?.kind === "answer" ? <AnswerTimer elapsed={timerVal} limit={timer.limit ?? 60} style={{ right: 50, top: 560 }} /> : null}
       {timer?.kind === "prep" ? <PrepRing remaining={timerVal} total={timer.limit ?? timer.from} style={{ right: 50, top: 500 }} /> : null}
       {scene.slate ? (
-        <Slate text={scene.slate} note={scene.slateNote} timecodeSec={s} clapAt={0.35} style={{ left: 28, top: 470, rotate: "-8deg", scale: String(pop(frame, fps, 0)) }} />
+        <Slate text={scene.slate} note={scene.slateNote} timecodeSec={s} clapAt={0.35} style={{ left: 24, top: 418, rotate: "-6deg", transformOrigin: "0 0", scale: String(0.82 * pop(frame, fps, 0)) }} />
       ) : null}
       {scene.stamp && stampP > 0.01 ? (
         <div style={{ position: "absolute", top: 1010, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
@@ -88,7 +88,7 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
           <LockBadge text={scene.badge} style={{ position: "relative", scale: String(badgeP) }} />
         </div>
       ) : null}
-      {scene.bubble ? <Sfx name="pop" at={scene.bubble === "ramble" || scene.bubble === "bullets" ? 0.15 : 0.6} volume={0.3} /> : null}
+      {scene.bubble && !scene.bubbleFrom ? <Sfx name="pop" at={scene.bubble === "ramble" || scene.bubble === "bullets" ? 0.15 : 0.6} volume={0.3} /> : null}
       {scene.card ? <Sfx name="flip" at={1.0} volume={0.4} /> : null}
       {ch.ice === "form" ? <Sfx name="ice" at={sp1 - 0.25} volume={0.6} /> : null}
       {ch.pose === "sneeze" ? <Sfx name="boing" at={sp0 + 0.2 + 0.6 * (sp1 - sp0)} volume={0.35} /> : null}

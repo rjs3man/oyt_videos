@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
-    }
+    },
+    "tempo": 1.06
   },
   "timing": {
     "leadInSec": 0.25,
@@ -45,7 +44,7 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you... and a lens."
+      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you and a lens."
     },
     {
       "id": "s2-weird",
@@ -67,7 +66,7 @@
       },
       "lens": true,
       "bubble": "tumbleweed",
-      "narration": "And talking to a tiny dot? Super strange the first time."
+      "narration": "And talking to a tiny dot? [chuckle] Super strange the first time."
     },
     {
       "id": "s3-practice",

@@ -1,128 +1,185 @@
-// Word-timed captions for a take: whisper.cpp (via @remotion/install-whisper-cpp) on the narration WAV.
-// Usage: node scripts/captions.mjs [take-id]   (default: take-01)
+// Word-timed captions for a take.
+//   node scripts/captions.mjs [take-id]   (default: take-01)
+//
+// The script is the source of truth for the WORDS. whisper.cpp (via @remotion/install-whisper-cpp)
+// is used only for TIMING: its words are aligned to the script, so captions always read exactly
+// like the script, broken into short phrases that never cross a sentence.
+// Output: public/captions/<id>.json, Caption[] with pageBreakAfter marking the end of each phrase.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import {
-  downloadWhisperModel,
-  installWhisperCpp,
-  toCaptions,
-  transcribe,
-} from "@remotion/install-whisper-cpp";
+import { downloadWhisperModel, installWhisperCpp, toCaptions, transcribe } from "@remotion/install-whisper-cpp";
 
 const id = process.argv[2] ?? "take-01";
 const WHISPER_DIR = path.resolve(".whisper");
 const VERSION = "1.7.6";
 const MODEL = process.env.WHISPER_MODEL ?? "medium.en";
+const MAX_WORDS = 4;
+const MAX_CHARS = 24;
 
 const script = JSON.parse(readFileSync(`script/${id}.json`, "utf8"));
+const timing = JSON.parse(readFileSync(`public/voice/${id}.timing.json`, "utf8"));
 const wav = path.resolve(`public/voice/${id}.wav`);
-if (!existsSync(wav)) throw new Error(`Missing ${wav}. Run: npm run voice -- ${id}`);
+if (!existsSync(wav)) throw new Error(`Missing ${wav}. Run: npm run make -- ${id}`);
 
 await installWhisperCpp({ to: WHISPER_DIR, version: VERSION });
 await downloadWhisperModel({ model: MODEL, folder: WHISPER_DIR });
-
-// whisper.cpp needs 16 kHz mono 16-bit PCM.
 const tmp = path.resolve(`.whisper/${id}-16k.wav`);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", wav, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", tmp]);
+const output = await transcribe({ inputPath: tmp, whisperPath: WHISPER_DIR, whisperCppVersion: VERSION, model: MODEL, tokenLevelTimestamps: true, printOutput: false });
+const { captions: tokens } = toCaptions({ whisperCppOutput: output });
 
-const output = await transcribe({
-  inputPath: tmp,
-  whisperPath: WHISPER_DIR,
-  whisperCppVersion: VERSION,
-  model: MODEL,
-  tokenLevelTimestamps: true,
-  printOutput: false,
-});
-const { captions } = toCaptions({ whisperCppOutput: output });
-
-// Whisper gives sub-word tokens ("Ow" + "n"). Join any token without a leading space onto the one before.
-const words = [];
-for (const c of captions) {
-  const prev = words[words.length - 1];
+// 1. Whisper's sub-word tokens -> words with times.
+const heard = [];
+for (const c of tokens) {
+  const prev = heard[heard.length - 1];
   if (prev && !/^\s/.test(c.text)) {
     prev.text += c.text;
     prev.endMs = c.endMs;
-  } else {
-    words.push({ ...c });
+  } else if (c.text.trim()) {
+    heard.push({ text: c.text.trim(), startMs: c.startMs, endMs: c.endMs });
   }
 }
 
-// Tidy: drop quote marks and empty tokens, start sentences with a capital.
-const fixed = [];
-for (const c of words) {
-  let text = c.text.replace(/["\u201c\u201d]/g, "");
-  if (text.trim() === "") continue;
-  const prev = fixed[fixed.length - 1];
-  if (!prev || /[.!?]\s*$/.test(prev.text)) text = text.replace(/^(\s*)([a-z])/, (_, sp, ch) => sp + ch.toUpperCase());
-  fixed.push({ ...c, text });
-}
-
-// The product name: "with own your take" -> "with Own Your Take".
-for (let i = 1; i + 2 < fixed.length; i++) {
-  const three = [i, i + 1, i + 2].map((j) => fixed[j].text.trim().toLowerCase().replace(/[.,!?]$/, ""));
-  if (fixed[i - 1].text.trim().toLowerCase() === "with" && three.join(" ") === "own your take") {
-    for (const j of [i, i + 1, i + 2]) fixed[j].text = fixed[j].text.replace(/[a-zA-Z]/, (ch) => ch.toUpperCase());
-  }
-}
-
-// The web address is spoken as "Own Your Take dot com"; show it as ownyourtake.com.
-const letters = (w) => w.toLowerCase().replace(/[^a-z]/g, "");
-for (let i = 0; i < fixed.length; i++) {
-  for (let n = 6; n >= 1; n--) {
-    const span = fixed.slice(i, i + n);
-    if (span.length < n) continue;
-    if (["ownyourtakedotcom", "ownyourtakecom"].includes(span.map((c) => letters(c.text)).join(""))) {
-      const trail = span[n - 1].text.match(/[.,!?]*$/)[0];
-      fixed.splice(i, n, { ...span[0], text: " ownyourtake.com" + trail, endMs: span[n - 1].endMs });
-      break;
+// 2. The script's words, scene by scene (performance tags like [chuckle] removed; URL written as shown on screen).
+const spoken = (t) => t.replace(/\s*\[[a-z ]+\]\s*/g, " ").replace(/Own Your Take dot com/gi, "ownyourtake.com").trim();
+const SAME = { buy: "by", bye: "by", "30": "thirty", "60": "sixty", ok: "okay", ownyourtakecom: "ownyourtakecom" };
+const key = (w) => {
+  const k = w.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return SAME[k] ?? k;
+};
+const sw = []; // script words; pauseAfter = a performance tag ([gasp], [sigh]…) follows this word
+timing.scenes.forEach((scene, si) => {
+  const parts = scene.narration.replace(/Own Your Take dot com/gi, "ownyourtake.com").split(/(\[[a-z ]+\])/);
+  for (const part of parts) {
+    if (/^\[[a-z ]+\]$/.test(part)) {
+      if (sw.length && sw[sw.length - 1].scene === si) sw[sw.length - 1].pauseAfter = true;
+      continue;
     }
+    for (const w of part.split(/\s+/).filter(Boolean)) sw.push({ text: w, scene: si });
   }
+});
+
+// Whisper sometimes splits "ownyourtake.com" or "achoo" into several words: join runs that spell a script word.
+const hk = [];
+for (let i = 0; i < heard.length; i++) {
+  let joined = null;
+  for (let n = 5; n >= 2 && !joined; n--) {
+    const run = heard.slice(i, i + n);
+    if (run.length < n) continue;
+    const k = run.map((h) => key(h.text)).join("").replace("dotcom", "com");
+    if (sw.some((s) => key(s.text) === k)) joined = { text: run.map((h) => h.text).join(" "), startMs: run[0].startMs, endMs: run[n - 1].endMs, n };
+  }
+  if (joined) {
+    hk.push(joined);
+    i += joined.n - 1;
+  } else hk.push(heard[i]);
 }
 
-// Check the voice said the script: list script words whisper didn't hear (TTS can skip or garble words).
-const norm = (t) => t.toLowerCase().replace(/ownyourtake\.com/g, "own your take dot com").replace(/\b30\b/g, "thirty").replace(/\b60\b/g, "sixty").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
-const heard = new Set(norm(fixed.map((c) => c.text).join(" ")));
-const missing = script.scenes.flatMap((s) => norm(s.narration).filter((w) => !heard.has(w)).map((w) => `${s.id}:${w}`));
+// 3. Voice check: script words whisper didn't hear (expressive TTS can skip or slur a word).
+const FILLER = new Set(["a", "an", "the", "and", "then", "so", "it", "to", "at", "of", "in", "on", "or", "um", "oh", "yep", "now", "just"]);
+const heardSet = new Set(hk.map((h) => key(h.text)));
+const missing = sw.filter((w) => !heardSet.has(key(w.text)) && !FILLER.has(key(w.text))).map((w) => w.text);
 console.log(missing.length ? `CHECK: not heard -> ${missing.join(", ")}` : "Voice check: every script word was heard.");
-// Spell captions like the script. Whisper hears homophones ("buy" for "by") and splits words ("Ah, choo").
-// The voice check above already ran on what whisper heard, so this only changes spelling, not timing.
-{
-  const scriptWords = script.scenes
-    .flatMap((s) => s.narration.replace(/Own Your Take dot com/gi, "ownyourtake.com").split(/\s+/))
-    .filter((w) => w.replace(/[^A-Za-z0-9]/g, "") !== "");
-  const key = (w) => w.toLowerCase().replace(/[^a-z0-9.]/g, "").replace(/\.$/, "");
-  const a = fixed.map((c) => key(c.text));
-  const b = scriptWords.map(key);
-  // Longest-common-subsequence alignment of caption words to script words.
-  const n = a.length, m = b.length;
-  const L = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  const out = [];
-  let i = 0, j = 0;
-  const flush = (ci, cj) => {
-    // Unmatched caption tokens [i, ci) correspond to script words [j, cj): respell them.
-    const caps = fixed.slice(i, ci), words = scriptWords.slice(j, cj);
-    if (caps.length === 0) return;
-    if (words.length === 0) { out.push(...caps); return; }
-    const k = Math.min(caps.length, words.length);
-    for (let x = 0; x < k; x++) {
-      const last = x === k - 1;
-      const spoken = last ? words.slice(x).join(" ") : words[x];
-      out.push({ ...caps[x], text: " " + spoken, endMs: last ? caps[caps.length - 1].endMs : caps[x].endMs });
-    }
-  };
-  while (i < n && j < m) {
-    if (a[i] === b[j]) { out.push(fixed[i]); i++; j++; continue; }
-    let ci = i, cj = j;
-    while (ci < n && cj < m && a[ci] !== b[cj]) { if (L[ci + 1][cj] >= L[ci][cj + 1]) ci++; else cj++; }
-    flush(ci, cj);
-    i = ci; j = cj;
+
+// 4. Align heard words to script words (longest common subsequence) and take their times.
+const a = hk.map((h) => key(h.text));
+const b = sw.map((w) => key(w.text));
+const L = Array.from({ length: a.length + 1 }, () => new Int32Array(b.length + 1));
+for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+  if (a[i] === b[j]) {
+    sw[j].startMs = hk[i].startMs;
+    sw[j].endMs = hk[i].endMs;
+    i++;
+    j++;
+  } else if (L[i + 1][j] >= L[i][j + 1]) i++;
+  else j++;
+}
+// Unmatched script words: spread them evenly in the gap between their timed neighbours,
+// bounded by their scene's speech window.
+for (let j = 0; j < sw.length; j++) {
+  if (sw[j].startMs !== undefined) continue;
+  let k = j;
+  while (k < sw.length && sw[k].startMs === undefined) k++;
+  const sc = timing.scenes[sw[j].scene];
+  const lo = Math.max(j > 0 ? sw[j - 1].endMs : 0, sc.speechStartSec * 1000);
+  const hi = Math.min(k < sw.length ? sw[k].startMs : Infinity, (sc.speechStartSec + sc.speechSec) * 1000);
+  const step = Math.max(80, (hi - lo) / (k - j));
+  for (let x = j; x < k; x++) {
+    sw[x].startMs = Math.round(lo + (x - j) * step);
+    sw[x].endMs = Math.round(lo + (x - j + 1) * step);
   }
-  flush(n, m);
-  fixed.splice(0, fixed.length, ...out);
+  j = k - 1;
+}
+
+// 5. Phrases, split the way a person would pause. Each sentence (never crossing a scene) is cut into
+//    chunks of 1–4 words (max MAX_CHARS) by choosing the cheapest set of break points:
+//    breaking after a comma or a performance tag is good, before "and/with/at/…" is fine,
+//    after "the/your/one/…" is bad, and a lone word is bad.
+const BREAK_BEFORE = new Set(["and", "but", "or", "so", "then", "with", "at", "to", "that", "because", "if", "when", "while", "for", "in", "on", "by"]);
+const NO_END = new Set(["the", "a", "an", "your", "my", "our", "their", "his", "her", "its", "this", "every", "one", "no", "of", "to", "very", "totally", "super", "tiny", "and", "or", "at", "with", "in", "on", "by", "for", "it's", "you'd", "isn't", "how", "what", "who", "so", "red", "real", "free", "clear", "own", "video", "one-way", "first", "tiny", "three"]);
+const bare = (w) => w.toLowerCase().replace(/[^a-z']/g, "");
+const breakCost = (w, next) => {
+  let c = 0;
+  if (/[,;:]$/.test(w.text) || w.pauseAfter) c -= 2;
+  if (next && BREAK_BEFORE.has(bare(next.text))) c -= 0.8;
+  if (NO_END.has(bare(w.text)) && !/[,;:]$/.test(w.text) && !w.pauseAfter) c += 4;
+  return c;
+};
+const chunkCost = (ws, sentenceLen) => {
+  const chars = ws.map((w) => w.text).join(" ").length;
+  if (ws.length > MAX_WORDS || (chars > MAX_CHARS && ws.length > 1)) return Infinity;
+  if (ws.length === 1 && sentenceLen > 1) return 5;
+  return { 2: 0.6, 3: 0, 4: 0.2 }[ws.length] ?? 0;
+};
+const sentences = [];
+let sent = [];
+sw.forEach((w, j) => {
+  sent.push(w);
+  const next = sw[j + 1];
+  if (/[.?!…]$/.test(w.text) || !next || next.scene !== w.scene) {
+    sentences.push(sent);
+    sent = [];
+  }
+});
+const out = [];
+for (const S of sentences) {
+  // best[i] = cheapest way to split S[0..i)
+  const best = [{ cost: 0, prev: -1 }];
+  for (let i = 1; i <= S.length; i++) {
+    best[i] = { cost: Infinity, prev: -1 };
+    for (let k = Math.max(0, i - MAX_WORDS); k < i; k++) {
+      const c = best[k].cost + chunkCost(S.slice(k, i), S.length) + (i < S.length ? breakCost(S[i - 1], S[i]) : 0);
+      if (c < best[i].cost) best[i] = { cost: c, prev: k };
+    }
+  }
+  const cuts = [];
+  for (let i = S.length; i > 0; i = best[i].prev) cuts.unshift([best[i].prev, i]);
+  for (const [k, i] of cuts) {
+    S.slice(k, i).forEach((w, x, arr) =>
+      out.push({
+        text: (x ? " " : "") + w.text,
+        startMs: w.startMs,
+        endMs: Math.max(w.endMs, w.startMs + 60),
+        timestampMs: null,
+        confidence: null,
+        ...(x === arr.length - 1 ? { pageBreakAfter: true } : {}),
+      }),
+    );
+  }
 }
 
 mkdirSync("public/captions", { recursive: true });
-writeFileSync(`public/captions/${id}.json`, JSON.stringify(fixed, null, 2) + "\n");
-console.log(`Wrote public/captions/${id}.json (${fixed.length} words, model ${MODEL})`);
+writeFileSync(`public/captions/${id}.json`, JSON.stringify(out, null, 2) + "\n");
+const phrases = [];
+let cur = "";
+for (const c of out) {
+  cur += c.text;
+  if (c.pageBreakAfter) {
+    phrases.push(cur.trim());
+    cur = "";
+  }
+}
+console.log(`Wrote public/captions/${id}.json (${out.length} words, ${phrases.length} phrases, model ${MODEL})`);
+console.log(phrases.map((p) => `  | ${p}`).join("\n"));

@@ -16,7 +16,7 @@ const SpeechBox: React.FC<{ x: number; y: number; w: number; h: number; seed: st
   return (
     <g>
       <path
-        d={wobblePoly(seed, frame, [[x + 24, y], [x + w - 24, y], [x + w, y + 24], [x + w, y + h - 24], [x + w - 24, y + h], [x + 90, y + h], [x + 30, y + h + 50], [x + 50, y + h], [x + 24, y + h], [x, y + h - 24], [x, y + 24]], 1.4, true)}
+        d={wobblePoly(seed, frame, [[x + 24, y], [x + w - 24, y], [x + w, y + 24], [x + w, y + h - 24], [x + w - 24, y + h], [x + 70, y + h], [x - 20, y + h + 40], [x + 34, y + h], [x + 24, y + h], [x, y + h - 24], [x, y + 24]], 1.4, true)}
         fill={C.bg}
         {...ink}
       />
@@ -25,19 +25,40 @@ const SpeechBox: React.FC<{ x: number; y: number; w: number; h: number; seed: st
   );
 };
 
-const RAMBLE = ["So, basically…", "and also…", "which reminds me…", "oh, and one more…", "anyway, so…", "where was I…"];
+const RAMBLE = ["So, basically…", "and also…", "which reminds me…", "oh, and one more…", "anyway, so…", "wait, where was I…", "and another thing…", "so, um…"];
 
-/** Ramble: the speech bubble keeps growing, line after line, until it spills off the frame. */
+/** Ramble: the bubble keeps filling, line after line, older lines scrolling off the top. */
 const Ramble: React.FC<{ p: number }> = ({ p }) => {
-  const lines = Math.min(RAMBLE.length, Math.floor(p * (RAMBLE.length + 0.6)) + 1);
-  const h = 70 + lines * 52;
+  const x = 548;
+  const y = 64;
+  const w = 334;
+  const h = 236;
+  const lineH = 48;
+  const shown = 1 + p * (RAMBLE.length - 1); // fractional: the newest line slides in
+  const n = Math.floor(shown);
+  const slide = shown - n;
+  const scroll = Math.max(0, shown - 4) * lineH;
   return (
-    <SpeechBox x={548} y={Math.max(-200, 250 - h)} w={340} h={h} seed="ramble">
-      {RAMBLE.slice(0, lines).map((t, i) => (
-        <text key={t} x={572} y={Math.max(-200, 250 - h) + 62 + i * 52} fontFamily={BODY_FONT} fontWeight={800} fontSize={34} fill={i === lines - 1 ? C.teal : C.ink}>
-          {t}
-        </text>
-      ))}
+    <SpeechBox x={x} y={y} w={w} h={h} seed="ramble">
+      <clipPath id="rambleClip">
+        <rect x={x + 8} y={y + 10} width={w - 16} height={h - 20} />
+      </clipPath>
+      <g clipPath="url(#rambleClip)">
+        {RAMBLE.slice(0, Math.min(RAMBLE.length, n + 1)).map((t, i) => (
+          <text
+            key={t}
+            x={x + 22}
+            y={y + 52 + i * lineH - scroll}
+            fontFamily={BODY_FONT}
+            fontWeight={800}
+            fontSize={29}
+            fill={i >= n - 1 ? C.teal : C.ink}
+            opacity={i === n ? slide : 1}
+          >
+            {t}
+          </text>
+        ))}
+      </g>
     </SpeechBox>
   );
 };

@@ -1,471 +1,495 @@
 [
   {
     "text": "One-way",
-    "startMs": 210,
-    "endMs": 490,
-    "timestampMs": 480,
-    "confidence": 0.349801
+    "startMs": 0,
+    "endMs": 640,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " video",
-    "startMs": 490,
-    "endMs": 850,
-    "timestampMs": 980,
-    "confidence": 0.883172
+    "startMs": 640,
+    "endMs": 1050,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " interview,",
-    "startMs": 850,
-    "endMs": 1740,
-    "timestampMs": 1380,
-    "confidence": 0.993176
+    "text": " interview.",
+    "startMs": 1050,
+    "endMs": 2070,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " Sixty",
-    "startMs": 1740,
-    "endMs": 2000,
-    "timestampMs": 2020,
-    "confidence": 0.805869
+    "text": "Sixty",
+    "startMs": 2070,
+    "endMs": 2400,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " seconds,",
-    "startMs": 2000,
-    "endMs": 2640,
-    "timestampMs": 2420,
-    "confidence": 0.994203
+    "text": " seconds.",
+    "startMs": 2400,
+    "endMs": 3190,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " how",
-    "startMs": 2640,
-    "endMs": 2740,
-    "timestampMs": 2760,
-    "confidence": 0.86849
+    "text": "How",
+    "startMs": 3190,
+    "endMs": 3300,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " hard",
-    "startMs": 2740,
-    "endMs": 3090,
-    "timestampMs": 2940,
-    "confidence": 0.992833
+    "startMs": 3300,
+    "endMs": 3700,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " can",
-    "startMs": 3090,
-    "endMs": 3340,
-    "timestampMs": 3100,
-    "confidence": 0.989549
+    "text": "can",
+    "startMs": 3700,
+    "endMs": 4000,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " it",
-    "startMs": 3340,
-    "endMs": 3690,
-    "timestampMs": 3200,
-    "confidence": 0.996485
+    "startMs": 4000,
+    "endMs": 4400,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " be?",
-    "startMs": 3690,
-    "endMs": 4000,
-    "timestampMs": 3500,
-    "confidence": 0.999222
+    "startMs": 4400,
+    "endMs": 4840,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " You",
-    "startMs": 4000,
-    "endMs": 4300,
-    "timestampMs": 4340,
-    "confidence": 0.989359
+    "text": "You",
+    "startMs": 4840,
+    "endMs": 5130,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " start",
-    "startMs": 4300,
-    "endMs": 4490,
-    "timestampMs": 4580,
-    "confidence": 0.998388
+    "startMs": 5130,
+    "endMs": 5480,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " strong,",
-    "startMs": 4490,
-    "endMs": 5000,
-    "timestampMs": 4960,
-    "confidence": 0.996424
+    "text": " strong.",
+    "startMs": 5480,
+    "endMs": 6150,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " then",
-    "startMs": 5000,
-    "endMs": 5250,
-    "timestampMs": 5360,
-    "confidence": 0.972196
+    "text": "Then",
+    "startMs": 6150,
+    "endMs": 6430,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " it's",
-    "startMs": 5250,
-    "endMs": 5500,
-    "timestampMs": 5480,
-    "confidence": 0.987807
+    "text": " it's,",
+    "startMs": 6430,
+    "endMs": 7010,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " oh,",
-    "startMs": 5500,
-    "endMs": 5740,
-    "timestampMs": 5880,
-    "confidence": 0.482906
+    "startMs": 7010,
+    "endMs": 7490,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " and",
-    "startMs": 5740,
-    "endMs": 5890,
-    "timestampMs": 6140,
-    "confidence": 0.911755
+    "text": "and",
+    "startMs": 7490,
+    "endMs": 7970,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " one",
-    "startMs": 5890,
-    "endMs": 6060,
-    "timestampMs": 6280,
-    "confidence": 0.990441
+    "startMs": 7970,
+    "endMs": 8040,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " more",
-    "startMs": 6060,
-    "endMs": 6290,
-    "timestampMs": 6400,
-    "confidence": 0.995205
+    "startMs": 8040,
+    "endMs": 8340,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " thing,",
-    "startMs": 6290,
-    "endMs": 6800,
-    "timestampMs": 6680,
-    "confidence": 0.997132
+    "text": " thing",
+    "startMs": 8340,
+    "endMs": 9280,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " and",
-    "startMs": 6800,
-    "endMs": 7160,
-    "timestampMs": 7060,
-    "confidence": 0.918555
+    "text": "and",
+    "startMs": 9280,
+    "endMs": 9640,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " another.",
-    "startMs": 7160,
-    "endMs": 8000,
-    "timestampMs": 7360,
-    "confidence": 0.940256
+    "startMs": 9640,
+    "endMs": 10260,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " And",
-    "startMs": 8000,
-    "endMs": 8300,
-    "timestampMs": 8360,
-    "confidence": 0.955154
+    "text": "And",
+    "startMs": 11490,
+    "endMs": 11560,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " the",
-    "startMs": 8300,
-    "endMs": 8420,
-    "timestampMs": 8480,
-    "confidence": 0.944487
+    "startMs": 11560,
+    "endMs": 11620,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " clock",
-    "startMs": 8420,
-    "endMs": 8770,
-    "timestampMs": 8640,
-    "confidence": 0.988155
+    "startMs": 11600,
+    "endMs": 11880,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " just",
-    "startMs": 8770,
-    "endMs": 9050,
-    "timestampMs": 8820,
-    "confidence": 0.964464
+    "text": "just",
+    "startMs": 11880,
+    "endMs": 12010,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " cuts",
-    "startMs": 9050,
-    "endMs": 9330,
-    "timestampMs": 9020,
-    "confidence": 0.996584
+    "startMs": 12010,
+    "endMs": 12190,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " you",
-    "startMs": 9330,
-    "endMs": 9730,
-    "timestampMs": 9180,
-    "confidence": 0.997969
+    "startMs": 12190,
+    "endMs": 12330,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " off,",
-    "startMs": 9730,
-    "endMs": 9890,
-    "timestampMs": 9500,
-    "confidence": 0.999169
+    "text": " off.",
+    "startMs": 12330,
+    "endMs": 12560,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " mid-sentence.",
-    "startMs": 9890,
-    "endMs": 11000,
-    "timestampMs": 9960,
-    "confidence": 0.989722
+    "text": "Mid-sentence.",
+    "startMs": 12560,
+    "endMs": 13280,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " Okay,",
-    "startMs": 11000,
-    "endMs": 11370,
-    "timestampMs": 11500,
-    "confidence": 0.53126
+    "text": "Okay,",
+    "startMs": 13280,
+    "endMs": 14270,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " rewind,",
-    "startMs": 11370,
-    "endMs": 11860,
-    "timestampMs": 11800,
-    "confidence": 0.991145
+    "text": " rewind.",
+    "startMs": 14270,
+    "endMs": 15760,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " rehearse",
-    "startMs": 11860,
-    "endMs": 12350,
-    "timestampMs": 12340,
-    "confidence": 0.992137
+    "text": "Rehearse",
+    "startMs": 15760,
+    "endMs": 16320,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " it",
-    "startMs": 12350,
-    "endMs": 12740,
-    "timestampMs": 12540,
-    "confidence": 0.971087
+    "startMs": 16320,
+    "endMs": 16460,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " first",
-    "startMs": 12740,
-    "endMs": 12790,
-    "timestampMs": 12760,
-    "confidence": 0.978853
+    "text": " first,",
+    "startMs": 16460,
+    "endMs": 16810,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " with",
-    "startMs": 12790,
-    "endMs": 13040,
-    "timestampMs": 13020,
-    "confidence": 0.963391
+    "text": "with",
+    "startMs": 16810,
+    "endMs": 17090,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " Own",
-    "startMs": 13040,
-    "endMs": 13220,
-    "timestampMs": 13160,
-    "confidence": 0.247688
+    "startMs": 17090,
+    "endMs": 17300,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " Your",
-    "startMs": 13220,
-    "endMs": 13640,
-    "timestampMs": 13280,
-    "confidence": 0.924761
+    "startMs": 17300,
+    "endMs": 17740,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " Take.",
-    "startMs": 13640,
-    "endMs": 14000,
-    "timestampMs": 13500,
-    "confidence": 0.997231
+    "startMs": 17740,
+    "endMs": 18120,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " Watch",
-    "startMs": 14000,
-    "endMs": 14320,
-    "timestampMs": 14500,
-    "confidence": 0.995076
+    "text": "Watch",
+    "startMs": 18120,
+    "endMs": 18490,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " it",
-    "startMs": 14320,
-    "endMs": 14440,
-    "timestampMs": 14640,
-    "confidence": 0.996881
+    "startMs": 18490,
+    "endMs": 18640,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " back",
-    "startMs": 14440,
-    "endMs": 14680,
-    "timestampMs": 14780,
-    "confidence": 0.99859
+    "startMs": 18640,
+    "endMs": 18970,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " at",
-    "startMs": 14680,
-    "endMs": 14810,
-    "timestampMs": 14960,
-    "confidence": 0.994321
+    "text": "at",
+    "startMs": 18970,
+    "endMs": 19090,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " one",
-    "startMs": 14810,
-    "endMs": 15000,
-    "timestampMs": 15080,
-    "confidence": 0.680231
+    "startMs": 19090,
+    "endMs": 19310,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " and",
-    "startMs": 15000,
-    "endMs": 15190,
-    "timestampMs": 15180,
-    "confidence": 0.694474
+    "text": "and",
+    "startMs": 19310,
+    "endMs": 19530,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " a",
-    "startMs": 15190,
-    "endMs": 15240,
-    "timestampMs": 15300,
-    "confidence": 0.968428
+    "startMs": 19530,
+    "endMs": 19600,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " half",
-    "startMs": 15240,
-    "endMs": 15730,
-    "timestampMs": 15360,
-    "confidence": 0.999184
+    "startMs": 19600,
+    "endMs": 20100,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " speed,",
-    "startMs": 15730,
-    "endMs": 16000,
-    "timestampMs": 15740,
-    "confidence": 0.983082
+    "text": " speed.",
+    "startMs": 20100,
+    "endMs": 20420,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " trim",
-    "startMs": 16000,
-    "endMs": 16320,
-    "timestampMs": 16220,
-    "confidence": 0.840584
+    "text": "Trim",
+    "startMs": 20420,
+    "endMs": 20770,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " the",
-    "startMs": 16320,
-    "endMs": 16640,
-    "timestampMs": 16400,
-    "confidence": 0.99644
+    "startMs": 20770,
+    "endMs": 20940,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " extra,",
-    "startMs": 16640,
-    "endMs": 17110,
-    "timestampMs": 16720,
-    "confidence": 0.940168
+    "text": " extra.",
+    "startMs": 20940,
+    "endMs": 21480,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " try",
-    "startMs": 17110,
-    "endMs": 17340,
-    "timestampMs": 17080,
-    "confidence": 0.982122
+    "text": "Try",
+    "startMs": 21480,
+    "endMs": 21690,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " again.",
-    "startMs": 17340,
-    "endMs": 18000,
-    "timestampMs": 17420,
-    "confidence": 0.998441
+    "startMs": 21690,
+    "endMs": 22360,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " Now,",
-    "startMs": 18000,
-    "endMs": 18380,
-    "timestampMs": 18560,
-    "confidence": 0.987692
+    "text": "Now?",
+    "startMs": 22360,
+    "endMs": 22810,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " three",
-    "startMs": 18380,
-    "endMs": 18770,
-    "timestampMs": 19140,
-    "confidence": 0.806218
+    "text": "Three",
+    "startMs": 22810,
+    "endMs": 23260,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " clear",
-    "startMs": 18770,
-    "endMs": 19160,
-    "timestampMs": 19360,
-    "confidence": 0.996894
+    "startMs": 23260,
+    "endMs": 23690,
+    "timestampMs": null,
+    "confidence": null
   },
   {
-    "text": " points",
-    "startMs": 19160,
-    "endMs": 19740,
-    "timestampMs": 19680,
-    "confidence": 0.995456
+    "text": " points,",
+    "startMs": 23690,
+    "endMs": 24370,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " and",
-    "startMs": 19740,
-    "endMs": 19880,
-    "timestampMs": 19940,
-    "confidence": 0.660813
+    "text": "and",
+    "startMs": 24370,
+    "endMs": 24530,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " time",
-    "startMs": 19880,
-    "endMs": 20170,
-    "timestampMs": 20100,
-    "confidence": 0.997874
+    "startMs": 24530,
+    "endMs": 24880,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " to",
-    "startMs": 20170,
-    "endMs": 20320,
-    "timestampMs": 20260,
-    "confidence": 0.998243
+    "startMs": 24880,
+    "endMs": 25060,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " spare.",
-    "startMs": 20320,
-    "endMs": 21000,
-    "timestampMs": 20540,
-    "confidence": 0.999314
+    "startMs": 25060,
+    "endMs": 25820,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " Try",
-    "startMs": 21000,
-    "endMs": 21300,
-    "timestampMs": 21500,
-    "confidence": 0.93147
+    "text": "Try",
+    "startMs": 25820,
+    "endMs": 26060,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " a",
-    "startMs": 21300,
-    "endMs": 21380,
-    "timestampMs": 21700,
-    "confidence": 0.997223
+    "startMs": 26060,
+    "endMs": 26120,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " free",
-    "startMs": 21380,
-    "endMs": 21760,
-    "timestampMs": 21840,
-    "confidence": 0.966047
+    "startMs": 26100,
+    "endMs": 26300,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " take",
-    "startMs": 21760,
-    "endMs": 22130,
-    "timestampMs": 22140,
-    "confidence": 0.97497
+    "startMs": 26300,
+    "endMs": 26540,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   },
   {
-    "text": " at",
-    "startMs": 22130,
-    "endMs": 22330,
-    "timestampMs": 22420,
-    "confidence": 0.991344
+    "text": "at",
+    "startMs": 26540,
+    "endMs": 26670,
+    "timestampMs": null,
+    "confidence": null
   },
   {
     "text": " ownyourtake.com.",
-    "startMs": 22330,
-    "endMs": 24000,
-    "timestampMs": 22640,
-    "confidence": 0.428769
+    "startMs": 26670,
+    "endMs": 27720,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
   }
 ]

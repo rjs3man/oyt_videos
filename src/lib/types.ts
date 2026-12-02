@@ -47,6 +47,8 @@ export type Scene = {
   rec?: boolean | "stop";
   timer?: { kind: "prep" | "answer"; from: number; to: number; limit?: number };
   bubble?: BubbleKind;
+  /** 0–1: where the bubble animation starts (e.g. 0.6 to continue a ramble from the previous scene). */
+  bubbleFrom?: number;
   badge?: string;
   card?: string;
   lens?: boolean;

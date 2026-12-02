@@ -156,7 +156,7 @@ export const Stamp: React.FC<{ text: string; p: number; style?: React.CSSPropert
       letterSpacing: "0.04em",
       whiteSpace: "nowrap",
       opacity: Math.min(1, p * 2),
-      scale: String(2.2 - 1.2 * p),
+      scale: String(1.45 - 0.45 * p),
       rotate: "-8deg",
       ...style,
     }}
@@ -229,7 +229,7 @@ export const ReviewPanel: React.FC<{ progress: number; rate: string; items: stri
       </div>
       <div style={{ padding: "6px 18px", borderRadius: 999, background: C.tealSoft, color: C.teal, ...headline, fontSize: 36 }}>{rate}</div>
     </div>
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", rowGap: 14, columnGap: 10, marginTop: 26 }}>
+    <div style={{ display: "grid", gridTemplateColumns: items.length === 4 ? "1fr 1fr" : "1fr 1fr 1fr", rowGap: 14, columnGap: 10, marginTop: 26 }}>
       {items.map((item, i) => {
         const on = Math.max(0, Math.min(1, ticked - i));
         return (

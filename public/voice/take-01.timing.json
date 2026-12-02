@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
     },
+    "tempo": 1.06,
     "used": "default"
   },
   "timing": {
@@ -31,12 +30,12 @@
       "slate": "TAKE 01",
       "prepSec": 30,
       "window": "day",
-      "narration": "So you've got a one-way video interview. The question pops up, and you get thirty seconds to prep.",
+      "narration": "One-way video interview. The question pops up. Thirty seconds to prep.",
       "question": "Tell us about a time you solved a hard problem.",
       "startSec": 0.0,
-      "durationSec": 5.309,
+      "durationSec": 4.897,
       "speechStartSec": 0.25,
-      "speechSec": 4.709
+      "speechSec": 4.297
     },
     {
       "id": "s2-freeze",
@@ -46,15 +45,11 @@
       "answerSec": 60,
       "window": "day",
       "holdSec": 0.9,
-      "narration": "Then the red light comes on. And your mind? Totally blank.",
-      "voiceStyle": {
-        "exaggeration": 0.65,
-        "seed": 21
-      },
-      "startSec": 5.309,
-      "durationSec": 4.134,
-      "speechStartSec": 5.559,
-      "speechSec": 2.634
+      "narration": "Then the red light comes on [gasp] and your mind? Totally blank.",
+      "startSec": 4.897,
+      "durationSec": 5.461,
+      "speechStartSec": 5.147,
+      "speechSec": 3.961
     },
     {
       "id": "s3-wrap",
@@ -63,25 +58,22 @@
       "slate": "TAKE 01",
       "stamp": "THAT'S A WRAP",
       "window": "day",
-      "narration": "The timer keeps going. And yep, that was your one take.",
-      "voiceStyle": {
-        "exaggeration": 0.5
-      },
-      "startSec": 9.442,
-      "durationSec": 3.536,
-      "speechStartSec": 9.692,
-      "speechSec": 2.936
+      "narration": "[sigh] The timer keeps going. And yep, that was your one take.",
+      "startSec": 10.359,
+      "durationSec": 4.431,
+      "speechStartSec": 10.609,
+      "speechSec": 3.831
     },
     {
       "id": "s4-rewind",
       "type": "rewind",
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
-      "narration": "Okay, rewind. What if you'd rehearsed it first, with Own Your Take?",
-      "startSec": 12.979,
-      "durationSec": 4.085,
-      "speechStartSec": 13.229,
-      "speechSec": 3.485
+      "narration": "Okay, rewind. Rehearse it first, with Own Your Take.",
+      "startSec": 14.789,
+      "durationSec": 3.577,
+      "speechStartSec": 15.039,
+      "speechSec": 2.977
     },
     {
       "id": "s5-practice",
@@ -106,10 +98,10 @@
       ],
       "window": "night",
       "narration": "Record it. Watch it back. Fix one thing. Go again.",
-      "startSec": 17.063,
-      "durationSec": 3.205,
-      "speechStartSec": 17.313,
-      "speechSec": 2.605
+      "startSec": 18.367,
+      "durationSec": 3.547,
+      "speechStartSec": 18.617,
+      "speechSec": 2.947
     },
     {
       "id": "s6-real",
@@ -120,10 +112,10 @@
       "lockLine": "Your recording. Your call.",
       "window": "day",
       "narration": "So the real take isn't your first. And every recording? Still yours.",
-      "startSec": 20.268,
-      "durationSec": 4.604,
-      "speechStartSec": 20.518,
-      "speechSec": 4.004
+      "startSec": 21.913,
+      "durationSec": 4.554,
+      "speechStartSec": 22.163,
+      "speechSec": 3.954
     },
     {
       "id": "s7-end",
@@ -134,11 +126,11 @@
       "note": "Free to start.",
       "narration": "Try a free take at Own Your Take dot com.",
       "holdSec": 0.9,
-      "startSec": 24.872,
-      "durationSec": 4.02,
-      "speechStartSec": 25.122,
-      "speechSec": 2.52
+      "startSec": 26.467,
+      "durationSec": 3.404,
+      "speechStartSec": 26.717,
+      "speechSec": 2.104
     }
   ],
-  "durationSec": 28.892
+  "durationSec": 29.871
 }

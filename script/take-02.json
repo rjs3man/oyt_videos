@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
-    }
+    },
+    "tempo": 1.06
   },
   "timing": {
     "leadInSec": 0.25,
@@ -54,10 +53,7 @@
         "limit": 60
       },
       "bubble": "ramble",
-      "narration": "You start strong. Then it's, oh, and one more thing. And another.",
-      "voiceStyle": {
-        "exaggeration": 0.75
-      }
+      "narration": "You start strong. Then it's, oh, and one more thing [chuckle] and another."
     },
     {
       "id": "s3-cut",
@@ -79,7 +75,8 @@
       },
       "bubble": "ramble",
       "stamp": "CUT!",
-      "narration": "And the clock just cuts you off. Mid-sentence."
+      "narration": "[groan] And the clock just cuts you off. Mid-sentence.",
+      "bubbleFrom": 0.55
     },
     {
       "id": "s4-rewind",

@@ -21,12 +21,14 @@ npm run make -- take-01
 
 It runs four steps:
 
-1. `scripts/voice.py`: Chatterbox, an expressive local text-to-speech model, speaks each scene's narration. whisper.cpp listens to every line, and if a word comes out slurred or skipped, the line is re-voiced with a new seed (up to 4 tries). It writes `public/voice/take-01.wav`, plus `take-01.timing.json` with each scene's start and length, measured from the audio.
-2. `scripts/captions.mjs`: whisper.cpp turns that WAV into word-timed captions, `public/captions/take-01.json`. The words are lined up against the script, so homophones like "buy" for "by" use the script's spelling. It also prints a voice check.
+1. `scripts/voice.py`: Chatterbox Turbo, an expressive local text-to-speech model, speaks each scene's narration. whisper.cpp listens to every line, and if a word comes out slurred or skipped, the line is re-voiced with a new seed (up to 4 tries). It writes `public/voice/take-01.wav`, plus `take-01.timing.json` with each scene's start and length, measured from the audio.
+2. `scripts/captions.mjs`: captions use **the script's exact words**. whisper.cpp only supplies the timing: its words are aligned to the script. Phrases are at most 4 words, break at commas and sentence ends, and never cross a sentence or a scene. It writes `public/captions/take-01.json` and prints every phrase, plus a voice check.
 3. Remotion renders `out/take-01.mp4` with the voice, a ducked music bed and sound effects. A final limiter keeps peaks under −1 dB.
 4. Remotion saves the thumbnail `out/take-01-still.png`, taken at `thumbnailSec`.
 
 After a visual-only change, `npm run make -- take-01 --render-only` skips the voice and captions steps.
+
+**Verify before posting:** `node scripts/verify.mjs take-01` lists every caption phrase with its time and flags anything that isn't in the script, has glued words or crosses a sentence. It also saves frames from the real MP4: `out/check/take-01-captions.png` (the caption at the middle of every phrase) and `out/check/take-01-scenes.png` (two frames per scene). Look at both.
 
 The sound effects and music in `public/sfx/` come from `scripts/sound.py`. Every sound is synthesised in code (nothing is sampled), so there's nothing to license. Re-run it with `.venv-chatterbox/bin/python scripts/sound.py`.
 
@@ -37,9 +39,20 @@ Edit `script/take-01.json`, then run `npm run make -- take-01` again.
 - `narration`: what the voice says. The scene's length follows the real narration, with `timing.leadInSec` before and `timing.tailSec` after. `holdSec` adds a pause, such as the awkward silence after the freeze.
 - `headline`: the big on-screen line in Mona Sans. Wrap a word in `*stars*` to make it teal with a scribbled underline.
 - `type`: which scene animation to use (`question`, `freeze`, `wrap`, `rewind`, `practice`, `real`, `end`). The other fields (`slate`, `question`, `takes`, `checklist`, `lockLine`, `url`…) fill that scene.
-- `voice.engine`: `chatterbox` (the default; sounds human) or `kokoro` (faster, flatter).
-- `voice.style`: Chatterbox delivery. `exaggeration` runs from 0.3 (calm) to 0.9 (very animated); 0.6 is the default. A lower `cfg` gives more relaxed pacing. `seed` picks a different read of the same line. Override any of these per scene with `voiceStyle`, for example `{ "exaggeration": 0.8 }` for a punchline.
-- Write narration the way people talk: contractions, questions, "Okay, rewind." Punctuation steers the read: `?` lifts the end of a line, and `...` adds a beat.
+- `voice.engine`:
+  - `turbo`, the default: Chatterbox Turbo. Write sounds right into the narration: `[chuckle]`, `[laugh]`, `[sigh]`, `[gasp]`, `[sniff]`, `[groan]`, `[clear throat]`, `[cough]`. Use one or two per video; more sounds fake. Captions leave them out.
+  - `recorded`: a real person. See "Use a real voice" below.
+  - `chatterbox` and `kokoro` are older engines, kept for comparison.
+- `voice.style.seed` picks a different read of the same lines. Change it if a line comes out odd.
+- Write narration the way people talk: contractions, questions, "Okay, rewind." Punctuation steers the read: `?` lifts the end of a line, and a comma adds a small pause.
+
+### Use a real voice (the most human option)
+
+1. Set `"voice": { "engine": "recorded" }` in the script.
+2. Record each scene's narration as its own file on a phone in a quiet room (a closet full of clothes works well), holding the phone about 20 cm away, and name it after the scene id: `recordings/take-01/s1-question.m4a`, `recordings/take-01/s2-freeze.m4a`, and so on.
+3. Run `npm run make -- take-01`. Silence is trimmed, scene timing follows your delivery, and captions, music and effects are added as usual.
+
+Only record people who have agreed to have their voice in the ad.
 - Kokoro only: `voice.pick` and `voice.candidates` choose its voice. Compare them with `.venv/bin/python scripts/voice.py take-01 --all-voices`.
 
 For a new video, copy the JSON to `script/take-02.json`, edit it, and run `npm run make -- take-02`.
@@ -137,7 +150,7 @@ Renders use the Chrome in `REMOTION_BROWSER` if you set it. Otherwise Remotion d
 | Remotion (`remotion`, `@remotion/cli`, `@remotion/media`) | 4.0.548 | Remotion License: free for individuals, for-profit companies with up to 3 employees, and non-profits |
 | `@remotion/captions`, `@remotion/install-whisper-cpp`, `@remotion/google-fonts` | 4.0.548 | MIT |
 | Remotion agent skills (`.agents/skills`) | 4.0.548 | Part of Remotion |
-| Chatterbox (`chatterbox-tts`), Resemble AI, and its model weights | 0.1.7 | MIT |
+| Chatterbox and Chatterbox Turbo (`chatterbox-tts`), Resemble AI, and their model weights | 0.1.7 | MIT |
 | `resemble-perth`: Chatterbox adds an inaudible "made by AI" watermark to its audio | 1.0.1 | MIT |
 | librosa, s3tokenizer, conformer, diffusers, transformers (Chatterbox dependencies) | — | ISC, Apache 2.0, MIT, Apache 2.0, Apache 2.0 |
 | SciPy (used for the synthesised sound effects) | 1.17 | BSD-3-Clause |

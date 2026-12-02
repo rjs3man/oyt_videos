@@ -24,7 +24,7 @@ const props = [`--props=${JSON.stringify({ id, timing: null, captions: null })}`
 
 // --render-only: keep the existing voice and captions (after a visual-only change).
 if (!process.argv.includes("--render-only")) {
-  const engine = script.voice?.engine ?? "chatterbox";
+  const engine = script.voice?.engine ?? "turbo";
   run(engine === "kokoro" ? ".venv/bin/python" : ".venv-chatterbox/bin/python", ["scripts/voice.py", id]);
   run("node", ["scripts/captions.mjs", id]);
 }

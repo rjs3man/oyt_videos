@@ -16,7 +16,7 @@ import { Choice, Stage } from "./Stage";
 // Stage layout (1080×1920). Headline 236–~520, stage 600–1290, captions 1340–1520.
 const FRAME_LEFT = 81;
 const FRAME_TOP = 600;
-const SLATE_POS: React.CSSProperties = { left: 28, top: 470, rotate: "-8deg" };
+const SLATE_POS: React.CSSProperties = { left: 24, top: 418, rotate: "-6deg", transformOrigin: "0 0", scale: "0.82" };
 const REC_POS: React.CSSProperties = { left: 118, top: 1176 };
 const TIMER_POS: React.CSSProperties = { right: 50, top: 560 };
 
@@ -58,7 +58,7 @@ const Question: React.FC<SceneProps> = ({ scene }) => {
         <QuestionCard flip={flip} text={scene.question ?? "Tell us about a time you solved a hard problem."} />
       </div>
       {ringIn > 0.01 ? <PrepRing remaining={remaining} total={prep} style={{ ...TIMER_POS, top: 500, scale: String(ringIn) }} /> : null}
-      <Slate text={scene.slate ?? "TAKE 01"} timecodeSec={s} clapAt={0.4} style={{ ...SLATE_POS, scale: String(pop(frame, fps, 0)) }} />
+      <Slate text={scene.slate ?? "TAKE 01"} timecodeSec={s} clapAt={0.4} style={{ ...SLATE_POS, scale: String(0.82 * pop(frame, fps, 0)) }} />
       <Sfx name="pop" at={1.2} volume={0.35} />
       <Sfx name="flip" at={1.8} volume={0.4} />
       <Sfx name="pop" at={2.5} volume={0.3} />
@@ -224,7 +224,7 @@ const Real: React.FC<SceneProps> = ({ scene }) => {
       />
       <RecLight on style={REC_POS} />
       <AnswerTimer elapsed={s + 2} limit={scene.answerSec ?? 60} style={TIMER_POS} />
-      <Slate text={scene.slate ?? "TAKE 08"} note={scene.slateNote} timecodeSec={s} clapAt={0.3} style={{ ...SLATE_POS, scale: String(pop(frame, fps, 0)) }} />
+      <Slate text={scene.slate ?? "TAKE 08"} note={scene.slateNote} timecodeSec={s} clapAt={0.3} style={{ ...SLATE_POS, scale: String(0.82 * pop(frame, fps, 0)) }} />
       {lock > 0.01 && scene.lockLine ? (
         <Centered top={1258}>
           <LockBadge text={scene.lockLine} style={{ position: "relative", scale: String(lock) }} />
