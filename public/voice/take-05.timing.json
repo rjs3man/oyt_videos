@@ -1,0 +1,181 @@
+{
+  "id": "take-05",
+  "title": "The Dream Job",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "thumbnail": {
+    "scene": "s1-dream",
+    "at": 0.6
+  },
+  "scenes": [
+    {
+      "id": "s1-dream",
+      "type": "stage",
+      "headline": "Picture the *dream job*.",
+      "setting": "office",
+      "dream": true,
+      "character": {
+        "mood": "calm",
+        "pose": "thumbs",
+        "tie": true
+      },
+      "voiceInstructions": "Dreamy and a little wistful, slow and warm.",
+      "narration": "Picture it. The corner office. The city view. The job you've been working toward for years.",
+      "startSec": 0.0,
+      "durationSec": 6.719,
+      "speechStartSec": 0.25,
+      "speechSec": 6.119
+    },
+    {
+      "id": "s2-question",
+      "type": "stage",
+      "headline": "First: one question.",
+      "window": "night",
+      "slate": "TAKE 01",
+      "character": {
+        "mood": "tense",
+        "tension": 0.5,
+        "tensionTo": 0.8,
+        "pose": "think"
+      },
+      "cards": [
+        "Why do you want to be a banker?",
+        "Why consulting?",
+        "Why tech?"
+      ],
+      "voiceInstructions": "Snap back to reality. Quicker, with a little gulp before the questions.",
+      "narration": "But first? A one-way video interview. And one question. Why banking? Why consulting? Why tech?",
+      "startSec": 6.719,
+      "durationSec": 8.647,
+      "speechStartSec": 6.969,
+      "speechSec": 8.047
+    },
+    {
+      "id": "s3-stakes",
+      "type": "stage",
+      "headline": "Dream job on the line.",
+      "window": "night",
+      "character": {
+        "mood": "tense",
+        "tension": 0.9,
+        "talking": "speech",
+        "sweat": true
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 12,
+        "limit": 60
+      },
+      "bubble": "office",
+      "voiceInstructions": "Tense but playful, building pressure.",
+      "narration": "Sixty seconds. One take. The red light's on... and the job you really want is on the line.",
+      "startSec": 15.365,
+      "durationSec": 6.401,
+      "speechStartSec": 15.615,
+      "speechSec": 5.801
+    },
+    {
+      "id": "s4-practice",
+      "type": "practice",
+      "headline": "Rehearse your *why*.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05",
+        "TAKE 06"
+      ],
+      "poses": [
+        "flail",
+        "think",
+        "talk",
+        "talk",
+        "thumbs"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Structure",
+        "Relevance",
+        "Specificity",
+        "Impact",
+        "Delivery",
+        "Time use"
+      ],
+      "window": "night",
+      "voiceInstructions": "Energetic and encouraging, punchy.",
+      "narration": "So rehearse your why, with Own Your Take. Record it. Watch it back. Sharpen it. Again.",
+      "startSec": 21.766,
+      "durationSec": 6.729,
+      "speechStartSec": 22.016,
+      "speechSec": 6.129
+    },
+    {
+      "id": "s5-real",
+      "type": "stage",
+      "headline": "Walk in having already done it.",
+      "window": "day",
+      "slate": "TAKE 07",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 40,
+        "limit": 60
+      },
+      "bubble": "office",
+      "badge": "Your recording. Your call.",
+      "voiceInstructions": "Calm, confident and warm.",
+      "narration": "Then when the real question comes, you've already answered it. Out loud. On camera. Your way.",
+      "startSec": 28.495,
+      "durationSec": 8.72,
+      "speechStartSec": 28.745,
+      "speechSec": 8.12
+    },
+    {
+      "id": "s6-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "holdSec": 1.0,
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 37.215,
+      "durationSec": 7.16,
+      "speechStartSec": 37.465,
+      "speechSec": 5.56
+    }
+  ],
+  "social": {
+    "caption": "Picture it: the corner office, the city view, the job you've been working toward for years.\n\nBut first, a one-way video interview and one question. Why banking? Why consulting? Why tech?\n\nRehearse your why out loud, on camera, before it counts.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #banking #consulting #techcareers",
+    "alt": "Cartoon stick figure daydreams of a corner office, then faces a one-way video interview question card asking why banking, consulting or tech, practises with Own Your Take, and answers calmly."
+  },
+  "durationSec": 44.375
+}

@@ -7,15 +7,12 @@
     "fps": 30
   },
   "voice": {
-    "engine": "kokoro",
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0,
-    "used": "af_heart"
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
   },
   "timing": {
     "leadInSec": 0.25,
@@ -42,10 +39,11 @@
         "limit": 60
       },
       "narration": "Practice take one. Honestly? Going great.",
+      "voiceInstructions": "Proud and a little smug.",
       "startSec": 0.0,
-      "durationSec": 3.146,
+      "durationSec": 3.608,
       "speechStartSec": 0.25,
-      "speechSec": 2.546
+      "speechSec": 3.008
     },
     {
       "id": "s2-sneeze",
@@ -66,28 +64,31 @@
       },
       "holdSec": 0.5,
       "narration": "And then... right in the middle... ah-choo!",
-      "startSec": 3.146,
-      "durationSec": 3.233,
-      "speechStartSec": 3.396,
-      "speechSec": 2.133
+      "voiceInstructions": "Build up, then a big comic 'ah-choo!'",
+      "startSec": 3.608,
+      "durationSec": 3.696,
+      "speechStartSec": 3.858,
+      "speechSec": 2.596
     },
     {
       "id": "s3-who",
       "type": "stage",
-      "headline": "Who sees *that* one?",
+      "headline": "Good thing it's practice.",
       "window": "night",
       "character": {
-        "mood": "tense",
-        "tension": 0.8,
+        "mood": "calm",
+        "tension": 0.5,
+        "tensionTo": 0.3,
         "sweat": true
       },
       "rec": false,
-      "bubble": "question",
-      "narration": "So, um. Who sees that one?",
-      "startSec": 6.379,
-      "durationSec": 2.4,
-      "speechStartSec": 6.629,
-      "speechSec": 1.748
+      "bubble": "office",
+      "narration": "Good thing that was practice. Because in the real one? Your dream job is on the line.",
+      "voiceInstructions": "Relieved, then serious for a beat on 'your dream job is on the line'.",
+      "startSec": 7.305,
+      "durationSec": 5.509,
+      "speechStartSec": 7.555,
+      "speechSec": 4.909
     },
     {
       "id": "s4-choice",
@@ -99,11 +100,11 @@
       ],
       "pick": 0,
       "badge": "Your recording. Your call.",
-      "narration": "You do. Keep it in your browser. Or save it, encrypted, to your account. Your call.",
-      "startSec": 8.779,
-      "durationSec": 5.164,
-      "speechStartSec": 9.029,
-      "speechSec": 4.564
+      "narration": "And that blooper? It's yours. Keep it in your browser. Or save it, encrypted, to your account. Your call.",
+      "startSec": 12.814,
+      "durationSec": 7.587,
+      "speechStartSec": 13.064,
+      "speechSec": 6.987
     },
     {
       "id": "s5-practice",
@@ -129,10 +130,10 @@
       ],
       "window": "night",
       "narration": "Bloopers? That's what practice is for. Laugh. Fix it. Go again.",
-      "startSec": 13.943,
-      "durationSec": 4.194,
-      "speechStartSec": 14.193,
-      "speechSec": 3.594
+      "startSec": 20.401,
+      "durationSec": 5.675,
+      "speechStartSec": 20.651,
+      "speechSec": 5.075
     },
     {
       "id": "s6-real",
@@ -153,11 +154,11 @@
         "to": 18,
         "limit": 60
       },
-      "narration": "So the real one? Feels familiar.",
-      "startSec": 18.137,
-      "durationSec": 2.572,
-      "speechStartSec": 18.387,
-      "speechSec": 1.972
+      "narration": "So the real one? It feels familiar.",
+      "startSec": 26.076,
+      "durationSec": 2.887,
+      "speechStartSec": 26.326,
+      "speechSec": 2.287
     },
     {
       "id": "s7-end",
@@ -166,17 +167,24 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 0.9,
-      "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 20.709,
-      "durationSec": 3.615,
-      "speechStartSec": 20.959,
-      "speechSec": 2.115
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 28.963,
+      "durationSec": 7.16,
+      "speechStartSec": 29.213,
+      "speechSec": 5.56
     }
   ],
   "thumbnail": {
     "scene": "s2-sneeze",
     "at": 0.8
   },
-  "durationSec": 24.324
+  "social": {
+    "caption": "Practice take one: going great. Then, right in the middle... ah-choo!\n\nGood thing it was practice. Bloopers are what practice is for. And that blooper is yours: keep it in your browser or save it encrypted to your account.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "alt": "Cartoon stick figure sneezes mid-answer during a practice recording, then chooses to keep the take in the browser, laughs it off and practises again."
+  },
+  "durationSec": 36.123
 }

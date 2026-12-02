@@ -11,7 +11,7 @@ const id = process.argv[2] ?? "take-01";
 const caps = JSON.parse(readFileSync(`public/captions/${id}.json`, "utf8"));
 const timing = JSON.parse(readFileSync(`public/voice/${id}.timing.json`, "utf8"));
 const video = `out/${id}.mp4`;
-mkdirSync(`out/check/tmp-${id}`, { recursive: true });
+mkdirSync(`out/check/tmp-${id}-${process.pid}`, { recursive: true });
 
 const phrases = [];
 let cur = [];
@@ -49,20 +49,20 @@ console.log(problems ? `${problems} caption problem(s)` : `Captions OK: ${phrase
 // Caption band crops from the real video.
 const crops = phrases.map((p, i) => {
   const t = (p[0].startMs + p[p.length - 1].endMs) / 2000;
-  const f = `out/check/tmp-${id}/${id}-cap-${String(i).padStart(2, "0")}.png`;
+  const f = `out/check/tmp-${id}-${process.pid}/${id}-cap-${String(i).padStart(2, "0")}.png`;
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", t.toFixed(2), "-i", video, "-frames:v", "1", "-vf", "crop=1080:240:0:1310,scale=540:-1", f]);
   return f;
 });
 const cols = 3;
 const rows = Math.ceil(crops.length / cols);
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-pattern_type", "glob", "-i", `out/check/tmp-${id}/${id}-cap-*.png`, "-vf", `tile=${cols}x${rows}:padding=6:color=0x888888`, "-frames:v", "1", `out/check/${id}-captions.png`]);
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-pattern_type", "glob", "-i", `out/check/tmp-${id}-${process.pid}/${id}-cap-*.png`, "-vf", `tile=${cols}x${rows}:padding=6:color=0x888888`, "-frames:v", "1", `out/check/${id}-captions.png`]);
 
 // Scene frames.
 const shots = timing.scenes.flatMap((s, i) => [0.3, 0.75].map((k, j) => {
-  const f = `out/check/tmp-${id}/${id}-scene-${i}${j}.png`;
+  const f = `out/check/tmp-${id}-${process.pid}/${id}-scene-${i}${j}.png`;
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", (s.startSec + s.durationSec * k).toFixed(2), "-i", video, "-frames:v", "1", "-vf", "scale=360:-1", f]);
   return f;
 }));
-execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-pattern_type", "glob", "-i", `out/check/tmp-${id}/${id}-scene-*.png`, "-vf", `tile=${Math.min(7, shots.length)}x${Math.ceil(shots.length / 7)}:padding=4:color=white`, "-frames:v", "1", `out/check/${id}-scenes.png`]);
-execFileSync("rm", ["-rf", `out/check/tmp-${id}`]);
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-pattern_type", "glob", "-i", `out/check/tmp-${id}-${process.pid}/${id}-scene-*.png`, "-vf", `tile=${Math.min(7, shots.length)}x${Math.ceil(shots.length / 7)}:padding=4:color=white`, "-frames:v", "1", `out/check/${id}-scenes.png`]);
+execFileSync("rm", ["-rf", `out/check/tmp-${id}-${process.pid}`]);
 console.log(`out/check/${id}-captions.png  out/check/${id}-scenes.png`);

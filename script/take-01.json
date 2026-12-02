@@ -7,14 +7,11 @@
     "fps": 30
   },
   "voice": {
-    "engine": "kokoro",
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3
   },
   "timing": {
     "leadInSec": 0.25,
@@ -25,11 +22,11 @@
     {
       "id": "s1-question",
       "type": "question",
-      "headline": "One take. Hidden question.",
+      "headline": "Dream job. One take.",
       "slate": "TAKE 01",
       "prepSec": 30,
       "window": "day",
-      "narration": "One-way video interview. A question pops up. Thirty seconds to prep. Go.",
+      "narration": "One-way video interview. The job you really want is on the line. A question pops up. Thirty seconds to prep. Go.",
       "question": "Tell us about a time you solved a hard problem."
     },
     {
@@ -40,7 +37,8 @@
       "answerSec": 60,
       "window": "day",
       "holdSec": 0.5,
-      "narration": "The red light's on. You open your mouth... and? Nothing. Totally blank."
+      "narration": "The red light's on. You open your mouth... and? Nothing. Totally blank.",
+      "voiceInstructions": "Build a little suspense, then go flat and deadpan on 'Nothing. Totally blank.'"
     },
     {
       "id": "s3-wrap",
@@ -49,14 +47,15 @@
       "slate": "TAKE 01",
       "stamp": "THAT'S A WRAP",
       "window": "day",
-      "narration": "The timer keeps going. Tick, tick, tick. And... that's it."
+      "narration": "The timer keeps going. Tick, tick, tick. And... that's it. That was your one take.",
+      "voiceInstructions": "Slow down on 'Tick, tick, tick', then a resigned little laugh in the voice on 'that's it'."
     },
     {
       "id": "s4-rewind",
       "type": "rewind",
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
-      "narration": "Okay. Rewind. What if you'd practiced first? With Own Your Take, you can."
+      "narration": "Okay. Rewind. What if that wasn't your first try? With Own Your Take, it doesn't have to be."
     },
     {
       "id": "s5-practice",
@@ -80,7 +79,8 @@
         "Time use"
       ],
       "window": "night",
-      "narration": "Record it. Watch it back. Fix one thing. Again!"
+      "narration": "Record it. Watch it back. Fix one thing. Then go again.",
+      "voiceInstructions": "Energetic and encouraging, punchy."
     },
     {
       "id": "s6-real",
@@ -90,7 +90,7 @@
       "slateNote": "the real one",
       "lockLine": "Your recording. Your call.",
       "window": "day",
-      "narration": "So the real take? Not your first. And every recording? Yours."
+      "narration": "So when the real take comes, it's not your first. Not even close. And every recording? Yours."
     },
     {
       "id": "s7-end",
@@ -99,12 +99,19 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "narration": "Try a free take at Own Your Take dot com.",
-      "holdSec": 0.8
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "holdSec": 1.0,
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take."
     }
   ],
   "thumbnail": {
     "scene": "s2-freeze",
     "at": 0.93
+  },
+  "social": {
+    "caption": "The red light comes on. You open your mouth... and nothing. Totally blank.\n\nIn a one-way video interview you usually get one take, and the job you really want is on the line. So make sure the real take isn't your first.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "alt": "Cartoon stick figure freezes into a block of ice during a one-way video interview, rewinds, practises with Own Your Take, and records the real take calmly."
   }
 }

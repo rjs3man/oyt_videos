@@ -7,15 +7,12 @@
     "fps": 30
   },
   "voice": {
-    "engine": "kokoro",
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0,
-    "used": "af_heart"
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
   },
   "timing": {
     "leadInSec": 0.25,
@@ -45,11 +42,11 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "Here's the weird part. Nobody nods back. No smiles. Just you. And a lens.",
+      "narration": "Here's the weird part. Nobody nods back. No smiles. Just you, a lens... and the job you really want, on the line.",
       "startSec": 0.0,
-      "durationSec": 5.623,
+      "durationSec": 9.608,
       "speechStartSec": 0.25,
-      "speechSec": 4.623
+      "speechSec": 8.608
     },
     {
       "id": "s2-weird",
@@ -72,10 +69,11 @@
       "lens": true,
       "bubble": "tumbleweed",
       "narration": "Talking to a tiny dot? Super strange. The first time.",
-      "startSec": 5.623,
-      "durationSec": 3.958,
-      "speechStartSec": 5.873,
-      "speechSec": 3.358
+      "voiceInstructions": "Amused, a little awkward.",
+      "startSec": 9.608,
+      "durationSec": 4.322,
+      "speechStartSec": 9.858,
+      "speechSec": 3.722
     },
     {
       "id": "s3-practice",
@@ -106,10 +104,10 @@
       ],
       "window": "night",
       "narration": "So get the strange part out of the way. In practice. With Own Your Take. Record. Watch. Go again.",
-      "startSec": 9.581,
-      "durationSec": 6.438,
-      "speechStartSec": 9.831,
-      "speechSec": 5.838
+      "startSec": 13.93,
+      "durationSec": 7.929,
+      "speechStartSec": 14.18,
+      "speechSec": 7.329
     },
     {
       "id": "s4-real",
@@ -133,10 +131,11 @@
       "lens": true,
       "badge": "Your recording. Your call.",
       "narration": "By the real one? The lens is old news. And every take? Yours.",
-      "startSec": 16.019,
-      "durationSec": 4.423,
-      "speechStartSec": 16.269,
-      "speechSec": 3.823
+      "voiceInstructions": "Relaxed and confident.",
+      "startSec": 21.859,
+      "durationSec": 4.798,
+      "speechStartSec": 22.109,
+      "speechSec": 4.198
     },
     {
       "id": "s5-end",
@@ -145,17 +144,24 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 0.9,
-      "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 20.442,
-      "durationSec": 3.615,
-      "speechStartSec": 20.692,
-      "speechSec": 2.115
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 26.657,
+      "durationSec": 7.16,
+      "speechStartSec": 26.907,
+      "speechSec": 5.56
     }
   ],
   "thumbnail": {
     "scene": "s1-nobody",
     "at": 0.6
   },
-  "durationSec": 24.056
+  "social": {
+    "caption": "The weird part of a one-way video interview: nobody nods back. No smiles. Just you and a tiny dot.\n\nGet the strange part out of the way in practice, so by the real one the lens is old news.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "alt": "Cartoon stick figure waves at a camera lens that doesn't react, feels awkward, practises with Own Your Take, and talks to the lens comfortably."
+  },
+  "durationSec": 33.817
 }

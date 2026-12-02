@@ -7,14 +7,11 @@
     "fps": 30
   },
   "voice": {
-    "engine": "kokoro",
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3
   },
   "timing": {
     "leadInSec": 0.25,
@@ -44,7 +41,7 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "Here's the weird part. Nobody nods back. No smiles. Just you. And a lens."
+      "narration": "Here's the weird part. Nobody nods back. No smiles. Just you, a lens... and the job you really want, on the line."
     },
     {
       "id": "s2-weird",
@@ -66,7 +63,8 @@
       },
       "lens": true,
       "bubble": "tumbleweed",
-      "narration": "Talking to a tiny dot? Super strange. The first time."
+      "narration": "Talking to a tiny dot? Super strange. The first time.",
+      "voiceInstructions": "Amused, a little awkward."
     },
     {
       "id": "s3-practice",
@@ -119,7 +117,8 @@
       },
       "lens": true,
       "badge": "Your recording. Your call.",
-      "narration": "By the real one? The lens is old news. And every take? Yours."
+      "narration": "By the real one? The lens is old news. And every take? Yours.",
+      "voiceInstructions": "Relaxed and confident."
     },
     {
       "id": "s5-end",
@@ -128,12 +127,19 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 0.9,
-      "narration": "Try a free take at Own Your Take dot com."
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take."
     }
   ],
   "thumbnail": {
     "scene": "s1-nobody",
     "at": 0.6
+  },
+  "social": {
+    "caption": "The weird part of a one-way video interview: nobody nods back. No smiles. Just you and a tiny dot.\n\nGet the strange part out of the way in practice, so by the real one the lens is old news.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "alt": "Cartoon stick figure waves at a camera lens that doesn't react, feels awkward, practises with Own Your Take, and talks to the lens comfortably."
   }
 }

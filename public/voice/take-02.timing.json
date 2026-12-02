@@ -7,15 +7,12 @@
     "fps": 30
   },
   "voice": {
-    "engine": "kokoro",
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0,
-    "used": "af_heart"
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
   },
   "timing": {
     "leadInSec": 0.25,
@@ -26,16 +23,16 @@
     {
       "id": "s1-question",
       "type": "question",
-      "headline": "Sixty seconds. One answer.",
+      "headline": "Sixty seconds. Dream job.",
       "slate": "TAKE 01",
       "question": "Why do you want this role?",
       "prepSec": 30,
       "window": "day",
-      "narration": "One-way interview. Sixty seconds. Easy, right?",
+      "narration": "Sixty seconds. One answer. And the job you've been chasing is on the line. Easy, right?",
       "startSec": 0.0,
-      "durationSec": 3.473,
+      "durationSec": 5.048,
       "speechStartSec": 0.25,
-      "speechSec": 2.873
+      "speechSec": 4.448
     },
     {
       "id": "s2-ramble",
@@ -59,10 +56,11 @@
       },
       "bubble": "ramble",
       "narration": "You start strong. Then... oh! One more thing. And another. And another.",
-      "startSec": 3.473,
-      "durationSec": 4.326,
-      "speechStartSec": 3.723,
-      "speechSec": 3.726
+      "voiceInstructions": "Getting faster and more flustered with each 'and another'.",
+      "startSec": 5.048,
+      "durationSec": 6.562,
+      "speechStartSec": 5.298,
+      "speechSec": 5.962
     },
     {
       "id": "s3-cut",
@@ -86,10 +84,11 @@
       "stamp": "CUT!",
       "narration": "Then, cut! The clock stops you. Mid-sentence.",
       "bubbleFrom": 0.55,
-      "startSec": 7.799,
-      "durationSec": 3.08,
-      "speechStartSec": 8.049,
-      "speechSec": 2.48
+      "voiceInstructions": "Sudden and punchy on 'cut!'",
+      "startSec": 11.61,
+      "durationSec": 3.441,
+      "speechStartSec": 11.86,
+      "speechSec": 2.841
     },
     {
       "id": "s4-rewind",
@@ -98,10 +97,10 @@
       "chip": "REWIND",
       "melt": false,
       "narration": "Okay. Rewind. Rehearse it first, with Own Your Take.",
-      "startSec": 10.879,
-      "durationSec": 3.87,
-      "speechStartSec": 11.129,
-      "speechSec": 3.27
+      "startSec": 15.051,
+      "durationSec": 3.902,
+      "speechStartSec": 15.301,
+      "speechSec": 3.302
     },
     {
       "id": "s5-practice",
@@ -126,11 +125,11 @@
         "Relevance"
       ],
       "window": "night",
-      "narration": "Watch it back. At one and a half speed. Trim it. Try again.",
-      "startSec": 14.749,
-      "durationSec": 3.807,
-      "speechStartSec": 14.999,
-      "speechSec": 3.207
+      "narration": "Watch it back at one and a half speed. Find the extra. Trim it. Try again.",
+      "startSec": 18.952,
+      "durationSec": 5.836,
+      "speechStartSec": 19.202,
+      "speechSec": 5.236
     },
     {
       "id": "s6-real",
@@ -152,11 +151,11 @@
         "limit": 60
       },
       "bubble": "bullets",
-      "narration": "Now? Three points. Clear. Done. Time to spare.",
-      "startSec": 18.556,
-      "durationSec": 3.219,
-      "speechStartSec": 18.806,
-      "speechSec": 2.619
+      "narration": "Now? Three points. Clear. Done. With time to spare.",
+      "startSec": 24.789,
+      "durationSec": 5.682,
+      "speechStartSec": 25.039,
+      "speechSec": 5.082
     },
     {
       "id": "s7-end",
@@ -165,17 +164,24 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "holdSec": 0.9,
-      "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 21.774,
-      "durationSec": 3.615,
-      "speechStartSec": 22.024,
-      "speechSec": 2.115
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 30.471,
+      "durationSec": 7.16,
+      "speechStartSec": 30.721,
+      "speechSec": 5.56
     }
   ],
   "thumbnail": {
     "scene": "s2-ramble",
     "at": 0.85
   },
-  "durationSec": 25.389
+  "social": {
+    "caption": "Sixty seconds felt like plenty. Then you heard yourself say \"and another thing\" for the fourth time.\n\nWatch it back at 1.5x. Trim the extra. Try again. Three clear points, time to spare.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "alt": "Cartoon stick figure rambles in a growing speech bubble until the clock cuts them off, then practises until the answer is three clear points."
+  },
+  "durationSec": 37.631
 }

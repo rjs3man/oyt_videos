@@ -7,15 +7,12 @@
     "fps": 30
   },
   "voice": {
-    "engine": "kokoro",
-    "lang": "a",
-    "candidates": [
-      "af_heart",
-      "am_michael"
-    ],
-    "pick": "af_heart",
-    "speed": 1.0,
-    "used": "af_heart"
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
   },
   "timing": {
     "leadInSec": 0.25,
@@ -26,16 +23,16 @@
     {
       "id": "s1-question",
       "type": "question",
-      "headline": "One take. Hidden question.",
+      "headline": "Dream job. One take.",
       "slate": "TAKE 01",
       "prepSec": 30,
       "window": "day",
-      "narration": "One-way video interview. A question pops up. Thirty seconds to prep. Go.",
+      "narration": "One-way video interview. The job you really want is on the line. A question pops up. Thirty seconds to prep. Go.",
       "question": "Tell us about a time you solved a hard problem.",
       "startSec": 0.0,
-      "durationSec": 5.16,
+      "durationSec": 7.512,
       "speechStartSec": 0.25,
-      "speechSec": 4.56
+      "speechSec": 6.912
     },
     {
       "id": "s2-freeze",
@@ -46,10 +43,11 @@
       "window": "day",
       "holdSec": 0.5,
       "narration": "The red light's on. You open your mouth... and? Nothing. Totally blank.",
-      "startSec": 5.16,
-      "durationSec": 4.998,
-      "speechStartSec": 5.41,
-      "speechSec": 3.898
+      "voiceInstructions": "Build a little suspense, then go flat and deadpan on 'Nothing. Totally blank.'",
+      "startSec": 7.512,
+      "durationSec": 7.138,
+      "speechStartSec": 7.762,
+      "speechSec": 6.038
     },
     {
       "id": "s3-wrap",
@@ -58,22 +56,23 @@
       "slate": "TAKE 01",
       "stamp": "THAT'S A WRAP",
       "window": "day",
-      "narration": "The timer keeps going. Tick, tick, tick. And... that's it.",
-      "startSec": 10.158,
-      "durationSec": 3.982,
-      "speechStartSec": 10.408,
-      "speechSec": 3.382
+      "narration": "The timer keeps going. Tick, tick, tick. And... that's it. That was your one take.",
+      "voiceInstructions": "Slow down on 'Tick, tick, tick', then a resigned little laugh in the voice on 'that's it'.",
+      "startSec": 14.651,
+      "durationSec": 8.729,
+      "speechStartSec": 14.901,
+      "speechSec": 8.129
     },
     {
       "id": "s4-rewind",
       "type": "rewind",
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
-      "narration": "Okay. Rewind. What if you'd practiced first? With Own Your Take, you can.",
-      "startSec": 14.14,
-      "durationSec": 4.645,
-      "speechStartSec": 14.39,
-      "speechSec": 4.045
+      "narration": "Okay. Rewind. What if that wasn't your first try? With Own Your Take, it doesn't have to be.",
+      "startSec": 23.38,
+      "durationSec": 6.803,
+      "speechStartSec": 23.63,
+      "speechSec": 6.203
     },
     {
       "id": "s5-practice",
@@ -97,11 +96,12 @@
         "Time use"
       ],
       "window": "night",
-      "narration": "Record it. Watch it back. Fix one thing. Again!",
-      "startSec": 18.786,
-      "durationSec": 3.458,
-      "speechStartSec": 19.036,
-      "speechSec": 2.858
+      "narration": "Record it. Watch it back. Fix one thing. Then go again.",
+      "voiceInstructions": "Energetic and encouraging, punchy.",
+      "startSec": 30.183,
+      "durationSec": 4.636,
+      "speechStartSec": 30.433,
+      "speechSec": 4.036
     },
     {
       "id": "s6-real",
@@ -111,11 +111,11 @@
       "slateNote": "the real one",
       "lockLine": "Your recording. Your call.",
       "window": "day",
-      "narration": "So the real take? Not your first. And every recording? Yours.",
-      "startSec": 22.244,
-      "durationSec": 4.137,
-      "speechStartSec": 22.494,
-      "speechSec": 3.537
+      "narration": "So when the real take comes, it's not your first. Not even close. And every recording? Yours.",
+      "startSec": 34.819,
+      "durationSec": 6.407,
+      "speechStartSec": 35.069,
+      "speechSec": 5.807
     },
     {
       "id": "s7-end",
@@ -124,17 +124,19 @@
       "button": "Try a free take",
       "url": "ownyourtake.com",
       "note": "Free to start.",
-      "narration": "Try a free take at Own Your Take dot com.",
-      "holdSec": 0.8,
-      "startSec": 26.381,
-      "durationSec": 3.515,
-      "speechStartSec": 26.631,
-      "speechSec": 2.115
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "holdSec": 1.0,
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 41.225,
+      "durationSec": 7.868,
+      "speechStartSec": 41.475,
+      "speechSec": 6.268
     }
   ],
   "thumbnail": {
     "scene": "s2-freeze",
     "at": 0.93
   },
-  "durationSec": 29.895
+  "durationSec": 49.093
 }
