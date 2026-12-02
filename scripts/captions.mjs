@@ -35,9 +35,21 @@ const output = await transcribe({
 });
 const { captions } = toCaptions({ whisperCppOutput: output });
 
-// Tidy whisper's tokens: drop quote marks and empty tokens, start sentences with a capital.
-const fixed = [];
+// Whisper gives sub-word tokens ("Ow" + "n"). Join any token without a leading space onto the one before.
+const words = [];
 for (const c of captions) {
+  const prev = words[words.length - 1];
+  if (prev && !/^\s/.test(c.text)) {
+    prev.text += c.text;
+    prev.endMs = c.endMs;
+  } else {
+    words.push({ ...c });
+  }
+}
+
+// Tidy: drop quote marks and empty tokens, start sentences with a capital.
+const fixed = [];
+for (const c of words) {
   let text = c.text.replace(/["\u201c\u201d]/g, "");
   if (text.trim() === "") continue;
   const prev = fixed[fixed.length - 1];
@@ -47,9 +59,9 @@ for (const c of captions) {
 
 // The product name: "with own your take" -> "with Own Your Take".
 for (let i = 1; i + 2 < fixed.length; i++) {
-  const words = [i, i + 1, i + 2].map((j) => fixed[j].text.trim().toLowerCase());
-  if (fixed[i - 1].text.trim().toLowerCase() === "with" && words.join(" ") === "own your take") {
-    for (const j of [i, i + 1, i + 2]) fixed[j].text = fixed[j].text.replace(/[a-z]/, (ch) => ch.toUpperCase());
+  const three = [i, i + 1, i + 2].map((j) => fixed[j].text.trim().toLowerCase().replace(/[.,!?]$/, ""));
+  if (fixed[i - 1].text.trim().toLowerCase() === "with" && three.join(" ") === "own your take") {
+    for (const j of [i, i + 1, i + 2]) fixed[j].text = fixed[j].text.replace(/[a-zA-Z]/, (ch) => ch.toUpperCase());
   }
 }
 

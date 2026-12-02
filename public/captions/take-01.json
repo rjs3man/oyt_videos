@@ -7,25 +7,11 @@
     "confidence": 0.71243
   },
   {
-    "text": " one",
+    "text": " one-way",
     "startMs": 320,
-    "endMs": 560,
+    "endMs": 850,
     "timestampMs": 660,
     "confidence": 0.958804
-  },
-  {
-    "text": "-",
-    "startMs": 560,
-    "endMs": 630,
-    "timestampMs": 780,
-    "confidence": 0.780359
-  },
-  {
-    "text": "way",
-    "startMs": 630,
-    "endMs": 850,
-    "timestampMs": 840,
-    "confidence": 0.998517
   },
   {
     "text": " video",
@@ -35,18 +21,11 @@
     "confidence": 0.993324
   },
   {
-    "text": " interview",
+    "text": " interview,",
     "startMs": 1250,
-    "endMs": 2060,
+    "endMs": 2080,
     "timestampMs": 1640,
     "confidence": 0.995511
-  },
-  {
-    "text": ",",
-    "startMs": 2060,
-    "endMs": 2080,
-    "timestampMs": 2040,
-    "confidence": 0.345721
   },
   {
     "text": " the",
@@ -63,18 +42,11 @@
     "confidence": 0.99271
   },
   {
-    "text": " appears",
+    "text": " appears,",
     "startMs": 2560,
-    "endMs": 3350,
+    "endMs": 3430,
     "timestampMs": 3020,
     "confidence": 0.969852
-  },
-  {
-    "text": ",",
-    "startMs": 3350,
-    "endMs": 3430,
-    "timestampMs": 3480,
-    "confidence": 0.668426
   },
   {
     "text": " 30",
@@ -98,18 +70,11 @@
     "confidence": 0.977657
   },
   {
-    "text": " prep",
+    "text": " prep.",
     "startMs": 4310,
     "endMs": 4960,
     "timestampMs": 4540,
     "confidence": 0.979927
-  },
-  {
-    "text": ".",
-    "startMs": 4960,
-    "endMs": 4960,
-    "timestampMs": 5160,
-    "confidence": 0.887101
   },
   {
     "text": " The",
@@ -175,18 +140,11 @@
     "confidence": 0.9996
   },
   {
-    "text": " blank",
+    "text": " blank.",
     "startMs": 8380,
-    "endMs": 8730,
+    "endMs": 9020,
     "timestampMs": 7700,
     "confidence": 0.995702
-  },
-  {
-    "text": ".",
-    "startMs": 8730,
-    "endMs": 9020,
-    "timestampMs": 9140,
-    "confidence": 0.987276
   },
   {
     "text": " The",
@@ -210,18 +168,11 @@
     "confidence": 0.999245
   },
   {
-    "text": " running",
+    "text": " running,",
     "startMs": 9930,
-    "endMs": 10410,
+    "endMs": 10550,
     "timestampMs": 10400,
     "confidence": 0.999664
-  },
-  {
-    "text": ",",
-    "startMs": 10410,
-    "endMs": 10550,
-    "timestampMs": 10760,
-    "confidence": 0.409791
   },
   {
     "text": " that",
@@ -252,18 +203,11 @@
     "confidence": 0.994545
   },
   {
-    "text": " take",
+    "text": " take.",
     "startMs": 11540,
-    "endMs": 11820,
+    "endMs": 12060,
     "timestampMs": 11600,
     "confidence": 0.938911
-  },
-  {
-    "text": ".",
-    "startMs": 11820,
-    "endMs": 12060,
-    "timestampMs": 12320,
-    "confidence": 0.978562
   },
   {
     "text": " Now",
@@ -273,39 +217,18 @@
     "confidence": 0.999066
   },
   {
-    "text": " re",
+    "text": " rewind,",
     "startMs": 12350,
-    "endMs": 12430,
+    "endMs": 12880,
     "timestampMs": 12740,
     "confidence": 0.9128
   },
   {
-    "text": "wind",
-    "startMs": 12430,
-    "endMs": 12730,
-    "timestampMs": 13040,
-    "confidence": 0.999262
-  },
-  {
-    "text": ",",
-    "startMs": 12730,
-    "endMs": 12880,
-    "timestampMs": 13480,
-    "confidence": 0.907888
-  },
-  {
-    "text": " rehe",
+    "text": " rehearse",
     "startMs": 12880,
-    "endMs": 13180,
+    "endMs": 13480,
     "timestampMs": 13600,
     "confidence": 0.979553
-  },
-  {
-    "text": "arse",
-    "startMs": 13180,
-    "endMs": 13480,
-    "timestampMs": 13740,
-    "confidence": 0.999819
   },
   {
     "text": " it",
@@ -343,18 +266,11 @@
     "confidence": 0.982519
   },
   {
-    "text": " Take",
+    "text": " Take.",
     "startMs": 14830,
-    "endMs": 15130,
+    "endMs": 15420,
     "timestampMs": 15020,
     "confidence": 0.997303
-  },
-  {
-    "text": ".",
-    "startMs": 15130,
-    "endMs": 15420,
-    "timestampMs": 15740,
-    "confidence": 0.808241
   },
   {
     "text": " Record",
@@ -364,18 +280,11 @@
     "confidence": 0.996696
   },
   {
-    "text": " it",
+    "text": " it,",
     "startMs": 15880,
-    "endMs": 16030,
+    "endMs": 16180,
     "timestampMs": 16220,
     "confidence": 0.998346
-  },
-  {
-    "text": ",",
-    "startMs": 16030,
-    "endMs": 16180,
-    "timestampMs": 16340,
-    "confidence": 0.906615
   },
   {
     "text": " watch",
@@ -392,18 +301,11 @@
     "confidence": 0.997333
   },
   {
-    "text": " back",
+    "text": " back,",
     "startMs": 16710,
-    "endMs": 17020,
+    "endMs": 17400,
     "timestampMs": 16840,
     "confidence": 0.998624
-  },
-  {
-    "text": ",",
-    "startMs": 17020,
-    "endMs": 17400,
-    "timestampMs": 17140,
-    "confidence": 0.862524
   },
   {
     "text": " fix",
@@ -413,18 +315,11 @@
     "confidence": 0.994186
   },
   {
-    "text": " it",
+    "text": " it,",
     "startMs": 17480,
-    "endMs": 17570,
+    "endMs": 17700,
     "timestampMs": 17500,
     "confidence": 0.999352
-  },
-  {
-    "text": ",",
-    "startMs": 17570,
-    "endMs": 17700,
-    "timestampMs": 17620,
-    "confidence": 0.960917
   },
   {
     "text": " go",
@@ -434,18 +329,11 @@
     "confidence": 0.995425
   },
   {
-    "text": " again",
+    "text": " again.",
     "startMs": 17850,
-    "endMs": 18230,
+    "endMs": 18540,
     "timestampMs": 18140,
     "confidence": 0.999279
-  },
-  {
-    "text": ".",
-    "startMs": 18230,
-    "endMs": 18540,
-    "timestampMs": 18740,
-    "confidence": 0.976027
   },
   {
     "text": " So",
@@ -476,18 +364,11 @@
     "confidence": 0.995646
   },
   {
-    "text": " isn",
+    "text": " isn't",
     "startMs": 19520,
-    "endMs": 19750,
-    "timestampMs": 19820,
-    "confidence": 0.994806
-  },
-  {
-    "text": "'t",
-    "startMs": 19750,
     "endMs": 19900,
     "timestampMs": 19820,
-    "confidence": 0.999527
+    "confidence": 0.994806
   },
   {
     "text": " your",
@@ -532,18 +413,11 @@
     "confidence": 0.995562
   },
   {
-    "text": " yours",
+    "text": " yours.",
     "startMs": 22310,
-    "endMs": 22640,
+    "endMs": 22920,
     "timestampMs": 22460,
     "confidence": 0.998422
-  },
-  {
-    "text": ".",
-    "startMs": 22640,
-    "endMs": 22920,
-    "timestampMs": 23240,
-    "confidence": 0.988542
   },
   {
     "text": " Try",
@@ -567,18 +441,11 @@
     "confidence": 0.998498
   },
   {
-    "text": " take",
+    "text": " take,",
     "startMs": 23510,
-    "endMs": 23840,
+    "endMs": 23960,
     "timestampMs": 24080,
     "confidence": 0.994507
-  },
-  {
-    "text": ",",
-    "startMs": 23840,
-    "endMs": 23960,
-    "timestampMs": 24420,
-    "confidence": 0.904235
   },
   {
     "text": " no",
@@ -595,17 +462,10 @@
     "confidence": 0.999054
   },
   {
-    "text": " needed",
+    "text": " needed.",
     "startMs": 24630,
-    "endMs": 25080,
-    "timestampMs": 25320,
-    "confidence": 0.999352
-  },
-  {
-    "text": ".",
-    "startMs": 25080,
     "endMs": 25340,
     "timestampMs": 25320,
-    "confidence": 0.992078
+    "confidence": 0.999352
   }
 ]

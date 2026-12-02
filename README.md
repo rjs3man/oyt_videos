@@ -3,6 +3,13 @@
 Vertical (1080×1920, 30 fps) explainer videos for [Own Your Take](https://ownyourtake.com), made with free, local, open-source tools.
 Each video is one JSON file. The narration, the captions and the scene lengths are all generated from it.
 
+| Video | Story | Script |
+|---|---|---|
+| Take 01, The Freeze | The red light comes on and you freeze, literally, in ice. Rewind, practise, and the real take is your eighth. | `script/take-01.json` |
+| Take 02, The Ramble | You start strong, keep adding "one more thing" and get cut off mid-sentence. Practise until it's three clear points. | `script/take-02.json` |
+| Take 03, The Blooper | Practice take one is going great, then ACHOO. Who sees it? You decide: browser only, or encrypted in your account. | `script/take-03.json` |
+| Take 04, The Lens | Nobody nods back; it's just you and a lens. Get the weird part over with in practice. | `script/take-04.json` |
+
 **Take 01, "The Freeze":** you're in a one-way video interview, the red light comes on, and you freeze (as a stick figure, literally, in a block of ice).
 The video rewinds to the night before: take 02, 03 … 07, recorded, watched back at 1.5× and fixed. Then comes the real one, take 08, and you're calm because it isn't your first.
 
@@ -32,6 +39,47 @@ For a new video, copy the JSON to `script/take-02.json`, edit it, and run `npm r
 To preview in Remotion Studio, run `npm run dev` and set the `id` prop.
 
 Colors live in `src/brand/tokens.json`. They are off-white `#f7f9fa`, ink `#1f3038`, teal `#0d7480` (the only action color), recording red `#c8281c` (used only for the REC light and the logo's period), plus tints of these.
+
+## Draft a new video
+
+1. Copy `script/_template.json` to `script/take-05.json` and set `"id": "take-05"`.
+2. Write 5–7 scenes. Keep each scene's narration to one or two short sentences, so the whole video lands at 20–30 seconds.
+3. Run `npm run make -- take-05`. It prints each scene's measured length. If the total runs over 30 s, cut words; don't speed up the voice.
+4. Optional: `node scripts/contact-sheet.mjs take-05` writes `out/check/take-05-sheet.png`, one frame per scene, for a quick look.
+
+The arc that works: **the moment that goes wrong → rewind → practice montage → the real one, calm → end card.**
+
+### Scene types
+
+| `type` | What it shows | Fields |
+|---|---|---|
+| `stage` | The webcam scene, built from parts. Use it for almost anything. | `headline`, `window` (`day`/`night`), `slate`, `slateNote`, `character`, `rec`, `timer`, `bubble`, `card`, `stamp`, `chip`, `badge`, `lens` |
+| `question` | The question card flips over and the prep ring counts down. | `headline`, `slate`, `question`, `prepSec`, `window` |
+| `freeze` | REC on, a tumbleweed in the thought bubble, then they freeze in ice. | `headline`, `answerSec`, `window`, `holdSec` |
+| `wrap` | The timer runs out and the slate claps a stamp. | `headline`, `slate`, `stamp`, `window` |
+| `rewind` | The picture shakes, the timecode runs backwards and day turns to night. REWIND changes to PRACTICE. | `headline`, `chip`, `melt` (thaw the ice, default true) |
+| `practice` | Takes flash by on the slate, playback at 1.5×, the checklist ticks off. | `headline`, `takes`, `poses`, `playbackRate`, `checklist`, `window` |
+| `choice` | Two option cards; a hand taps one. | `headline`, `options`, `pick`, `badge` |
+| `real` | The calm real take with the lock badge (Take 01's version). | `headline`, `slate`, `slateNote`, `lockLine`, `window` |
+| `end` | End card: waving figure, wordmark, button, URL. | `logo`, `button`, `url`, `note` |
+
+`stage` parts:
+
+- `character`: `mood` (`tense`/`calm`), `tension` → `tensionTo` (0 calm … 1 tense, across the scene), `pose` (`rest`, `talk`, `wave`, `thumbs`, `think`, `flail`, `sneeze`), `talking` (`true`, or `"speech"` for only while the narrator talks), `sweat`, `ice` (`true`, `"form"`, `"melt"`).
+- `rec`: `true`, `false`, or `"stop"` (it switches off near the end).
+- `timer`: `{ "kind": "answer", "from": 0, "to": 45, "limit": 60 }`, or `{ "kind": "prep", "from": 30, "to": 0 }`.
+- `bubble`: `tumbleweed` (blank mind), `question` (???), `crickets` (chirp. chirp.), `ramble` (a speech bubble that won't stop), `bullets` (three clear points).
+- `card`: the question text (it flips in). `stamp`: a big stamp such as `CUT!`. `chip`: a small teal label. `badge`: the lock line, such as `Your recording. Your call.`. `lens`: show the camera-lens tile.
+- `headline`: wrap a word in `*stars*` for teal with a scribbled underline.
+- `holdSec`: a beat of silence after the narration, good for jokes.
+
+### Copy rules (from the brand guide)
+
+- This is practice, not judgment. Never say or imply that the product scores, predicts, grades or improves your odds of getting hired.
+- Never claim any analysis of face, emotion, eye contact, posture, voice or accent.
+- No vendor names (say "one-way video interview"), no testimonials, numbers, star ratings or logos, and no schools.
+- The only product facts to use: the demo at ownyourtake.com/demo needs no account; recordings belong to the user; users choose browser-only or encrypted in their account.
+- Keep the voice direct and confident, and keep it fun. The pressure comes from the real interview, never from threats.
 
 ## One-time setup
 

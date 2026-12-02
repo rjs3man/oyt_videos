@@ -72,7 +72,8 @@ export const Headline: React.FC<{ text: string; at?: number; top?: number; size?
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = ramp(frame, [Math.round(at * fps), Math.round((at + 0.4) * fps)]);
-  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
+  // Keep hyphenated words together ("mid-sentence") with an invisible word joiner.
+  const parts = text.replace(/(\w)-(\w)/g, "$1-\u2060$2").split(/(\*[^*]+\*)/g).filter(Boolean);
   return (
     <div
       style={{

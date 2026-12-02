@@ -1,0 +1,178 @@
+{
+  "id": "take-03",
+  "title": "The Blooper",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0,
+    "used": "af_heart"
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "thumbnailSec": 6.2,
+  "scenes": [
+    {
+      "id": "s1-great",
+      "type": "stage",
+      "headline": "Practice take one. Going great.",
+      "window": "night",
+      "slate": "TAKE 01",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": true
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 9,
+        "limit": 60
+      },
+      "narration": "Practice take one. Honestly? Going great.",
+      "startSec": 0.0,
+      "durationSec": 3.096,
+      "speechStartSec": 0.25,
+      "speechSec": 2.496
+    },
+    {
+      "id": "s2-sneeze",
+      "type": "stage",
+      "headline": "Then: *ACHOO*.",
+      "window": "night",
+      "character": {
+        "mood": "calm",
+        "tension": 0.2,
+        "pose": "sneeze"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 9,
+        "to": 14,
+        "limit": 60
+      },
+      "holdSec": 0.5,
+      "narration": "Then, right in the middle, a sneeze.",
+      "startSec": 3.096,
+      "durationSec": 2.785,
+      "speechStartSec": 3.346,
+      "speechSec": 1.685
+    },
+    {
+      "id": "s3-who",
+      "type": "stage",
+      "headline": "Who sees *that* one?",
+      "window": "night",
+      "character": {
+        "mood": "tense",
+        "tension": 0.8,
+        "sweat": true
+      },
+      "rec": false,
+      "bubble": "question",
+      "narration": "So who gets to see that take?",
+      "startSec": 5.881,
+      "durationSec": 2.4,
+      "speechStartSec": 6.131,
+      "speechSec": 1.467
+    },
+    {
+      "id": "s4-choice",
+      "type": "choice",
+      "headline": "You decide.",
+      "options": [
+        "Keep it in this browser",
+        "Save it encrypted to my account"
+      ],
+      "pick": 0,
+      "badge": "Your recording. Your call.",
+      "narration": "You decide. Keep it in your browser, or save it encrypted to your account.",
+      "startSec": 8.281,
+      "durationSec": 4.555,
+      "speechStartSec": 8.531,
+      "speechSec": 3.955
+    },
+    {
+      "id": "s5-practice",
+      "type": "practice",
+      "headline": "Laugh. Fix it. Go again.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05"
+      ],
+      "poses": [
+        "flail",
+        "think",
+        "talk",
+        "thumbs"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Delivery",
+        "Structure",
+        "Impact"
+      ],
+      "window": "night",
+      "narration": "Bloopers are what practice is for. Laugh, fix it, go again.",
+      "startSec": 12.836,
+      "durationSec": 3.968,
+      "speechStartSec": 13.086,
+      "speechSec": 3.368
+    },
+    {
+      "id": "s6-real",
+      "type": "stage",
+      "headline": "The real one feels familiar.",
+      "window": "day",
+      "slate": "TAKE 06",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 18,
+        "limit": 60
+      },
+      "narration": "So by the real take, it all feels familiar.",
+      "startSec": 16.804,
+      "durationSec": 2.991,
+      "speechStartSec": 17.054,
+      "speechSec": 2.391
+    },
+    {
+      "id": "s7-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com/demo",
+      "note": "No account needed.",
+      "holdSec": 1.1,
+      "narration": "Try a free take. No account needed.",
+      "startSec": 19.795,
+      "durationSec": 3.872,
+      "speechStartSec": 20.045,
+      "speechSec": 2.171
+    }
+  ],
+  "durationSec": 23.666
+}

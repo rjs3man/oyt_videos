@@ -1,0 +1,146 @@
+{
+  "id": "take-02",
+  "title": "The Ramble",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "thumbnailSec": 7.0,
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "headline": "Sixty seconds. One answer.",
+      "slate": "TAKE 01",
+      "question": "Why do you want this role?",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "One-way video interview. Sixty seconds to answer."
+    },
+    {
+      "id": "s2-ramble",
+      "type": "stage",
+      "headline": "You start strong. Then keep going.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.45,
+        "tensionTo": 0.8,
+        "pose": "talk",
+        "talking": true,
+        "sweat": true
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 4,
+        "to": 52,
+        "limit": 60
+      },
+      "bubble": "ramble",
+      "narration": "You start strong. Then you add one more thing. And another."
+    },
+    {
+      "id": "s3-cut",
+      "type": "stage",
+      "headline": "*Cut* off. Mid-sentence.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.9,
+        "pose": "flail",
+        "sweat": true
+      },
+      "rec": "stop",
+      "timer": {
+        "kind": "answer",
+        "from": 52,
+        "to": 60,
+        "limit": 60
+      },
+      "bubble": "ramble",
+      "stamp": "CUT!",
+      "narration": "Then the clock cuts you off, mid-sentence."
+    },
+    {
+      "id": "s4-rewind",
+      "type": "rewind",
+      "headline": "Rewind. Rehearse it first.",
+      "chip": "REWIND",
+      "melt": false,
+      "narration": "So rewind. Rehearse it first, with Own Your Take."
+    },
+    {
+      "id": "s5-practice",
+      "type": "practice",
+      "headline": "Watch it at 1.5×. Trim it.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05"
+      ],
+      "poses": [
+        "talk",
+        "think",
+        "talk",
+        "thumbs"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Structure",
+        "Time use",
+        "Relevance"
+      ],
+      "window": "night",
+      "narration": "Watch it back at one and a half speed. Trim it. Try again."
+    },
+    {
+      "id": "s6-real",
+      "type": "stage",
+      "headline": "Three points. Time to spare.",
+      "window": "day",
+      "slate": "TAKE 06",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 41,
+        "limit": 60
+      },
+      "bubble": "bullets",
+      "narration": "The real one: three clear points, and time to spare."
+    },
+    {
+      "id": "s7-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com/demo",
+      "note": "No account needed.",
+      "holdSec": 1.1,
+      "narration": "Try a free take. No account needed."
+    }
+  ]
+}

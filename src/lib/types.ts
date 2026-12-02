@@ -1,8 +1,10 @@
 import type { Caption } from "@remotion/captions";
+import type { Pose } from "../components/Character";
+import type { BubbleKind } from "../components/Bubbles";
 
 export type Scene = {
   id: string;
-  type: "question" | "freeze" | "wrap" | "rewind" | "practice" | "real" | "end";
+  type: "stage" | "choice" | "question" | "freeze" | "wrap" | "rewind" | "practice" | "real" | "end";
   narration: string;
   headline?: string;
   startSec: number;
@@ -26,6 +28,35 @@ export type Scene = {
   button?: string;
   url?: string;
   note?: string;
+  /** Extra silence after the narration, in seconds. */
+  holdSec?: number;
+  // "stage": a composable webcam scene.
+  character?: {
+    mood?: "tense" | "calm";
+    /** 0 calm … 1 tense, at the start and (optionally) the end of the scene. */
+    tension?: number;
+    tensionTo?: number;
+    pose?: Pose;
+    /** true: talks the whole scene; "speech": only while the narrator speaks. */
+    talking?: boolean | "speech";
+    sweat?: boolean;
+    /** true: frozen in ice; "form": freezes as the narration ends; "melt": thaws. */
+    ice?: boolean | "form" | "melt";
+  };
+  /** REC light: true = on; "stop" = turns off near the end. */
+  rec?: boolean | "stop";
+  timer?: { kind: "prep" | "answer"; from: number; to: number; limit?: number };
+  bubble?: BubbleKind;
+  badge?: string;
+  card?: string;
+  lens?: boolean;
+  // "practice"
+  poses?: Pose[];
+  // "rewind"
+  melt?: boolean;
+  // "choice"
+  options?: string[];
+  pick?: number;
 };
 
 export type Timing = {

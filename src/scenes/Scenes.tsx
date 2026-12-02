@@ -10,6 +10,7 @@ import { RecLight } from "../components/RecLight";
 import { Slate } from "../components/Slate";
 import { AnswerTimer, PrepRing } from "../components/Timer";
 import { WebcamFrame } from "../components/WebcamFrame";
+import { Choice, Stage } from "./Stage";
 
 // Stage layout (1080×1920). Headline 236–~520, stage 600–1290, captions 1340–1520.
 const FRAME_LEFT = 81;
@@ -117,7 +118,8 @@ const Rewind: React.FC<SceneProps> = ({ scene }) => {
   const { frame, s, f, sp0 } = useScene(scene);
   const rewinding = s < 1.9;
   const shake = rewinding ? jit("rw", frame * 2, 7) : 0;
-  const ice = 1 - ramp(frame, [f(0.15), f(1.2)], [0, 1], (t) => t);
+  const melt = scene.melt ?? true;
+  const ice = melt ? 1 - ramp(frame, [f(0.15), f(1.2)], [0, 1], (t) => t) : 0;
   const daylight = 1 - ramp(frame, [f(0.5), f(1.7)]);
   const practiceAt = Math.max(1.9, sp0 + 1.2);
   return (
@@ -127,7 +129,7 @@ const Rewind: React.FC<SceneProps> = ({ scene }) => {
         <WebcamFrame
           style={{ left: FRAME_LEFT, top: FRAME_TOP }}
           daylight={daylight}
-          character={{ mood: "tense", tension: lerp(0.95, 0.75, 1 - ice), ice, sweat: ice }}
+          character={{ mood: "tense", tension: melt ? lerp(0.95, 0.75, 1 - ice) : 0.8, ice, sweat: melt ? ice : 0 }}
         >
           {rewinding
             ? [0, 1, 2].map((i) => (
@@ -166,7 +168,8 @@ const Practice: React.FC<SceneProps> = ({ scene }) => {
   const per = D / takes.length;
   const i = Math.min(takes.length - 1, Math.floor(s / per));
   const k = takes.length > 1 ? i / (takes.length - 1) : 1;
-  const pose = TAKE_POSES[Math.min(TAKE_POSES.length - 1, Math.round(k * (TAKE_POSES.length - 1)))];
+  const poses = scene.poses ?? TAKE_POSES;
+  const pose = scene.poses ? poses[Math.min(poses.length - 1, i)] : poses[Math.min(poses.length - 1, Math.round(k * (poses.length - 1)))];
   return (
     <AbsoluteFill>
       <Headline text={scene.headline ?? ""} />
@@ -222,6 +225,8 @@ const End: React.FC<SceneProps> = ({ scene }) => (
 );
 
 export const SCENES: Record<Scene["type"], React.FC<SceneProps>> = {
+  stage: Stage,
+  choice: Choice,
   question: Question,
   freeze: Freeze,
   wrap: Wrap,

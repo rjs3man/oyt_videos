@@ -3,7 +3,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { C, STROKE } from "../brand/tokens";
 import { jit, lerp, lerpPt, Pt, wobbleCircle, wobblePath, wobblePoly } from "../lib/anim";
 
-export type Pose = "rest" | "talk" | "wave" | "thumbs" | "think" | "flail";
+export type Pose = "rest" | "talk" | "wave" | "thumbs" | "think" | "flail" | "sneeze";
 
 export type CharacterProps = {
   /** tense: stiff raised shoulders, wide eyes. calm: relaxed and smiling. */
@@ -19,6 +19,8 @@ export type CharacterProps = {
   ice?: number;
   /** -1..1: where the pupils look. */
   look?: number;
+  /** 0–1 progress of the sneeze gag (pose "sneeze"): wind-up "ah…" until 0.6, then "CHOO". */
+  sneeze?: number;
 };
 
 /**
@@ -33,6 +35,7 @@ export const Character: React.FC<CharacterProps> = ({
   sweat = 0,
   ice = 0,
   look = 0,
+  sneeze = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -45,7 +48,10 @@ export const Character: React.FC<CharacterProps> = ({
   const shiver = frozen ? jit("shiver", Math.floor(frame / 1) * 4, 4) : 0;
 
   const hx = 450;
-  const hy = 240 + t * 16 + bob;
+  const sneezing = pose === "sneeze";
+  const windUp = sneezing ? Math.min(1, sneeze / 0.6) : 0;
+  const choo = sneezing && sneeze >= 0.6;
+  const hy = 240 + t * 16 + bob - windUp * 14 * (choo ? 0 : 1) + (choo ? 18 * Math.max(0, 1 - (sneeze - 0.6) * 3) : 0);
   const headR = 80;
   // Stiff shoulders: tense = high and flat; calm = lower and sloped.
   const sy = 372 - t * 26 + bob;
@@ -73,6 +79,10 @@ export const Character: React.FC<CharacterProps> = ({
     thumb = true;
   } else if (pose === "think") {
     armR = [[566, sy + 104], [486, hy + 70]];
+  } else if (pose === "sneeze") {
+    // Sneeze into the elbow.
+    armL = choo ? [[402, hy + 70], [448, hy + 58]] : restL;
+    armR = [[586, sy + 96], [520 + windUp * 10, hy + 70 - windUp * 20]];
   } else if (pose === "flail") {
     armL = [[322, sy - 40], [292 + 18 * w, sy - 150]];
     armR = [[578, sy - 40], [608 - 18 * w, sy - 150]];
@@ -95,7 +105,11 @@ export const Character: React.FC<CharacterProps> = ({
   };
 
   let mouth: React.ReactNode;
-  if (ice > 0.3) {
+  if (sneezing && !choo) {
+    mouth = <ellipse cx={hx} cy={hy + 42} rx={10 + windUp * 6} ry={6 + windUp * 14} fill={C.ink} />;
+  } else if (choo) {
+    mouth = null;
+  } else if (ice > 0.3) {
     mouth = <path d={wobbleCircle("mo", frame, hx, hy + 40, 10, 1)} {...ink} strokeWidth={6} />;
   } else if (talking) {
     const open = 4 + 11 * Math.abs(Math.sin(sec * 11));
@@ -108,7 +122,14 @@ export const Character: React.FC<CharacterProps> = ({
   }
 
   const eye = (c: Pt, key: string) =>
-    happy ? (
+    sneezing && sneeze > 0.35 ? (
+      <path
+        key={key}
+        d={wobblePath(key, frame, [[c[0] - 13 * (key === "eL" ? 1 : -1), c[1] - 8], [c[0] + 13 * (key === "eL" ? 1 : -1), c[1]], [c[0] - 13 * (key === "eL" ? 1 : -1), c[1] + 8]], 1)}
+        {...ink}
+        strokeWidth={6}
+      />
+    ) : happy ? (
       <path key={key} d={wobblePath(key, frame, [[c[0] - 12, c[1] + 4], [c[0], c[1] - 8], [c[0] + 12, c[1] + 4]], 1)} {...ink} strokeWidth={6} />
     ) : wide ? (
       <g key={key}>
