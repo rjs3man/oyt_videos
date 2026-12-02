@@ -8,7 +8,7 @@ VOICEBOX_DIR="${VOICEBOX_DIR:-$(pwd)/../voicebox}"
 URL="http://127.0.0.1:17493"
 MODEL="${VOICEBOX_MODEL:-qwen-custom-voice-1.7B}"
 
-if [ "${1:-}" = "stop" ]; then pkill -f "uvicorn backend.main:app" && echo "Voicebox stopped." || echo "Voicebox was not running."; exit 0; fi
+if [ "${1:-}" = "stop" ]; then pkill -f "python -m uvicorn backend.main:app --host 127.0.0.1 --port 17493" && echo "Voicebox stopped." || echo "Voicebox was not running."; exit 0; fi
 
 if ! curl -s -o /dev/null "$URL/v1/models"; then
   [ -x "$VOICEBOX_DIR/.venv/bin/python" ] || { echo "Voicebox isn't set up. Run: bash scripts/setup.sh"; exit 1; }

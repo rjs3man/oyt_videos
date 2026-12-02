@@ -9,6 +9,15 @@ Everything needed to post is in `posting/` (built by `node scripts/posting-kit.m
 | `caption.txt` | Paste as the Instagram caption: the copy first, hashtags at the end. |
 | `alt.txt` | Paste into Advanced settings → Accessibility → Write alt text. |
 
+## Getting the files
+
+The kit lives in the private GitHub repository `rjs3man/oyt_videos`, folder `posting/`.
+- **A person:** once the owner adds you as a collaborator, open the repository on GitHub, then `posting/take-NN/`;
+  click each file and use "Download raw file". To get everything at once, use Code → Download ZIP.
+- **An AI agent with GitHub access:** clone the repository and read this file; the folder names and files are
+  stable, so `posting/<id>/video.mp4`, `cover.jpg`, `caption.txt` and `alt.txt` are always there for each video.
+- New videos made later (with the `oyt-video` skill) add new `posting/take-NN/` folders in the same shape.
+
 ## How to post each one
 
 1. New post → **Reel** → upload `video.mp4`. Don't trim, re-crop or speed it up.
