@@ -21,7 +21,7 @@ npm run make -- take-01
 
 It runs four steps:
 
-1. `scripts/voice.py`: Chatterbox Turbo, an expressive local text-to-speech model, speaks each scene's narration. whisper.cpp listens to every line, and if a word comes out slurred or skipped, the line is re-voiced with a new seed (up to 4 tries). It writes `public/voice/take-01.wav`, plus `take-01.timing.json` with each scene's start and length, measured from the audio.
+1. `scripts/voice.py`: Kokoro (voice `af_heart`) speaks each scene's narration. whisper.cpp listens to every line, and if a word comes out slurred or skipped, the line is re-voiced with a new seed (up to 4 tries). It writes `public/voice/take-01.wav`, plus `take-01.timing.json` with each scene's start and length, measured from the audio.
 2. `scripts/captions.mjs`: captions use **the script's exact words**. whisper.cpp only supplies the timing: its words are aligned to the script. Phrases are at most 4 words, break at commas and sentence ends, and never cross a sentence or a scene. It writes `public/captions/take-01.json` and prints every phrase, plus a voice check.
 3. Remotion renders `out/take-01.mp4` with the voice, a ducked music bed and sound effects. A final limiter keeps peaks under −1 dB.
 4. Remotion saves the thumbnail `out/take-01-still.png`, taken from the scene in `thumbnail` (for example `{ "scene": "s2-freeze", "at": 0.9 }`, 90% of the way through that scene).
@@ -40,11 +40,12 @@ Edit `script/take-01.json`, then run `npm run make -- take-01` again.
 - `headline`: the big on-screen line in Mona Sans. Wrap a word in `*stars*` to make it teal with a scribbled underline.
 - `type`: which scene animation to use (`question`, `freeze`, `wrap`, `rewind`, `practice`, `real`, `end`). The other fields (`slate`, `question`, `takes`, `checklist`, `lockLine`, `url`…) fill that scene.
 - `voice.engine`:
-  - `turbo`, the default: Chatterbox Turbo. Write sounds right into the narration: `[chuckle]`, `[laugh]`, `[sigh]`, `[gasp]`, `[sniff]`, `[groan]`, `[clear throat]`, `[cough]`. Use one or two per video; more sounds fake. Captions leave them out.
+  - `kokoro`, the current choice: Kokoro, voice `voice.pick` (`af_heart`). Fast and clean. It ignores `[tags]`.
+  - `turbo`: Chatterbox Turbo. Write sounds right into the narration: `[chuckle]`, `[laugh]`, `[sigh]`, `[gasp]`, `[sniff]`, `[groan]`, `[clear throat]`, `[cough]`. Use one or two per video; more sounds fake. Captions leave them out.
   - `recorded`: a real person. See "Use a real voice" below.
-  - `chatterbox` and `kokoro` are older engines, kept for comparison.
+  - `chatterbox` is an older engine, kept for comparison.
 - `voice.style.seed` picks a different read of the same lines. Change it if a line comes out odd.
-- Write narration the way people talk: contractions, questions, "Okay, rewind." Punctuation steers the read: `?` lifts the end of a line, and a comma adds a small pause.
+- **Write short and punchy.** Use short sentences and plenty of punctuation, the way people talk: "Okay. Rewind." "The red light's on. You open your mouth... and? Nothing." Punctuation steers the read: `?` lifts the end of a line, `...` adds a beat, `!` adds energy, and a comma adds a small pause.
 
 ### Use a real voice (the most human option)
 
@@ -113,7 +114,7 @@ npm install
 sudo apt-get install -y espeak-ng
 ```
 
-Chatterbox, the default voice, lives in its own environment:
+Chatterbox (optional, for the `turbo`/`chatterbox` engines; also used by `scripts/sound.py`) lives in its own environment:
 
 ```bash
 uv venv -p 3.12 .venv-chatterbox
@@ -123,7 +124,7 @@ uv venv -p 3.12 .venv-chatterbox
 VIRTUAL_ENV=.venv-chatterbox uv pip install --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match chatterbox-tts==0.1.7 soundfile "setuptools<81"
 ```
 
-Kokoro is optional and only needed for `"engine": "kokoro"`:
+Kokoro, the current voice, lives in `.venv` (it also provides spaCy, which captions use for natural line breaks):
 
 ```bash
 uv venv -p 3.12 .venv
@@ -154,7 +155,7 @@ Renders use the Chrome in `REMOTION_BROWSER` if you set it. Otherwise Remotion d
 | `resemble-perth`: Chatterbox adds an inaudible "made by AI" watermark to its audio | 1.0.1 | MIT |
 | librosa, s3tokenizer, conformer, diffusers, transformers (Chatterbox dependencies) | — | ISC, Apache 2.0, MIT, Apache 2.0, Apache 2.0 |
 | SciPy (used for the synthesised sound effects) | 1.17 | BSD-3-Clause |
-| Kokoro (`kokoro`, `misaki`), optional | 0.9.4 | Apache 2.0 |
+| Kokoro (`kokoro`, `misaki`), the current voice, and the Kokoro-82M weights | 0.9.4 | Apache 2.0 |
 | Kokoro-82M model weights (hexgrad) | v1.0 | Apache 2.0 |
 | PyTorch (CPU build) | 2.15.0 | BSD-3-Clause (with Apache-2.0 parts) |
 | soundfile | 0.14.0 | BSD-3-Clause |

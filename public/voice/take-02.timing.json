@@ -7,21 +7,21 @@
     "fps": 30
   },
   "voice": {
-    "engine": "turbo",
-    "style": {
-      "temperature": 0.8,
-      "top_p": 0.95,
-      "seed": 7
-    },
-    "tempo": 1.06,
-    "used": "default"
+    "engine": "kokoro",
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0,
+    "used": "af_heart"
   },
   "timing": {
     "leadInSec": 0.25,
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 7.0,
   "scenes": [
     {
       "id": "s1-question",
@@ -31,11 +31,11 @@
       "question": "Why do you want this role?",
       "prepSec": 30,
       "window": "day",
-      "narration": "One-way video interview. Sixty seconds. How hard can it be?",
+      "narration": "One-way interview. Sixty seconds. Easy, right?",
       "startSec": 0.0,
-      "durationSec": 4.521,
+      "durationSec": 3.473,
       "speechStartSec": 0.25,
-      "speechSec": 3.921
+      "speechSec": 2.873
     },
     {
       "id": "s2-ramble",
@@ -58,11 +58,11 @@
         "limit": 60
       },
       "bubble": "ramble",
-      "narration": "You start strong. Then it's, oh, and one more thing [chuckle] and another.",
-      "startSec": 4.521,
-      "durationSec": 5.551,
-      "speechStartSec": 4.771,
-      "speechSec": 4.951
+      "narration": "You start strong. Then... oh! One more thing. And another. And another.",
+      "startSec": 3.473,
+      "durationSec": 4.326,
+      "speechStartSec": 3.723,
+      "speechSec": 3.726
     },
     {
       "id": "s3-cut",
@@ -84,12 +84,12 @@
       },
       "bubble": "ramble",
       "stamp": "CUT!",
-      "narration": "[groan] And the clock just cuts you off. Mid-sentence.",
+      "narration": "Then, cut! The clock stops you. Mid-sentence.",
       "bubbleFrom": 0.55,
-      "startSec": 10.072,
-      "durationSec": 4.161,
-      "speechStartSec": 10.322,
-      "speechSec": 3.561
+      "startSec": 7.799,
+      "durationSec": 3.08,
+      "speechStartSec": 8.049,
+      "speechSec": 2.48
     },
     {
       "id": "s4-rewind",
@@ -97,11 +97,11 @@
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
       "melt": false,
-      "narration": "Okay, rewind. Rehearse it first, with Own Your Take.",
-      "startSec": 14.233,
-      "durationSec": 3.577,
-      "speechStartSec": 14.483,
-      "speechSec": 2.977
+      "narration": "Okay. Rewind. Rehearse it first, with Own Your Take.",
+      "startSec": 10.879,
+      "durationSec": 3.87,
+      "speechStartSec": 11.129,
+      "speechSec": 3.27
     },
     {
       "id": "s5-practice",
@@ -126,11 +126,11 @@
         "Relevance"
       ],
       "window": "night",
-      "narration": "Watch it back at one and a half speed. Trim the extra. Try again.",
-      "startSec": 17.81,
-      "durationSec": 4.508,
-      "speechStartSec": 18.06,
-      "speechSec": 3.908
+      "narration": "Watch it back. At one and a half speed. Trim it. Try again.",
+      "startSec": 14.749,
+      "durationSec": 3.807,
+      "speechStartSec": 14.999,
+      "speechSec": 3.207
     },
     {
       "id": "s6-real",
@@ -152,11 +152,11 @@
         "limit": 60
       },
       "bubble": "bullets",
-      "narration": "Now? Three clear points, and time to spare.",
-      "startSec": 22.318,
-      "durationSec": 3.09,
-      "speechStartSec": 22.568,
-      "speechSec": 2.49
+      "narration": "Now? Three points. Clear. Done. Time to spare.",
+      "startSec": 18.556,
+      "durationSec": 3.219,
+      "speechStartSec": 18.806,
+      "speechSec": 2.619
     },
     {
       "id": "s7-end",
@@ -167,11 +167,15 @@
       "note": "Free to start.",
       "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 25.408,
-      "durationSec": 3.604,
-      "speechStartSec": 25.658,
-      "speechSec": 2.104
+      "startSec": 21.774,
+      "durationSec": 3.615,
+      "speechStartSec": 22.024,
+      "speechSec": 2.115
     }
   ],
-  "durationSec": 29.012
+  "thumbnail": {
+    "scene": "s2-ramble",
+    "at": 0.85
+  },
+  "durationSec": 25.389
 }

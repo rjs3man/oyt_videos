@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "engine": "turbo",
-    "style": {
-      "temperature": 0.8,
-      "top_p": 0.95,
-      "seed": 7
-    },
-    "tempo": 1.06
+    "engine": "kokoro",
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
   },
   "timing": {
     "leadInSec": 0.25,
@@ -43,10 +44,7 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you and a lens.",
-      "voiceStyle": {
-        "seed": 31
-      }
+      "narration": "Here's the weird part. Nobody nods back. No smiles. Just you. And a lens."
     },
     {
       "id": "s2-weird",
@@ -68,7 +66,7 @@
       },
       "lens": true,
       "bubble": "tumbleweed",
-      "narration": "And talking to a tiny dot? [chuckle] Super strange the first time."
+      "narration": "Talking to a tiny dot? Super strange. The first time."
     },
     {
       "id": "s3-practice",
@@ -98,7 +96,7 @@
         "Impact"
       ],
       "window": "night",
-      "narration": "So get the strange part out of the way in practice, with Own Your Take. Record, watch it back, go again."
+      "narration": "So get the strange part out of the way. In practice. With Own Your Take. Record. Watch. Go again."
     },
     {
       "id": "s4-real",
@@ -121,7 +119,7 @@
       },
       "lens": true,
       "badge": "Your recording. Your call.",
-      "narration": "By the real one, the lens is old news. And every take stays yours."
+      "narration": "By the real one? The lens is old news. And every take? Yours."
     },
     {
       "id": "s5-end",

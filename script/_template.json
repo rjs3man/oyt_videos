@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "engine": "turbo",
-    "style": {
-      "temperature": 0.8,
-      "top_p": 0.95,
-      "seed": 7
-    },
-    "tempo": 1.06
+    "engine": "kokoro",
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
   },
   "timing": {
     "leadInSec": 0.25,

@@ -41,20 +41,23 @@ if (existsSync(cacheFile)) {
 }
 
 // 1. Whisper's sub-word tokens -> words with times.
+// Timing uses whisper's DTW timestamps (timestampMs, precise per token) when present;
+// the segment boundaries (startMs/endMs) are coarse and often early.
 const heard = [];
 for (const c of tokens) {
   const prev = heard[heard.length - 1];
+  const t = c.timestampMs ?? null;
   if (prev && !/^\s/.test(c.text)) {
     prev.text += c.text;
-    prev.endMs = c.endMs;
+    prev.endMs = t !== null ? t + 90 : c.endMs;
   } else if (c.text.trim()) {
-    heard.push({ text: c.text.trim(), startMs: c.startMs, endMs: c.endMs });
+    heard.push({ text: c.text.trim(), startMs: t !== null ? Math.max(0, t - 110) : c.startMs, endMs: t !== null ? t + 90 : c.endMs });
   }
 }
 
 // 2. The script's words, scene by scene (performance tags like [chuckle] removed; URL written as shown on screen).
 const spoken = (t) => t.replace(/\s*\[[a-z ]+\]\s*/g, " ").replace(/Own Your Take dot com/gi, "ownyourtake.com").trim();
-const SAME = { buy: "by", bye: "by", "30": "thirty", "60": "sixty", ok: "okay", ownyourtakecom: "ownyourtakecom" };
+const SAME = { buy: "by", bye: "by", write: "right", achoo: "ahchoo", "30": "thirty", "60": "sixty", ok: "okay", ownyourtakecom: "ownyourtakecom" };
 const key = (w) => {
   const k = w.toLowerCase().replace(/[^a-z0-9]/g, "");
   return SAME[k] ?? k;
@@ -128,12 +131,22 @@ for (let j = 0; j < sw.length; j++) {
   j = k - 1;
 }
 
+// Keep every word inside its scene's real speech window (known exactly from the voice step) and in order.
+for (let j = 0; j < sw.length; j++) {
+  const sc = timing.scenes[sw[j].scene];
+  const lo = sc.speechStartSec * 1000;
+  const hi = (sc.speechStartSec + sc.speechSec) * 1000;
+  const prevStart = j > 0 && sw[j - 1].scene === sw[j].scene ? sw[j - 1].startMs + 60 : lo;
+  sw[j].startMs = Math.round(Math.min(Math.max(sw[j].startMs, lo, prevStart), hi - 60));
+  sw[j].endMs = Math.round(Math.min(Math.max(sw[j].endMs, sw[j].startMs + 60), hi + 150));
+}
+
 // 5. Phrases, split the way a person would pause. Each sentence (never crossing a scene) is cut into
 //    chunks of 1–4 words (max MAX_CHARS) by choosing the cheapest set of break points:
 //    breaking after a comma or a performance tag is good, before "and/with/at/…" is fine,
 //    after "the/your/one/…" is bad, and a lone word is bad.
 const BREAK_BEFORE = new Set(["and", "but", "or", "so", "then", "with", "at", "to", "that", "because", "if", "when", "while", "for", "in", "on", "by"]);
-const NO_END = new Set(["the", "a", "an", "your", "my", "our", "their", "his", "her", "its", "this", "every", "one", "no", "of", "to", "very", "totally", "super", "tiny", "and", "or", "at", "with", "in", "on", "by", "for", "it's", "you'd", "isn't", "how", "what", "who", "so", "red", "real", "free", "clear", "own", "video", "one-way", "first", "tiny", "three"]);
+const NO_END = new Set(["the", "a", "an", "your", "my", "our", "their", "his", "her", "its", "this", "every", "one", "no", "of", "to", "very", "totally", "super", "tiny", "and", "or", "at", "with", "in", "on", "by", "for", "it's", "you'd", "isn't", "how", "what", "who", "so", "red", "real", "free", "clear", "own", "video", "one-way", "first", "tiny", "three", "right"]);
 const bare = (w) => w.toLowerCase().replace(/[^a-z']/g, "");
 // Noun phrases from spaCy (scripts/phrases.py, Kokoro's venv): never break inside one.
 try {
@@ -145,9 +158,9 @@ try {
 }
 const breakCost = (w, next) => {
   let c = 0;
-  if (/[,;:]$/.test(w.text) || w.pauseAfter) c -= 2;
-  if (next && BREAK_BEFORE.has(bare(next.text))) c -= 0.8;
-  if (NO_END.has(bare(w.text)) && !/[,;:]$/.test(w.text) && !w.pauseAfter) c += 4;
+  if (/[,;:]$/.test(w.text) || /\.\.\.$|…$/.test(w.text) || w.pauseAfter) c -= 2;
+  if (next && BREAK_BEFORE.has(bare(next.text))) c -= 0.4;
+  if (NO_END.has(bare(w.text)) && !/[,;:]$|\.\.\.$/.test(w.text) && !w.pauseAfter) c += 4;
   if (w.inPhrase && !/[,;:]$/.test(w.text)) c += 5;
   return c;
 };
@@ -155,14 +168,16 @@ const chunkCost = (ws, sentenceLen) => {
   const chars = ws.map((w) => w.text).join(" ").length;
   if (ws.length > MAX_WORDS || (chars > MAX_CHARS && ws.length > 1)) return Infinity;
   if (ws.length === 1 && sentenceLen > 1) return 5;
-  return { 2: 0.6, 3: 0, 4: 0.2, 5: 0.6, 6: 1.0 }[ws.length] ?? 0;
+  return { 2: 0.6, 3: 0, 4: 0.1, 5: 0.3, 6: 0.8 }[ws.length] ?? 0;
 };
 const sentences = [];
 let sent = [];
 sw.forEach((w, j) => {
   sent.push(w);
   const next = sw[j + 1];
-  if (/[.?!…]$/.test(w.text) || !next || next.scene !== w.scene) {
+  // "..." is a beat inside a sentence, not its end (so "And... that's it." stays on one line).
+  const ends = /[?!]$/.test(w.text) || (/\.$/.test(w.text) && !/\.\.\.$/.test(w.text));
+  if (ends || !next || next.scene !== w.scene) {
     sentences.push(sent);
     sent = [];
   }
@@ -192,6 +207,41 @@ for (const S of sentences) {
       }),
     );
   }
+}
+
+// 6. Readability: a caption shown for less than MIN_SHOW_MS can't be read. Merge it with the next one
+//    (same scene, at most 7 words / 34 characters, which wraps to two lines), e.g. "Okay." + "Rewind.".
+const MIN_SHOW_MS = 650;
+{
+  let phrases = [];
+  let curP = [];
+  for (const c of out) {
+    curP.push(c);
+    if (c.pageBreakAfter) {
+      phrases.push(curP);
+      curP = [];
+    }
+  }
+  const sceneOf = (ph) => timing.scenes.findIndex((sc) => ph[0].startMs < (sc.startSec + sc.durationSec) * 1000);
+  const len = (ph) => ph.map((c) => c.text).join("").trim().length;
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = 0; i < phrases.length - 1; i++) {
+      const a = phrases[i];
+      const b = phrases[i + 1];
+      const shown = b[0].startMs - a[0].startMs;
+      const complete = (ph) => /[.?!,…]$|\.\.\.$/.test(ph[ph.length - 1].text);
+      if (shown >= MIN_SHOW_MS || !complete(b) || sceneOf(a) !== sceneOf(b) || a.length + b.length > 7 || len(a) + 1 + len(b) > 34) continue;
+      a[a.length - 1] = { ...a[a.length - 1] };
+      delete a[a.length - 1].pageBreakAfter;
+      b[0] = { ...b[0], text: " " + b[0].text.trim() };
+      phrases.splice(i, 2, [...a, ...b]);
+      changed = true;
+      break;
+    }
+  }
+  out.splice(0, out.length, ...phrases.flat());
 }
 
 mkdirSync("public/captions", { recursive: true });

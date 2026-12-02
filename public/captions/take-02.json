@@ -1,491 +1,447 @@
 [
   {
     "text": "One-way",
-    "startMs": 0,
-    "endMs": 640,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " video",
-    "startMs": 640,
-    "endMs": 1050,
+    "startMs": 410,
+    "endMs": 770,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " interview.",
-    "startMs": 1050,
-    "endMs": 2070,
+    "startMs": 930,
+    "endMs": 1550,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Sixty",
-    "startMs": 2070,
-    "endMs": 2400,
+    "startMs": 1610,
+    "endMs": 1810,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " seconds.",
-    "startMs": 2400,
-    "endMs": 3190,
+    "startMs": 2050,
+    "endMs": 2490,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "How",
-    "startMs": 3190,
-    "endMs": 3300,
+    "text": "Easy,",
+    "startMs": 2550,
+    "endMs": 2750,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " hard",
-    "startMs": 3300,
-    "endMs": 3700,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " can",
-    "startMs": 3700,
-    "endMs": 4000,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " it",
-    "startMs": 4000,
-    "endMs": 4400,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " be?",
-    "startMs": 4400,
-    "endMs": 4840,
+    "text": " right?",
+    "startMs": 2850,
+    "endMs": 3273,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "You",
-    "startMs": 4840,
-    "endMs": 5130,
+    "startMs": 3770,
+    "endMs": 3970,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " start",
-    "startMs": 5130,
-    "endMs": 5480,
+    "startMs": 4010,
+    "endMs": 4210,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " strong.",
-    "startMs": 5480,
-    "endMs": 6150,
+    "startMs": 4430,
+    "endMs": 4770,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "Then",
-    "startMs": 6150,
-    "endMs": 6430,
+    "text": "Then...",
+    "startMs": 4830,
+    "endMs": 5490,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " it's,",
-    "startMs": 6430,
-    "endMs": 7010,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " oh,",
-    "startMs": 7010,
-    "endMs": 7490,
+    "text": " oh!",
+    "startMs": 5370,
+    "endMs": 5630,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "and",
-    "startMs": 7490,
-    "endMs": 7970,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " one",
-    "startMs": 7970,
-    "endMs": 8040,
+    "text": "One",
+    "startMs": 5570,
+    "endMs": 5770,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " more",
-    "startMs": 8040,
-    "endMs": 8340,
+    "startMs": 5750,
+    "endMs": 5950,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " thing",
-    "startMs": 8340,
-    "endMs": 9280,
-    "timestampMs": null,
-    "confidence": null,
-    "pageBreakAfter": true
-  },
-  {
-    "text": "and",
-    "startMs": 9280,
-    "endMs": 9640,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " another.",
-    "startMs": 9640,
-    "endMs": 10260,
+    "text": " thing.",
+    "startMs": 6030,
+    "endMs": 6310,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "And",
-    "startMs": 11490,
-    "endMs": 11560,
+    "startMs": 6250,
+    "endMs": 6450,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " the",
-    "startMs": 11560,
-    "endMs": 11620,
+    "text": " another.",
+    "startMs": 6550,
+    "endMs": 6910,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " clock",
-    "startMs": 11600,
-    "endMs": 11880,
+    "text": " And",
+    "startMs": 6890,
+    "endMs": 7090,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " another.",
+    "startMs": 7210,
+    "endMs": 7599,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "just",
-    "startMs": 11880,
-    "endMs": 12010,
+    "text": "Then,",
+    "startMs": 8170,
+    "endMs": 8370,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " cuts",
-    "startMs": 12010,
-    "endMs": 12190,
+    "text": " cut!",
+    "startMs": 8430,
+    "endMs": 8710,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " you",
-    "startMs": 12190,
-    "endMs": 12330,
+    "text": " The",
+    "startMs": 8610,
+    "endMs": 8810,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " off.",
-    "startMs": 12330,
-    "endMs": 12560,
+    "text": " clock",
+    "startMs": 8810,
+    "endMs": 9010,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " stops",
+    "startMs": 9090,
+    "endMs": 9290,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " you.",
+    "startMs": 9410,
+    "endMs": 9890,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Mid-sentence.",
-    "startMs": 12560,
-    "endMs": 13280,
+    "startMs": 9870,
+    "endMs": 10679,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "Okay,",
-    "startMs": 13280,
-    "endMs": 14270,
+    "text": "Okay.",
+    "startMs": 11430,
+    "endMs": 11910,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " rewind.",
-    "startMs": 14270,
-    "endMs": 15760,
+    "text": " Rewind.",
+    "startMs": 11850,
+    "endMs": 12810,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Rehearse",
-    "startMs": 15760,
-    "endMs": 16320,
+    "startMs": 12770,
+    "endMs": 13110,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " it",
-    "startMs": 16320,
-    "endMs": 16460,
+    "startMs": 13050,
+    "endMs": 13250,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " first,",
-    "startMs": 16460,
-    "endMs": 16810,
+    "startMs": 13310,
+    "endMs": 13510,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "with",
-    "startMs": 16810,
-    "endMs": 17090,
+    "startMs": 13570,
+    "endMs": 13770,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " Own",
-    "startMs": 17090,
-    "endMs": 17300,
+    "startMs": 13730,
+    "endMs": 13930,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " Your",
-    "startMs": 17300,
-    "endMs": 17740,
+    "startMs": 13870,
+    "endMs": 14070,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " Take.",
-    "startMs": 17740,
-    "endMs": 18120,
+    "startMs": 14130,
+    "endMs": 14549,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Watch",
-    "startMs": 18120,
-    "endMs": 18490,
+    "startMs": 15170,
+    "endMs": 15370,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " it",
-    "startMs": 18490,
-    "endMs": 18640,
+    "startMs": 15350,
+    "endMs": 15550,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " back",
-    "startMs": 18640,
-    "endMs": 18970,
+    "text": " back.",
+    "startMs": 15550,
+    "endMs": 15750,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "at",
-    "startMs": 18970,
-    "endMs": 19090,
+    "text": "At",
+    "startMs": 15770,
+    "endMs": 15970,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " one",
-    "startMs": 19090,
-    "endMs": 19310,
+    "startMs": 15870,
+    "endMs": 16070,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " and",
-    "startMs": 19310,
-    "endMs": 19530,
+    "startMs": 15970,
+    "endMs": 16170,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " a",
-    "startMs": 19530,
-    "endMs": 19600,
+    "startMs": 16070,
+    "endMs": 16270,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " half",
-    "startMs": 19600,
-    "endMs": 20100,
+    "startMs": 16210,
+    "endMs": 16410,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " speed.",
-    "startMs": 20100,
-    "endMs": 20420,
+    "startMs": 16610,
+    "endMs": 17250,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Trim",
-    "startMs": 20420,
-    "endMs": 20770,
+    "startMs": 17150,
+    "endMs": 17350,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " the",
-    "startMs": 20770,
-    "endMs": 20940,
+    "text": " it.",
+    "startMs": 17350,
+    "endMs": 17670,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " extra.",
-    "startMs": 20940,
-    "endMs": 21480,
-    "timestampMs": null,
-    "confidence": null,
-    "pageBreakAfter": true
-  },
-  {
-    "text": "Try",
-    "startMs": 21480,
-    "endMs": 21690,
+    "text": " Try",
+    "startMs": 17590,
+    "endMs": 17790,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " again.",
-    "startMs": 21690,
-    "endMs": 22360,
+    "startMs": 17950,
+    "endMs": 18356,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Now?",
-    "startMs": 22360,
-    "endMs": 22810,
+    "startMs": 18970,
+    "endMs": 19350,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " Three",
+    "startMs": 19270,
+    "endMs": 19470,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " points.",
+    "startMs": 19590,
+    "endMs": 19930,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "Three",
-    "startMs": 22810,
-    "endMs": 23260,
+    "text": "Clear.",
+    "startMs": 19990,
+    "endMs": 20490,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": " clear",
-    "startMs": 23260,
-    "endMs": 23690,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " points,",
-    "startMs": 23690,
-    "endMs": 24370,
+    "text": " Done.",
+    "startMs": 20450,
+    "endMs": 20830,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
-    "text": "and",
-    "startMs": 24370,
-    "endMs": 24530,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": " time",
-    "startMs": 24530,
-    "endMs": 24880,
+    "text": "Time",
+    "startMs": 20730,
+    "endMs": 20930,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " to",
-    "startMs": 24880,
-    "endMs": 25060,
+    "startMs": 20890,
+    "endMs": 21090,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " spare.",
-    "startMs": 25060,
-    "endMs": 25820,
+    "startMs": 21170,
+    "endMs": 21575,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "Try",
-    "startMs": 25820,
-    "endMs": 26060,
+    "startMs": 22130,
+    "endMs": 22330,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " a",
-    "startMs": 26060,
-    "endMs": 26120,
+    "startMs": 22290,
+    "endMs": 22490,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " free",
-    "startMs": 26100,
-    "endMs": 26300,
+    "startMs": 22410,
+    "endMs": 22610,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " take",
-    "startMs": 26300,
-    "endMs": 26540,
+    "startMs": 22690,
+    "endMs": 22890,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true
   },
   {
     "text": "at",
-    "startMs": 26540,
-    "endMs": 26670,
+    "startMs": 22910,
+    "endMs": 23110,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": " ownyourtake.com.",
-    "startMs": 26670,
-    "endMs": 27720,
+    "startMs": 23010,
+    "endMs": 24289,
     "timestampMs": null,
     "confidence": null,
     "pageBreakAfter": true

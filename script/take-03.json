@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "engine": "turbo",
-    "style": {
-      "temperature": 0.8,
-      "top_p": 0.95,
-      "seed": 7
-    },
-    "tempo": 1.06
+    "engine": "kokoro",
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
   },
   "timing": {
     "leadInSec": 0.25,
@@ -39,7 +40,7 @@
         "to": 9,
         "limit": 60
       },
-      "narration": "Practice take one. And honestly? It's going great."
+      "narration": "Practice take one. Honestly? Going great."
     },
     {
       "id": "s2-sneeze",
@@ -59,7 +60,7 @@
         "limit": 60
       },
       "holdSec": 0.5,
-      "narration": "And then, right in the middle... [sniff] achoo!"
+      "narration": "And then... right in the middle... ah-choo!"
     },
     {
       "id": "s3-who",
@@ -73,7 +74,7 @@
       },
       "rec": false,
       "bubble": "question",
-      "narration": "[chuckle] So, um, who gets to see that one?"
+      "narration": "So, um. Who sees that one?"
     },
     {
       "id": "s4-choice",
@@ -85,7 +86,7 @@
       ],
       "pick": 0,
       "badge": "Your recording. Your call.",
-      "narration": "You do. Keep it in your browser, or save it encrypted to your account. Your call."
+      "narration": "You do. Keep it in your browser. Or save it, encrypted, to your account. Your call."
     },
     {
       "id": "s5-practice",
@@ -110,7 +111,7 @@
         "Impact"
       ],
       "window": "night",
-      "narration": "[laugh] Bloopers are what practice is for. Laugh it off, fix it, go again."
+      "narration": "Bloopers? That's what practice is for. Laugh. Fix it. Go again."
     },
     {
       "id": "s6-real",
@@ -131,7 +132,7 @@
         "to": 18,
         "limit": 60
       },
-      "narration": "So by the real one, it all feels familiar."
+      "narration": "So the real one? Feels familiar."
     },
     {
       "id": "s7-end",

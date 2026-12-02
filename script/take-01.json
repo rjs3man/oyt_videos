@@ -7,13 +7,14 @@
     "fps": 30
   },
   "voice": {
-    "engine": "turbo",
-    "style": {
-      "temperature": 0.8,
-      "top_p": 0.95,
-      "seed": 7
-    },
-    "tempo": 1.06
+    "engine": "kokoro",
+    "lang": "a",
+    "candidates": [
+      "af_heart",
+      "am_michael"
+    ],
+    "pick": "af_heart",
+    "speed": 1.0
   },
   "timing": {
     "leadInSec": 0.25,
@@ -28,7 +29,7 @@
       "slate": "TAKE 01",
       "prepSec": 30,
       "window": "day",
-      "narration": "One-way video interview. The question pops up. Thirty seconds to prep.",
+      "narration": "One-way video interview. A question pops up. Thirty seconds to prep. Go.",
       "question": "Tell us about a time you solved a hard problem."
     },
     {
@@ -38,8 +39,8 @@
       "slate": "TAKE 01",
       "answerSec": 60,
       "window": "day",
-      "holdSec": 0.9,
-      "narration": "Then the red light comes on [gasp] and your mind? Totally blank."
+      "holdSec": 0.5,
+      "narration": "The red light's on. You open your mouth... and? Nothing. Totally blank."
     },
     {
       "id": "s3-wrap",
@@ -48,14 +49,14 @@
       "slate": "TAKE 01",
       "stamp": "THAT'S A WRAP",
       "window": "day",
-      "narration": "[sigh] The timer keeps going. And yep, that was your one take."
+      "narration": "The timer keeps going. Tick, tick, tick. And... that's it."
     },
     {
       "id": "s4-rewind",
       "type": "rewind",
       "headline": "Rewind. Rehearse it first.",
       "chip": "REWIND",
-      "narration": "Okay, rewind. Rehearse it first, with Own Your Take."
+      "narration": "Okay. Rewind. What if you'd practiced first? With Own Your Take, you can."
     },
     {
       "id": "s5-practice",
@@ -79,7 +80,7 @@
         "Time use"
       ],
       "window": "night",
-      "narration": "Record it. Watch it back. Fix one thing. Go again."
+      "narration": "Record it. Watch it back. Fix one thing. Again!"
     },
     {
       "id": "s6-real",
@@ -89,7 +90,7 @@
       "slateNote": "the real one",
       "lockLine": "Your recording. Your call.",
       "window": "day",
-      "narration": "So the real take isn't your first. And every recording? Still yours."
+      "narration": "So the real take? Not your first. And every recording? Yours."
     },
     {
       "id": "s7-end",
@@ -99,7 +100,7 @@
       "url": "ownyourtake.com",
       "note": "Free to start.",
       "narration": "Try a free take at Own Your Take dot com.",
-      "holdSec": 0.9
+      "holdSec": 0.8
     }
   ],
   "thumbnail": {

@@ -156,7 +156,8 @@ def kokoro_engine(voice_cfg: dict):
     sr = 24000
 
     def speak(text: str, _scene: dict, voice: str) -> np.ndarray:
-        parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipeline(text, voice=voice, speed=voice_cfg.get("speed", 1.0))]
+        # Kokoro can't perform [gasp]-style tags: speak the words only.
+        parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipeline(spoken(text), voice=voice, speed=voice_cfg.get("speed", 1.0))]
         return trim(np.concatenate(parts), sr)
 
     return speak, sr
