@@ -52,6 +52,7 @@ def words(text: str) -> list[str]:
     import re
     text = re.sub(r"\bah,? ?choo\b", "achoo", spoken(text).lower())
     text = re.sub(r"own ?your ?take ?(\.|dot) ?com", "own your take dot com", text)
+    text = re.sub(r"\bownyourtake\b", "own your take", text)
     return [HOMOPHONES.get(w, w) for w in re.findall(r"[a-z0-9']+", text)]
 
 
@@ -149,6 +150,54 @@ def recorded_engine(voice_cfg: dict):
     return speak, sr
 
 
+def voicebox_engine(voice_cfg: dict):
+    """Voicebox (github.com/jamiepine/voicebox, MIT): a local voice studio with nine engines behind an
+    OpenAI-compatible API. Start its backend first (see README), then set in the script:
+      "voice": { "engine": "voicebox", "model": "qwen-custom-voice-1.7B",
+                 "pick": "qwen_custom_voice:Aiden", "instructions": "Casual and upbeat…" }
+    A scene can add its own "voiceInstructions". Lines whisper can't hear cleanly are re-voiced."""
+    import io
+    import urllib.request
+
+    url = os.environ.get("VOICEBOX_URL", "http://127.0.0.1:17493") + "/v1/audio/speech"
+    sr = 24000
+
+    def once(text: str, scene: dict, voice: str) -> np.ndarray:
+        instructions = " ".join(x for x in [voice_cfg.get("instructions"), scene.get("voiceInstructions")] if x)
+        body = {"model": voice_cfg.get("model", "qwen-custom-voice-1.7B"), "voice": voice, "input": spoken(text),
+                "response_format": "wav", "speed": voice_cfg.get("speed", 1.0)}
+        if instructions:
+            body["instructions"] = instructions
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=1800) as r:
+            audio, in_sr = sf.read(io.BytesIO(r.read()), dtype="float32")
+        if audio.ndim > 1:
+            audio = audio.mean(axis=1)
+        if in_sr != sr:
+            out = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(in_sr), "-ac", "1", "-i", "-",
+                                  "-ar", str(sr), "-f", "f32le", "-"], input=audio.tobytes(), capture_output=True, check=True).stdout
+            audio = np.frombuffer(out, dtype=np.float32).copy()
+        return trim(audio, sr)
+
+    def speak(text: str, scene: dict, voice: str) -> np.ndarray:
+        best, best_missing = None, None
+        for attempt in range(int(voice_cfg.get("maxTries", 3))):
+            audio = once(text, scene, voice)
+            missing = missing_words(audio, sr, text)
+            if missing is None:
+                return audio
+            if best is None or len(missing) < len(best_missing):
+                best, best_missing = audio, missing
+            if not missing:
+                break
+            print(f"    {scene['id']}: try {attempt + 1} missed {missing}, re-voicing", flush=True)
+        if best_missing:
+            print(f"    {scene['id']}: WARNING still not heard: {best_missing}", flush=True)
+        return best
+
+    return speak, sr
+
+
 def kokoro_engine(voice_cfg: dict):
     from kokoro import KPipeline
 
@@ -182,7 +231,8 @@ def cached_speech(script: dict, scene: dict, speak, sr: int, voice: str) -> np.n
     v = script["voice"]
     if v.get("engine") == "recorded":
         return tempo(speak(scene["narration"], scene, voice), sr, float(v.get("tempo", 1.0)))
-    key = json.dumps([scene["narration"], v.get("engine"), v.get("style"), v.get("tempo"), scene.get("voiceStyle"), voice, sr], sort_keys=True)
+    key = json.dumps([scene["narration"], v.get("engine"), v.get("style"), v.get("tempo"), scene.get("voiceStyle"), voice, sr,
+                      v.get("model"), v.get("instructions"), scene.get("voiceInstructions"), v.get("speed")], sort_keys=True)
     f = CACHE / (hashlib.sha256(key.encode()).hexdigest()[:24] + ".npy")
     if f.exists():
         return np.load(f)
@@ -214,9 +264,10 @@ def main():
     script = json.loads((ROOT / "script" / f"{take_id}.json").read_text())
     voice_cfg = script["voice"]
     engine = voice_cfg.get("engine", "turbo")
-    engines = {"turbo": turbo_engine, "chatterbox": chatterbox_engine, "kokoro": kokoro_engine, "recorded": recorded_engine}
+    engines = {"turbo": turbo_engine, "chatterbox": chatterbox_engine, "kokoro": kokoro_engine, "recorded": recorded_engine,
+               "voicebox": voicebox_engine}
     # Load the model only if some line isn't cached yet.
-    SRS = {"turbo": 24000, "chatterbox": 24000, "kokoro": 24000, "recorded": 48000}
+    SRS = {"turbo": 24000, "chatterbox": 24000, "kokoro": 24000, "recorded": 48000, "voicebox": 24000}
     sr = SRS[engine]
     loaded = {}
 

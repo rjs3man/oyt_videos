@@ -25,6 +25,13 @@ export const Take: React.FC<TakeProps> = ({ id, timing, captions }) => {
         );
       })}
       {captions ? <CaptionTrack captions={captions} /> : null}
+      {timing.label ? (
+        <div style={{ position: "absolute", top: 36, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+          <div style={{ padding: "8px 22px", borderRadius: 999, background: C.ink, color: C.bg, fontFamily: "sans-serif", fontWeight: 800, fontSize: 34 }}>
+            {timing.label}
+          </div>
+        </div>
+      ) : null}
       <Audio src={staticFile(`voice/${id}.wav`)} />
       <Audio
         src={staticFile("sfx/music.wav")}

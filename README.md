@@ -47,6 +47,16 @@ Edit `script/take-01.json`, then run `npm run make -- take-01` again.
 - `voice.style.seed` picks a different read of the same lines. Change it if a line comes out odd.
 - **Write short and punchy.** Use short sentences and plenty of punctuation, the way people talk: "Okay. Rewind." "The red light's on. You open your mouth... and? Nothing." Punctuation steers the read: `?` lifts the end of a line, `...` adds a beat, `!` adds energy, and a comma adds a small pause.
 
+### Use Voicebox (optional)
+
+[Voicebox](https://github.com/jamiepine/voicebox) (MIT) is a local voice studio that puts nine engines behind one local API. Its **Qwen CustomVoice** engine has preset voices that take plain-English direction ("casual and upbeat, like telling a friend a funny story").
+
+1. Clone Voicebox next to this project and set up its backend once. Use Python 3.12 and CPU PyTorch, then install `backend/requirements.txt` and `qwen-tts` from that repo. Start it with `uvicorn backend.main:app --port 17493`, run from the Voicebox folder.
+2. Download the model once: `curl -X POST localhost:17493/models/download -H 'Content-Type: application/json' -d '{"model_name":"qwen-custom-voice-1.7B"}'`.
+3. In a script, set `"voice": { "engine": "voicebox", "model": "qwen-custom-voice-1.7B", "pick": "qwen_custom_voice:Aiden", "instructions": "…" }`. A scene can add its own `"voiceInstructions"`.
+
+Voices with an American accent: `qwen_custom_voice:Aiden` (sunny) and `qwen_custom_voice:Ryan` (dynamic). On a CPU-only machine it is slow (roughly a minute of compute per second of speech); with a GPU it is fast. `script/take-01--voicebox.json` is the example.
+
 ### Use a real voice (the most human option)
 
 1. Set `"voice": { "engine": "recorded" }` in the script.
@@ -165,5 +175,7 @@ Renders use the Chrome in `REMOTION_BROWSER` if you set it. Otherwise Remotion d
 | Whisper `medium.en` model (ggml conversion) | — | MIT |
 | Mona Sans (`public/fonts`, from Google Fonts) | v4 | SIL Open Font License 1.1 (`public/fonts/OFL.txt`) |
 | ffmpeg (system) | — | LGPL/GPL |
+| Voicebox (optional, run separately) | 0.7.1 | MIT |
+| Qwen3-TTS CustomVoice 1.7B weights and `qwen-tts` (via Voicebox) | 0.1.1 | Apache 2.0 |
 
 Nothing here calls a paid API or a hosted service at render time.

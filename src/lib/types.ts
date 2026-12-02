@@ -67,6 +67,8 @@ export type Timing = {
   format: { width: number; height: number; fps: number };
   durationSec: number;
   scenes: Scene[];
+  /** Optional small label at the very top (for comparison drafts, e.g. "Voice: af_bella"). */
+  label?: string;
 };
 
 export type TakeProps = {

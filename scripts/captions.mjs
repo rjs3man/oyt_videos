@@ -55,6 +55,15 @@ for (const c of tokens) {
   }
 }
 
+// Whisper sometimes writes the product name as one word ("OwnYourTake,"): split it back into three timed words.
+for (let i = heard.length - 1; i >= 0; i--) {
+  const m = heard[i].text.match(/^(own)(your)(take)([^a-z.]*)$/i);
+  if (!m) continue;
+  const { startMs, endMs } = heard[i];
+  const step = (endMs - startMs) / 3;
+  heard.splice(i, 1, ...[m[1], m[2], m[3] + m[4]].map((text, k) => ({ text, startMs: Math.round(startMs + k * step), endMs: Math.round(startMs + (k + 1) * step) })));
+}
+
 // 2. The script's words, scene by scene (performance tags like [chuckle] removed; URL written as shown on screen).
 const spoken = (t) => t.replace(/\s*\[[a-z ]+\]\s*/g, " ").replace(/Own Your Take dot com/gi, "ownyourtake.com").trim();
 const SAME = { buy: "by", bye: "by", write: "right", achoo: "ahchoo", "30": "thirty", "60": "sixty", ok: "okay", ownyourtakecom: "ownyourtakecom" };

@@ -12,3 +12,9 @@ out
 
 .venv-chatterbox
 .cache
+
+# Comparison drafts (voice lineups) are not committed
+script/*--*.json
+public/voice/*--*
+public/captions/*--*
+!script/take-01--voicebox.json

@@ -1,0 +1,112 @@
+{
+  "id": "take-01--voicebox",
+  "title": "The Freeze",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 1
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "headline": "One take. Hidden question.",
+      "slate": "TAKE 01",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "One-way video interview. A question pops up. Thirty seconds to prep. Go.",
+      "question": "Tell us about a time you solved a hard problem."
+    },
+    {
+      "id": "s2-freeze",
+      "type": "freeze",
+      "headline": "You *freeze*. The clock doesn't.",
+      "slate": "TAKE 01",
+      "answerSec": 60,
+      "window": "day",
+      "holdSec": 0.5,
+      "narration": "The red light's on. You open your mouth... and? Nothing. Totally blank.",
+      "voiceInstructions": "Build a little suspense, then go flat and deadpan on 'Nothing. Totally blank.'"
+    },
+    {
+      "id": "s3-wrap",
+      "type": "wrap",
+      "headline": "That was the take.",
+      "slate": "TAKE 01",
+      "stamp": "THAT'S A WRAP",
+      "window": "day",
+      "narration": "The timer keeps going. Tick, tick, tick. And... that's it.",
+      "voiceInstructions": "Slow down on 'Tick, tick, tick', then a resigned little laugh in the voice on 'that's it'."
+    },
+    {
+      "id": "s4-rewind",
+      "type": "rewind",
+      "headline": "Rewind. Rehearse it first.",
+      "chip": "REWIND",
+      "narration": "Okay. Rewind. What if you'd practiced first? With Own Your Take, you can."
+    },
+    {
+      "id": "s5-practice",
+      "type": "practice",
+      "headline": "Record it. Watch it. Fix it.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05",
+        "TAKE 06",
+        "TAKE 07"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Structure",
+        "Relevance",
+        "Specificity",
+        "Impact",
+        "Delivery",
+        "Time use"
+      ],
+      "window": "night",
+      "narration": "Record it. Watch it back. Fix one thing. Again!",
+      "voiceInstructions": "Energetic and encouraging, punchy."
+    },
+    {
+      "id": "s6-real",
+      "type": "real",
+      "headline": "Walk in having already done it.",
+      "slate": "TAKE 08",
+      "slateNote": "the real one",
+      "lockLine": "Your recording. Your call.",
+      "window": "day",
+      "narration": "So the real take? Not your first. And every recording? Yours."
+    },
+    {
+      "id": "s7-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "narration": "Try a free take at Own Your Take dot com.",
+      "holdSec": 0.8,
+      "voiceInstructions": "Friendly, inviting call to action, smiling."
+    }
+  ],
+  "thumbnail": {
+    "scene": "s2-freeze",
+    "at": 0.93
+  },
+  "label": "Voicebox: Qwen CustomVoice, Aiden"
+}
