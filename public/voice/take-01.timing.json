@@ -33,9 +33,9 @@
       "narration": "Your one-way video interview. The question appears. Thirty seconds to prep.",
       "question": "Tell us about a time you solved a hard problem.",
       "startSec": 0.0,
-      "durationSec": 4.967,
+      "durationSec": 4.966,
       "speechStartSec": 0.25,
-      "speechSec": 4.367
+      "speechSec": 4.366
     },
     {
       "id": "s2-freeze",
@@ -46,9 +46,9 @@
       "window": "day",
       "holdSec": 0.9,
       "narration": "The red light comes on, and your mind goes blank.",
-      "startSec": 4.967,
+      "startSec": 4.966,
       "durationSec": 4.055,
-      "speechStartSec": 5.217,
+      "speechStartSec": 5.216,
       "speechSec": 2.555
     },
     {
@@ -59,9 +59,9 @@
       "stamp": "THAT'S A WRAP",
       "window": "day",
       "narration": "The timer keeps running. That was your one take.",
-      "startSec": 9.022,
+      "startSec": 9.021,
       "durationSec": 3.033,
-      "speechStartSec": 9.272,
+      "speechStartSec": 9.271,
       "speechSec": 2.433
     },
     {
@@ -71,9 +71,9 @@
       "chip": "REWIND",
       "narration": "Now rewind. Rehearse it first, with Own Your Take.",
       "startSec": 12.055,
-      "durationSec": 3.375,
+      "durationSec": 3.378,
       "speechStartSec": 12.305,
-      "speechSec": 2.775
+      "speechSec": 2.778
     },
     {
       "id": "s5-practice",
@@ -98,10 +98,10 @@
       ],
       "window": "night",
       "narration": "Record it. Watch it back. Fix it. Go again.",
-      "startSec": 15.431,
-      "durationSec": 3.107,
-      "speechStartSec": 15.681,
-      "speechSec": 2.507
+      "startSec": 15.433,
+      "durationSec": 3.108,
+      "speechStartSec": 15.683,
+      "speechSec": 2.508
     },
     {
       "id": "s6-real",
@@ -112,9 +112,9 @@
       "lockLine": "Your recording. Your call.",
       "window": "day",
       "narration": "So the real take isn't your first. And every recording stays yours.",
-      "startSec": 18.538,
+      "startSec": 18.541,
       "durationSec": 4.381,
-      "speechStartSec": 18.788,
+      "speechStartSec": 18.791,
       "speechSec": 3.781
     },
     {
@@ -126,11 +126,11 @@
       "note": "No account needed.",
       "narration": "Try a free take. No account needed.",
       "holdSec": 1.1,
-      "startSec": 22.918,
-      "durationSec": 3.871,
-      "speechStartSec": 23.168,
-      "speechSec": 2.171
+      "startSec": 22.922,
+      "durationSec": 3.872,
+      "speechStartSec": 23.172,
+      "speechSec": 2.172
     }
   ],
-  "durationSec": 26.79
+  "durationSec": 26.794
 }
