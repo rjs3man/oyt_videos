@@ -34,13 +34,17 @@ export const CaptionTrack: React.FC<{ captions: Caption[]; top?: number }> = ({ 
   });
   if (i < 0) return null;
   const page = pages[i];
+  // Exactly one highlighted word: the latest word that has started.
+  let active = -1;
+  page.forEach((tok, k) => {
+    if (ms >= tok.startMs - 40) active = k;
+  });
   return (
     <div style={{ position: "absolute", top, left: 80, right: 80, height: 180, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
       <div style={{ fontFamily: BODY_FONT, fontWeight: 800, fontSize: 64, lineHeight: 1.15, color: C.ink, textWrap: "balance" }}>
         {page.map((tok, k) => {
-          const active = ms >= tok.startMs - 40 && ms < (page[k + 1]?.startMs ?? tok.endMs + 300);
           return (
-            <span key={`${tok.startMs}-${k}`} style={{ color: active ? C.teal : C.ink }}>
+            <span key={`${tok.startMs}-${k}`} style={{ color: k === active ? C.teal : C.ink }}>
               {tok.text}
             </span>
           );

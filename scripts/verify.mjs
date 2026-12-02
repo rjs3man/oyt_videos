@@ -36,6 +36,7 @@ phrases.forEach((p, i) => {
   if (/[a-z][A-Z]/.test(text.replace(/OwnYourTake|ownyourtake/g, ""))) flags.push("GLUED WORDS");
   if (/[.?!]\s+\S/.test(text)) flags.push("CROSSES SENTENCE");
   if (p.some((c, k) => k > 0 && c.startMs < p[k - 1].startMs)) flags.push("TIME ORDER");
+  if (p[0].startMs > p[p.length - 1].endMs || p.some((c) => c.endMs < c.startMs)) flags.push("BAD TIMES");
   problems += flags.length;
   console.log(`${(p[0].startMs / 1000).toFixed(2).padStart(6)}s  ${text}${flags.length ? "   <-- " + flags.join(", ") : ""}`);
 });

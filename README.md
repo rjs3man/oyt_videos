@@ -24,7 +24,7 @@ It runs four steps:
 1. `scripts/voice.py`: Chatterbox Turbo, an expressive local text-to-speech model, speaks each scene's narration. whisper.cpp listens to every line, and if a word comes out slurred or skipped, the line is re-voiced with a new seed (up to 4 tries). It writes `public/voice/take-01.wav`, plus `take-01.timing.json` with each scene's start and length, measured from the audio.
 2. `scripts/captions.mjs`: captions use **the script's exact words**. whisper.cpp only supplies the timing: its words are aligned to the script. Phrases are at most 4 words, break at commas and sentence ends, and never cross a sentence or a scene. It writes `public/captions/take-01.json` and prints every phrase, plus a voice check.
 3. Remotion renders `out/take-01.mp4` with the voice, a ducked music bed and sound effects. A final limiter keeps peaks under −1 dB.
-4. Remotion saves the thumbnail `out/take-01-still.png`, taken at `thumbnailSec`.
+4. Remotion saves the thumbnail `out/take-01-still.png`, taken from the scene in `thumbnail` (for example `{ "scene": "s2-freeze", "at": 0.9 }`, 90% of the way through that scene).
 
 After a visual-only change, `npm run make -- take-01 --render-only` skips the voice and captions steps.
 

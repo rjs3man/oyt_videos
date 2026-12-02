@@ -20,7 +20,6 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 8.5,
   "scenes": [
     {
       "id": "s1-question",
@@ -102,5 +101,9 @@
       "narration": "Try a free take at Own Your Take dot com.",
       "holdSec": 0.9
     }
-  ]
+  ],
+  "thumbnail": {
+    "scene": "s2-freeze",
+    "at": 0.93
+  }
 }

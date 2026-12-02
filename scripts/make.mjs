@@ -3,7 +3,7 @@
 // 1. Narration (Chatterbox or Kokoro) + scene timing   -> public/voice/<id>.wav, <id>.timing.json
 // 2. whisper.cpp word captions         -> public/captions/<id>.json
 // 3. Remotion render (+ audio limiter) -> out/<id>.mp4
-// 4. Thumbnail still (script.thumbnailSec) -> out/<id>-still.png
+// 4. Thumbnail still (script.thumbnail)  -> out/<id>-still.png
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 
@@ -32,6 +32,9 @@ run("npx", ["remotion", "render", "Take", `out/${id}.raw.mp4`, ...props, ...brow
 // Final audio limiter: voice + music + effects never peak above -1 dB. Video is copied untouched.
 run("ffmpeg", ["-y", "-loglevel", "error", "-i", `out/${id}.raw.mp4`, "-c:v", "copy", "-af", "alimiter=limit=0.89:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", `out/${id}.mp4`]);
 rmSync(`out/${id}.raw.mp4`);
-const frame = Math.round((script.thumbnailSec ?? 2) * fps);
+// Thumbnail: a point inside a named scene ({ "scene": "s2-freeze", "at": 0.9 }), so it follows the voice timing.
+const timing = JSON.parse(readFileSync(`public/voice/${id}.timing.json`, "utf8"));
+const thumbScene = timing.scenes.find((s) => s.id === script.thumbnail?.scene) ?? timing.scenes[0];
+const frame = Math.round((thumbScene.startSec + thumbScene.durationSec * (script.thumbnail?.at ?? 0.5)) * fps);
 run("npx", ["remotion", "still", "Take", `out/${id}-still.png`, `--frame=${frame}`, ...props, ...browserArgs, "--log=error"]);
 console.log(`\nDone: out/${id}.mp4 and out/${id}-still.png`);

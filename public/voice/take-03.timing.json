@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
     },
+    "tempo": 1.06,
     "used": "default"
   },
   "timing": {
@@ -22,7 +21,6 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 4.85,
   "scenes": [
     {
       "id": "s1-great",
@@ -44,9 +42,9 @@
       },
       "narration": "Practice take one. And honestly? It's going great.",
       "startSec": 0.0,
-      "durationSec": 3.32,
+      "durationSec": 3.679,
       "speechStartSec": 0.25,
-      "speechSec": 2.72
+      "speechSec": 3.079
     },
     {
       "id": "s2-sneeze",
@@ -66,14 +64,11 @@
         "limit": 60
       },
       "holdSec": 0.5,
-      "narration": "And then, right in the middle... achoo!",
-      "voiceStyle": {
-        "exaggeration": 0.85
-      },
-      "startSec": 3.32,
-      "durationSec": 3.305,
-      "speechStartSec": 3.57,
-      "speechSec": 2.205
+      "narration": "And then, right in the middle... [sniff] achoo!",
+      "startSec": 3.679,
+      "durationSec": 4.606,
+      "speechStartSec": 3.929,
+      "speechSec": 3.506
     },
     {
       "id": "s3-who",
@@ -87,14 +82,11 @@
       },
       "rec": false,
       "bubble": "question",
-      "narration": "So, um... who gets to see that one?",
-      "voiceStyle": {
-        "exaggeration": 0.7
-      },
-      "startSec": 6.625,
-      "durationSec": 2.4,
-      "speechStartSec": 6.875,
-      "speechSec": 1.641
+      "narration": "[chuckle] So, um, who gets to see that one?",
+      "startSec": 8.285,
+      "durationSec": 3.667,
+      "speechStartSec": 8.535,
+      "speechSec": 3.067
     },
     {
       "id": "s4-choice",
@@ -107,10 +99,10 @@
       "pick": 0,
       "badge": "Your recording. Your call.",
       "narration": "You do. Keep it in your browser, or save it encrypted to your account. Your call.",
-      "startSec": 9.025,
-      "durationSec": 4.542,
-      "speechStartSec": 9.275,
-      "speechSec": 3.942
+      "startSec": 11.952,
+      "durationSec": 4.819,
+      "speechStartSec": 12.202,
+      "speechSec": 4.219
     },
     {
       "id": "s5-practice",
@@ -135,11 +127,11 @@
         "Impact"
       ],
       "window": "night",
-      "narration": "Bloopers are what practice is for. Laugh it off, fix it, go again.",
-      "startSec": 13.566,
-      "durationSec": 4.355,
-      "speechStartSec": 13.816,
-      "speechSec": 3.755
+      "narration": "[laugh] Bloopers are what practice is for. Laugh it off, fix it, go again.",
+      "startSec": 16.771,
+      "durationSec": 6.256,
+      "speechStartSec": 17.021,
+      "speechSec": 5.656
     },
     {
       "id": "s6-real",
@@ -161,10 +153,10 @@
         "limit": 60
       },
       "narration": "So by the real one, it all feels familiar.",
-      "startSec": 17.922,
-      "durationSec": 2.807,
-      "speechStartSec": 18.172,
-      "speechSec": 2.207
+      "startSec": 23.027,
+      "durationSec": 3.086,
+      "speechStartSec": 23.277,
+      "speechSec": 2.486
     },
     {
       "id": "s7-end",
@@ -175,11 +167,15 @@
       "note": "Free to start.",
       "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 20.729,
-      "durationSec": 4.02,
-      "speechStartSec": 20.979,
-      "speechSec": 2.52
+      "startSec": 26.113,
+      "durationSec": 3.604,
+      "speechStartSec": 26.363,
+      "speechSec": 2.104
     }
   ],
-  "durationSec": 24.749
+  "thumbnail": {
+    "scene": "s2-sneeze",
+    "at": 0.8
+  },
+  "durationSec": 29.718
 }

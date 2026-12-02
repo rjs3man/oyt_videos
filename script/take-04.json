@@ -20,7 +20,6 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 3.6,
   "scenes": [
     {
       "id": "s1-nobody",
@@ -44,7 +43,10 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you and a lens."
+      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you and a lens.",
+      "voiceStyle": {
+        "seed": 31
+      }
     },
     {
       "id": "s2-weird",
@@ -131,5 +133,9 @@
       "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com."
     }
-  ]
+  ],
+  "thumbnail": {
+    "scene": "s1-nobody",
+    "at": 0.6
+  }
 }

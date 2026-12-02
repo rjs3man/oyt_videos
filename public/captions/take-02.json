@@ -48,11 +48,10 @@
     "startMs": 3300,
     "endMs": 3700,
     "timestampMs": null,
-    "confidence": null,
-    "pageBreakAfter": true
+    "confidence": null
   },
   {
-    "text": "can",
+    "text": " can",
     "startMs": 3700,
     "endMs": 4000,
     "timestampMs": null,
@@ -320,11 +319,10 @@
     "startMs": 19090,
     "endMs": 19310,
     "timestampMs": null,
-    "confidence": null,
-    "pageBreakAfter": true
+    "confidence": null
   },
   {
-    "text": "and",
+    "text": " and",
     "startMs": 19310,
     "endMs": 19530,
     "timestampMs": null,

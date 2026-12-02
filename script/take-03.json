@@ -20,7 +20,6 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 5.3,
   "scenes": [
     {
       "id": "s1-great",
@@ -60,7 +59,7 @@
         "limit": 60
       },
       "holdSec": 0.5,
-      "narration": "And then, right in the middle [sniff] achoo!"
+      "narration": "And then, right in the middle... [sniff] achoo!"
     },
     {
       "id": "s3-who",
@@ -144,5 +143,9 @@
       "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com."
     }
-  ]
+  ],
+  "thumbnail": {
+    "scene": "s2-sneeze",
+    "at": 0.8
+  }
 }

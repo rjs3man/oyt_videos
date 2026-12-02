@@ -216,11 +216,10 @@
     "startMs": 13690,
     "endMs": 13930,
     "timestampMs": null,
-    "confidence": null,
-    "pageBreakAfter": true
+    "confidence": null
   },
   {
-    "text": "your",
+    "text": " your",
     "startMs": 13930,
     "endMs": 14210,
     "timestampMs": null,

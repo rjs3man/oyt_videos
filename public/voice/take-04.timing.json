@@ -7,14 +7,13 @@
     "fps": 30
   },
   "voice": {
-    "engine": "chatterbox",
-    "pick": "default",
+    "engine": "turbo",
     "style": {
-      "exaggeration": 0.6,
-      "cfg": 0.4,
       "temperature": 0.8,
+      "top_p": 0.95,
       "seed": 7
     },
+    "tempo": 1.06,
     "used": "default"
   },
   "timing": {
@@ -22,7 +21,6 @@
     "tailSec": 0.35,
     "minSceneSec": 2.4
   },
-  "thumbnailSec": 3.6,
   "scenes": [
     {
       "id": "s1-nobody",
@@ -46,11 +44,14 @@
       "lens": true,
       "bubble": "crickets",
       "holdSec": 0.4,
-      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you... and a lens.",
+      "narration": "Here's the weird thing about one-way interviews. Nobody nods back. It's just you and a lens.",
+      "voiceStyle": {
+        "seed": 31
+      },
       "startSec": 0.0,
-      "durationSec": 5.734,
+      "durationSec": 6.2,
       "speechStartSec": 0.25,
-      "speechSec": 4.734
+      "speechSec": 5.2
     },
     {
       "id": "s2-weird",
@@ -72,11 +73,11 @@
       },
       "lens": true,
       "bubble": "tumbleweed",
-      "narration": "And talking to a tiny dot? Super strange the first time.",
-      "startSec": 5.734,
-      "durationSec": 3.44,
-      "speechStartSec": 5.984,
-      "speechSec": 2.84
+      "narration": "And talking to a tiny dot? [chuckle] Super strange the first time.",
+      "startSec": 6.2,
+      "durationSec": 4.252,
+      "speechStartSec": 6.45,
+      "speechSec": 3.652
     },
     {
       "id": "s3-practice",
@@ -107,10 +108,10 @@
       ],
       "window": "night",
       "narration": "So get the strange part out of the way in practice, with Own Your Take. Record, watch it back, go again.",
-      "startSec": 9.174,
-      "durationSec": 5.084,
-      "speechStartSec": 9.424,
-      "speechSec": 4.484
+      "startSec": 10.452,
+      "durationSec": 6.861,
+      "speechStartSec": 10.702,
+      "speechSec": 6.261
     },
     {
       "id": "s4-real",
@@ -134,10 +135,10 @@
       "lens": true,
       "badge": "Your recording. Your call.",
       "narration": "By the real one, the lens is old news. And every take stays yours.",
-      "startSec": 14.258,
-      "durationSec": 4.257,
-      "speechStartSec": 14.508,
-      "speechSec": 3.657
+      "startSec": 17.313,
+      "durationSec": 4.958,
+      "speechStartSec": 17.563,
+      "speechSec": 4.358
     },
     {
       "id": "s5-end",
@@ -148,11 +149,15 @@
       "note": "Free to start.",
       "holdSec": 0.9,
       "narration": "Try a free take at Own Your Take dot com.",
-      "startSec": 18.515,
-      "durationSec": 4.02,
-      "speechStartSec": 18.765,
-      "speechSec": 2.52
+      "startSec": 22.271,
+      "durationSec": 3.604,
+      "speechStartSec": 22.521,
+      "speechSec": 2.104
     }
   ],
-  "durationSec": 22.535
+  "thumbnail": {
+    "scene": "s1-nobody",
+    "at": 0.6
+  },
+  "durationSec": 25.875
 }
