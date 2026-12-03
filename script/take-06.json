@@ -1,0 +1,183 @@
+{
+  "id": "take-06",
+  "title": "Tell Me About Yourself",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "thumbnail": {
+    "scene": "s2-ramble",
+    "at": 0.85
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "stage",
+      "headline": "The *easy* question.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "character": {
+        "mood": "calm",
+        "tension": 0.2,
+        "tensionTo": 0.4
+      },
+      "card": "Tell me about yourself.",
+      "voiceInstructions": "Casual, then mock-confident on 'the easy one', a little smug on the question.",
+      "narration": "One-way video interview. The job you really want is on the line. And the first question? The easy one. Tell me about yourself."
+    },
+    {
+      "id": "s2-ramble",
+      "type": "stage",
+      "headline": "So you start... in high school.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.4,
+        "tensionTo": 0.85,
+        "pose": "talk",
+        "talking": true,
+        "sweat": true
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 3,
+        "to": 50,
+        "limit": 60
+      },
+      "bubble": "ramble",
+      "bubbleLines": [
+        "So, in high school…",
+        "then my summer job…",
+        "which led to…",
+        "oh, and my dog…",
+        "anyway, so…",
+        "wait, where was I…"
+      ],
+      "voiceInstructions": "Getting faster and more flustered, laughing at yourself on 'your dog'.",
+      "narration": "So you start... in high school. Then your summer job. Then, somehow, your dog."
+    },
+    {
+      "id": "s3-cut",
+      "type": "stage",
+      "headline": "Sixty seconds. *No point.*",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.9,
+        "pose": "flail",
+        "sweat": true
+      },
+      "rec": "stop",
+      "timer": {
+        "kind": "answer",
+        "from": 50,
+        "to": 60,
+        "limit": 60
+      },
+      "bubble": "ramble",
+      "bubbleFrom": 0.6,
+      "bubbleLines": [
+        "So, in high school…",
+        "then my summer job…",
+        "which led to…",
+        "oh, and my dog…",
+        "anyway, so…",
+        "wait, where was I…"
+      ],
+      "stamp": "CUT!",
+      "voiceInstructions": "Punchy on 'the clock stops you', then a small deflated beat.",
+      "narration": "Sixty seconds later, the clock stops you. And you never said why you're there."
+    },
+    {
+      "id": "s4-rewind",
+      "type": "rewind",
+      "headline": "Rewind. Rehearse it first.",
+      "chip": "REWIND",
+      "melt": false,
+      "narration": "Okay. Rewind. Rehearse it first, with Own Your Take."
+    },
+    {
+      "id": "s5-practice",
+      "type": "practice",
+      "headline": "Past. Present. *Why this job.*",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05"
+      ],
+      "poses": [
+        "think",
+        "talk",
+        "talk",
+        "thumbs"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Structure",
+        "Relevance",
+        "Specificity",
+        "Impact",
+        "Delivery",
+        "Time use"
+      ],
+      "window": "night",
+      "voiceInstructions": "Energetic and encouraging, punchy.",
+      "narration": "Past. Present. Why this job. Thirty seconds. Watch it back. Tighten it. Again."
+    },
+    {
+      "id": "s6-real",
+      "type": "stage",
+      "headline": "A story with a point.",
+      "window": "day",
+      "slate": "TAKE 06",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 32,
+        "limit": 60
+      },
+      "bubble": "bullets",
+      "voiceInstructions": "Calm, confident and warm.",
+      "narration": "Now? It's a story with a point. And the point is you."
+    },
+    {
+      "id": "s-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Own it today",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "holdSec": 1.0,
+      "voiceInstructions": "Warm and inspiring on the first sentence, a punchy, smiling 'Own it', then a friendly web address.",
+      "narration": "Your dream job deserves your best take. Own it, with Own Your Take, today. Try us at Own Your Take dot com."
+    }
+  ],
+  "social": {
+    "caption": "\"Tell me about yourself.\" The easy question. So you start in high school, then your summer job, then somehow your dog... and the clock cuts you off before you say why you're there.\n\nPast. Present. Why this job. Rehearse it until it's a story with a point.\n\nYour dream job deserves your best take. Own it with Own Your Take today: ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #tellmeaboutyourself",
+    "alt": "Cartoon stick figure rambles through their life story in a growing speech bubble until the clock cuts them off, then practises a short past-present-why answer and delivers it calmly."
+  }
+}

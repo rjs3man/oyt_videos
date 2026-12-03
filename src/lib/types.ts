@@ -46,11 +46,17 @@ export type Scene = {
     ice?: boolean | "form" | "melt";
     /** Dressed for the office: collar and tie. */
     tie?: boolean;
+    /** -1..1: where the eyes look (1 = toward the right). */
+    look?: number;
   };
   /** Where the webcam scene is: the bedroom desk (default) or a corner office (the dream). */
   setting?: "home" | "office";
   /** Soft daydream clouds around the frame, with a small "daydream" label. */
   dream?: boolean;
+  /** Custom lines for the "ramble" bubble. */
+  bubbleLines?: string[];
+  /** A cat strolls across the desk during the narration. */
+  cat?: boolean;
   /** Several question cards that flip in turn (e.g. "Why banking?", "Why consulting?"). */
   cards?: string[];
   /** REC light: true = on; "stop" = turns off near the end. */

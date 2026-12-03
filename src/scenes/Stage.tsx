@@ -4,7 +4,7 @@ import { C, BODY_FONT } from "../brand/tokens";
 import { lerp, pop, ramp } from "../lib/anim";
 import type { SceneProps } from "../lib/types";
 import { Chip, Headline, LockBadge, QuestionCard, Stamp } from "../components/Bits";
-import { Bubble, DreamClouds, LensTile, SneezeBurst } from "../components/Bubbles";
+import { Bubble, CatWalk, DreamClouds, LensTile, SneezeBurst } from "../components/Bubbles";
 import { CharacterBadge } from "../components/Character";
 import { RecLight } from "../components/RecLight";
 import { Slate } from "../components/Slate";
@@ -58,13 +58,14 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
         style={{ left: FRAME_LEFT, top: FRAME_TOP }}
         daylight={scene.window === "night" ? 0 : 1}
         setting={scene.setting}
-        character={{ mood, tension, pose: ch.pose, talking, sweat: ch.sweat ? ramp(frame, [f(0.4), f(1.2)]) : 0, ice, sneeze, tie: ch.tie }}
+        character={{ mood, tension, pose: ch.pose, talking, sweat: ch.sweat ? ramp(frame, [f(0.4), f(1.2)]) : 0, ice, sneeze, tie: ch.tie, look: ch.look }}
         overlay={
           <>
             {scene.dream ? <DreamClouds show={ramp(frame, [0, f(0.6)])} /> : null}
             {scene.lens ? <LensTile show={Math.min(1, pop(frame, fps, 0.3))} /> : null}
-            {scene.bubble ? <Bubble kind={scene.bubble} show={bubbleShow} p={bubbleP} /> : null}
+            {scene.bubble ? <Bubble kind={scene.bubble} show={bubbleShow} p={bubbleP} lines={scene.bubbleLines} /> : null}
             {sneeze >= 0.6 ? <SneezeBurst p={(sneeze - 0.6) / 0.4} /> : null}
+            {scene.cat ? <CatWalk p={ramp(frame, [f(Math.max(0, sp0 - 0.2)), f(sp1 + 0.4)], [0, 1], linear)} /> : null}
           </>
         }
       />

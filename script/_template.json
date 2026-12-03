@@ -108,13 +108,13 @@
       "id": "s5-end",
       "type": "end",
       "logo": "Own Your Take",
-      "button": "Try a free take",
+      "button": "Own it today",
       "url": "ownyourtake.com",
       "note": "Free to start.",
       "holdSec": 1.1,
-      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "narration": "Your dream job deserves your best take. Own it, with Own Your Take, today. Try us at Own Your Take dot com.",
       "tagline": "Your *dream job* deserves your best take.",
-      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action."
+      "voiceInstructions": "Warm and inspiring on the first sentence, a punchy, smiling 'Own it', then a friendly web address."
     }
   ],
   "thumbnail": {

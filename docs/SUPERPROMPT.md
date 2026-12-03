@@ -38,7 +38,8 @@ in the preview instead of answering; the 2-minute answer you have to say in 45 s
 - The arc from the skill: hook with stakes → the moment → the sting → "Okay. Rewind." → practice with
   Own Your Take → the calm real take → (ownership line) → the call to action.
 - **Emphasise the call to action about the dream job.** Every video ends: "Your dream job deserves your best
-  take. Try a free take at Own Your Take dot com.", with that line as the end card's big headline. The story
+  take. Own it, with Own Your Take, today. Try us at Own Your Take dot com.", with the first sentence as the end
+  card's big headline and an "Own it today" button. The story
   should make viewers feel why they want this: the job they really want, and walking into it prepared.
 - Short, punchy sentences with lots of punctuation; 35–60 seconds; headlines of 2–6 words.
 - Aiden directed in plain English per scene (`voiceInstructions`) for the comic beats.

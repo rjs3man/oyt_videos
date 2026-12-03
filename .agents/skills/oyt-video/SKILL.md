@@ -33,7 +33,8 @@ Each beat is one scene of 1–3 short sentences:
 6. **The payoff.** The real take isn't your first. Calm, confident.
 7. **Ownership line** (in about half the videos): "And every recording? Yours."
 8. **End card, the call to action (always):** narration exactly
-   `Your dream job deserves your best take. Try a free take at Own Your Take dot com.` and the end scene's
+   `Your dream job deserves your best take. Own it, with Own Your Take, today. Try us at Own Your Take dot com.`,
+   end-scene `"button": "Own it today"`, and the end scene's
    `"tagline": "Your *dream job* deserves your best take."` (big headline above the logo and button).
    Make the dream job the emotional close: it motivates going after the job prepared; it never promises getting it.
 
@@ -102,7 +103,7 @@ node scripts/verify.mjs take-NN
 ## 5. Instagram copy
 
 Give every script a `"social"` block: `caption` (2–4 short paragraphs in the same voice, ending with
-"Your dream job deserves your best take. Try a free take at ownyourtake.com (link in bio)."), `hashtags`
+"Your dream job deserves your best take. Own it with Own Your Take today: ownyourtake.com (link in bio)."), `hashtags`
 (generic ones only: #interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips …, never
 company, school or platform names) and `alt` (one plain sentence describing what happens). Then run
 `node scripts/posting-kit.mjs` to build `posting/<id>/` (video, cover, caption, alt). `POSTING.md` tells whoever
