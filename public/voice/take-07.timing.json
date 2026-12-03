@@ -1,0 +1,199 @@
+{
+  "id": "take-07",
+  "title": "The Cat",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
+  },
+  "timing": {
+    "leadInSec": 0.25,
+    "tailSec": 0.35,
+    "minSceneSec": 2.4
+  },
+  "thumbnail": {
+    "scene": "s2-cat",
+    "at": 0.55
+  },
+  "scenes": [
+    {
+      "id": "s1-perfect",
+      "type": "stage",
+      "headline": "Dream job. *Perfect* take.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 18,
+        "limit": 60
+      },
+      "voiceInstructions": "Building, confident and pleased with yourself, then a suspicious pause on 'And then...'",
+      "narration": "One-way video interview. The job you really want is on the line. Perfect lighting. Perfect answer. You're nailing it. And then...",
+      "startSec": 0.0,
+      "durationSec": 9.518,
+      "speechStartSec": 0.25,
+      "speechSec": 8.918
+    },
+    {
+      "id": "s2-cat",
+      "type": "stage",
+      "headline": "Enter: *the cat*.",
+      "window": "day",
+      "cat": true,
+      "holdSec": 0.6,
+      "character": {
+        "mood": "tense",
+        "tension": 0.7,
+        "look": 1
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 18,
+        "to": 24,
+        "limit": 60
+      },
+      "voiceInstructions": "Deadpan and slow.",
+      "narration": "Your cat walks right across the keyboard.",
+      "startSec": 9.518,
+      "durationSec": 3.704,
+      "speechStartSec": 9.768,
+      "speechSec": 2.504
+    },
+    {
+      "id": "s3-lost",
+      "type": "stage",
+      "headline": "Where was I?",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.9,
+        "pose": "flail",
+        "sweat": true
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 24,
+        "to": 48,
+        "limit": 60
+      },
+      "bubble": "question",
+      "voiceInstructions": "Flustered and quick, a little laugh at yourself.",
+      "narration": "You laugh. You lose your place. And the timer? Still running.",
+      "startSec": 13.222,
+      "durationSec": 5.287,
+      "speechStartSec": 13.472,
+      "speechSec": 4.687
+    },
+    {
+      "id": "s4-rewind",
+      "type": "rewind",
+      "headline": "Rewind. Rehearse it first.",
+      "chip": "REWIND",
+      "melt": false,
+      "narration": "Okay. Rewind. That's exactly what practice is for. With Own Your Take.",
+      "startSec": 18.509,
+      "durationSec": 5.037,
+      "speechStartSec": 18.759,
+      "speechSec": 4.437
+    },
+    {
+      "id": "s5-practice",
+      "type": "practice",
+      "headline": "Nothing throws you.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04",
+        "TAKE 05"
+      ],
+      "poses": [
+        "flail",
+        "think",
+        "talk",
+        "thumbs"
+      ],
+      "playbackRate": "1.5×",
+      "checklist": [
+        "Structure",
+        "Relevance",
+        "Specificity",
+        "Impact",
+        "Delivery",
+        "Time use"
+      ],
+      "window": "night",
+      "voiceInstructions": "Energetic and encouraging, punchy.",
+      "narration": "Record it. Watch it back. Practice until nothing throws you. Not even the cat.",
+      "startSec": 23.546,
+      "durationSec": 5.847,
+      "speechStartSec": 23.796,
+      "speechSec": 5.247
+    },
+    {
+      "id": "s6-real",
+      "type": "stage",
+      "headline": "Cat? *Keep going.*",
+      "window": "day",
+      "slate": "TAKE 06",
+      "slateNote": "the real one",
+      "cat": true,
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 0,
+        "to": 30,
+        "limit": 60
+      },
+      "voiceInstructions": "Calm, amused and confident.",
+      "narration": "Real take? The cat strolls by. You smile, and keep going.",
+      "startSec": 29.393,
+      "durationSec": 5.919,
+      "speechStartSec": 29.643,
+      "speechSec": 5.319
+    },
+    {
+      "id": "s-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Own it today",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "holdSec": 1.0,
+      "voiceInstructions": "Warm and inspiring on the first sentence, a punchy, smiling 'Own it', then a friendly web address.",
+      "narration": "Your dream job deserves your best take. Own it, with Own Your Take, today. Try us at Own Your Take dot com.",
+      "startSec": 35.311,
+      "durationSec": 9.878,
+      "speechStartSec": 35.561,
+      "speechSec": 8.278
+    }
+  ],
+  "social": {
+    "caption": "Perfect lighting. Perfect answer. Dream job on the line. And then your cat walks right across the keyboard.\n\nIn practice, that's a blooper. Practice until nothing throws you, not even the cat.\n\nYour dream job deserves your best take. Own it with Own Your Take today: ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #catsofinstagram",
+    "alt": "Cartoon stick figure is mid-answer in a one-way video interview when a doodled cat walks across the desk; they lose their place, practise with Own Your Take, and later keep going calmly as the cat strolls by."
+  },
+  "durationSec": 45.189
+}
