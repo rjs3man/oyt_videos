@@ -1,0 +1,276 @@
+{
+ "items": [
+  {
+   "when": "2026-12-03 12:00 PM America/New_York",
+   "type": "feed",
+   "title": "You only get one take",
+   "action": "create_image_post",
+   "params": {
+    "image_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-03_one-take/01-one-take_01.jpg",
+    "caption": "In a one-way video interview, you get one take. No interviewer, no small talk, no second chance to rephrase.\n\nOwn Your Take lets you rehearse it the way it really happens: a hidden question, a prep timer, a timed answer on camera. Then watch it back, fix it, and go again.\n\nTry a free take. No account needed. Link in bio.\n\n#onewayinterview #videointerview #financerecruiting #interviewprep #internship"
+   },
+   "id": "p01"
+  },
+  {
+   "when": "2026-12-03 9:00 PM America/New_York",
+   "type": "reel",
+   "title": "The Dream Job",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-05/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-05/cover.jpg",
+    "caption": "Picture it: the corner office, the city view, the job you've been working toward for years.\n\nBut first, a one-way video interview and one question. Why banking? Why consulting? Why tech?\n\nRehearse your why out loud, on camera, before it counts.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #banking #consulting #techcareers",
+    "share_to_feed": true
+   },
+   "id": "p02"
+  },
+  {
+   "when": "2026-12-04 7:00 PM America/New_York",
+   "type": "feed",
+   "title": "What's a one-way video interview?",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-04_what-is-one-way/02-what-is-one-way_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-04_what-is-one-way/02-what-is-one-way_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-04_what-is-one-way/02-what-is-one-way_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-04_what-is-one-way/02-what-is-one-way_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-04_what-is-one-way/02-what-is-one-way_05.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-04_what-is-one-way/02-what-is-one-way_06.jpg"
+    ],
+    "caption": "Got an invite to a \"recorded\" or \"on-demand\" video interview? Here's what you're walking into.\n\nNo one on the other side. A question you can't see until the clock starts. A short prep timer, then a timed answer while the camera rolls. Some let you retake. Some don't.\n\nIt's a different skill from a normal interview, so practice it in the same format. Free practice take at the link in bio.\n\nSave this for when the invite lands. \ud83d\udccc\n\n#onewayinterview #videointerview #investmentbanking #financerecruiting #interviewprep"
+   },
+   "id": "p03"
+  },
+  {
+   "when": "2026-12-04 11:00 AM America/New_York",
+   "type": "reel",
+   "title": "The Freeze",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-01/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-01/cover.jpg",
+    "caption": "The red light comes on. You open your mouth... and nothing. Totally blank.\n\nIn a one-way video interview you usually get one take, and the job you really want is on the line. So make sure the real take isn't your first.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "share_to_feed": true
+   },
+   "id": "p04"
+  },
+  {
+   "when": "2026-12-05 7:00 PM America/New_York",
+   "type": "feed",
+   "title": "How it works",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_05.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_06.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-05_how-it-works/05-how-it-works_07.jpg"
+    ],
+    "caption": "Record it. Watch it. Fix it. Own it.\n\nHow Own Your Take works:\n1. Get a hidden question (153 original practice questions for banking, S&T, asset management, consulting and tech)\n2. Prep timer, then a timed answer on camera\n3. Watch it back at 0.75\u00d7 to 2\u00d7, attempts side by side\n4. Review yourself on structure, relevance, specificity, impact, delivery and time use\n5. Go again\n\nToday's question is free in your browser. No account, no card. Link in bio.\n\n#onewayinterview #videointerview #interviewprep #financerecruiting #consultingrecruiting"
+   },
+   "id": "p05"
+  },
+  {
+   "when": "2026-12-05 2:00 PM America/New_York",
+   "type": "reel",
+   "title": "The Ramble",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-02/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-02/cover.jpg",
+    "caption": "Sixty seconds felt like plenty. Then you heard yourself say \"and another thing\" for the fourth time.\n\nWatch it back at 1.5x. Trim the extra. Try again. Three clear points, time to spare.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "share_to_feed": true
+   },
+   "id": "p06"
+  },
+  {
+   "when": "2026-12-06 12:00 PM America/New_York",
+   "type": "feed",
+   "title": "How to fill 60 seconds",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-06_sixty-second-answer/04-sixty-second-answer_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-06_sixty-second-answer/04-sixty-second-answer_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-06_sixty-second-answer/04-sixty-second-answer_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-06_sixty-second-answer/04-sixty-second-answer_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-06_sixty-second-answer/04-sixty-second-answer_05.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-06_sixty-second-answer/04-sixty-second-answer_06.jpg"
+    ],
+    "caption": "60 seconds goes faster on camera than you think. A simple shape that works for most questions:\n\n0:00 Answer first, in one sentence\n0:10 One specific example\n0:40 What happened, and why it mattered\n0:52 Tie it back. Then stop talking.\n\nReading this helps. Saying it out loud on a timer is what makes it stick. Try it free at the link in bio.\n\n#interviewtips #behavioralinterview #videointerview #financerecruiting #interviewprep"
+   },
+   "id": "p07"
+  },
+  {
+   "when": "2026-12-06 6:00 PM America/New_York",
+   "type": "reel",
+   "title": "The Blooper",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-03/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-03/cover.jpg",
+    "caption": "Practice take one: going great. Then, right in the middle... ah-choo!\n\nGood thing it was practice. Bloopers are what practice is for. And that blooper is yours: keep it in your browser or save it encrypted to your account.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "share_to_feed": true
+   },
+   "id": "p08"
+  },
+  {
+   "when": "2026-12-07 12:00 PM America/New_York",
+   "type": "feed",
+   "title": "Your answer. Your recording. Your call.",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-07_your-recording/06-your-recording_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-07_your-recording/06-your-recording_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-07_your-recording/06-your-recording_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-07_your-recording/06-your-recording_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-07_your-recording/06-your-recording_05.jpg"
+    ],
+    "caption": "Practice footage is personal. So you decide what happens to it.\n\nKeep answers only in your browser, or save them encrypted to your account. Share one answer with one person for a set time, see every view, and revoke whenever you want. Export or delete everything on every plan, free included.\n\nAnd we don't analyze your face, emotions, eye contact or voice. No ads. No selling data.\n\n#privacy #videointerview #interviewprep #onewayinterview #financerecruiting"
+   },
+   "id": "p09"
+  },
+  {
+   "when": "2026-12-07 9:00 PM America/New_York",
+   "type": "reel",
+   "title": "The Lens",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-04/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-04/cover.jpg",
+    "caption": "The weird part of a one-way video interview: nobody nods back. No smiles. Just you and a tiny dot.\n\nGet the strange part out of the way in practice, so by the real one the lens is old news.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting",
+    "share_to_feed": true
+   },
+   "id": "p10"
+  },
+  {
+   "when": "2026-12-08 7:00 PM America/New_York",
+   "type": "feed",
+   "title": "6 checks before you hit record",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_05.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_06.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_07.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-08_six-checks/03-six-checks_08.jpg"
+    ],
+    "caption": "The night before your one-way video interview, run through these six:\n\n1. Camera at eye level\n2. Light in front of you, not behind\n3. Talk to the lens, not your own face\n4. Mic and camera checked before any timer starts\n5. Prep a skeleton, not a script\n6. Land your last line before the clock does\n\nThen do one full run-through with a hidden question and a timer. Free practice take at the link in bio.\n\n#videointerview #interviewtips #interviewprep #financerecruiting #internship"
+   },
+   "id": "p11"
+  },
+  {
+   "when": "2026-12-08 11:00 AM America/New_York",
+   "type": "reel",
+   "title": "Tell Me About Yourself",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-06/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-06/cover.jpg",
+    "caption": "\"Tell me about yourself.\" The easy question. So you start in high school, then your summer job, then somehow your dog... and the clock cuts you off before you say why you're there.\n\nPast. Present. Why this job. Rehearse it until it's a story with a point.\n\nYour dream job deserves your best take. Own it with Own Your Take today: ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #tellmeaboutyourself",
+    "share_to_feed": true
+   },
+   "id": "p12"
+  },
+  {
+   "when": "2026-12-09 7:00 PM America/New_York",
+   "type": "feed",
+   "title": "Don't wing the one take you get",
+   "action": "create_image_post",
+   "params": {
+    "image_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-09_dont-wing-it/09-dont-wing-it_01.jpg",
+    "caption": "You wouldn't walk into a superday without practicing out loud. A one-way video interview deserves the same.\n\nHidden question. Prep timer. Timed answer. Watch it back. Go again. Walk in having already done it.\n\nFree practice take at the link in bio.\n\n#onewayinterview #videointerview #financerecruiting #interviewprep #internship"
+   },
+   "id": "p13"
+  },
+  {
+   "when": "2026-12-09 2:00 PM America/New_York",
+   "type": "reel",
+   "title": "The Cat",
+   "action": "create_video_post",
+   "params": {
+    "video_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-07/video.mp4",
+    "cover_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/main/posting/take-07/cover.jpg",
+    "caption": "Perfect lighting. Perfect answer. Dream job on the line. And then your cat walks right across the keyboard.\n\nIn practice, that's a blooper. Practice until nothing throws you, not even the cat.\n\nYour dream job deserves your best take. Own it with Own Your Take today: ownyourtake.com (link in bio).\n\n#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #catsofinstagram",
+    "share_to_feed": true
+   },
+   "id": "p14"
+  },
+  {
+   "when": "2026-12-10 12:00 PM America/New_York",
+   "type": "feed",
+   "title": "Recruiting season pass",
+   "action": "create_image_post",
+   "params": {
+    "image_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-10_season-pass/08-season-pass_01.jpg",
+    "caption": "One recruiting season. One price.\n\n$39.99 once for 3 months of full access, and it doesn't renew. All 153 practice questions, questions picked by role and focus, and 30 AI reviews a month. The AI looks at the words of your answer and gives suggestions. It never scores you.\n\nNot ready? Start free with a new question every day, with every privacy control included.\n\n#financerecruiting #interviewprep #videointerview #internship #investmentbanking"
+   },
+   "id": "p15"
+  },
+  {
+   "when": "2026-12-11 12:00 PM America/New_York",
+   "type": "feed",
+   "title": "\"Tell me about yourself\" in one minute",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-11_tell-me-about-yourself/tell-me-about-yourself_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-11_tell-me-about-yourself/tell-me-about-yourself_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-11_tell-me-about-yourself/tell-me-about-yourself_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-11_tell-me-about-yourself/tell-me-about-yourself_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-11_tell-me-about-yourself/tell-me-about-yourself_05.jpg"
+    ],
+    "caption": "\"Tell me about yourself\" sounds easy until the clock runs out somewhere around your summer job.\n\nA one-minute shape:\n0:00 Start with now\n0:15 Two stops, not ten\n0:40 End on why this role\n\nSave it, then say it out loud on a timer. Free practice take at the link in bio.\n\n#tellmeaboutyourself #interviewtips #videointerview #interviewprep #internship"
+   },
+   "id": "p16"
+  },
+  {
+   "when": "2026-12-12 7:00 PM America/New_York",
+   "type": "feed",
+   "title": "Silence is allowed",
+   "action": "create_image_post",
+   "params": {
+    "image_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-12_silence-is-allowed/silence-is-allowed_01.jpg",
+    "caption": "On camera, two seconds of silence feels like forever. To the person watching, it looks like you're thinking.\n\nTake a breath. Then answer.\n\nPractice it in a free take. Link in bio.\n\n#interviewtips #videointerview #onewayinterview #interviewprep #publicspeaking"
+   },
+   "id": "p17"
+  },
+  {
+   "when": "2026-12-13 7:00 PM America/New_York",
+   "type": "feed",
+   "title": "\"Why this role?\" in three parts",
+   "action": "create_carousel_post",
+   "params": {
+    "image_urls": [
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-13_why-this-role/why-this-role_01.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-13_why-this-role/why-this-role_02.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-13_why-this-role/why-this-role_03.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-13_why-this-role/why-this-role_04.jpg",
+     "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-13_why-this-role/why-this-role_05.jpg"
+    ],
+    "caption": "\"Why this role?\" shows up in almost every first round. Three parts that keep it focused:\n\n1. The spark\n2. What you did about it\n3. Why this role, now\n\nRehearse your why out loud before it counts. Free practice take at the link in bio.\n\n#interviewprep #videointerview #financerecruiting #interviewtips #internship"
+   },
+   "id": "p18"
+  },
+  {
+   "when": "2026-12-14 12:00 PM America/New_York",
+   "type": "feed",
+   "title": "The real take shouldn't be your first",
+   "action": "create_image_post",
+   "params": {
+    "image_url": "https://raw.githubusercontent.com/rjs3man/oyt_videos/instagram-media/posting/feed/2026-12-14_not-your-first-take/not-your-first-take_01.jpg",
+    "caption": "In a one-way video interview, you often get one take. Make sure it isn't your first.\n\nHidden question. Prep timer. Timed answer. Watch it back. Go again.\n\nTry a free take, no account needed. Link in bio.\n\n#onewayinterview #videointerview #interviewprep #financerecruiting #internship"
+   },
+   "id": "p19"
+  }
+ ]
+}
