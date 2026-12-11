@@ -17,6 +17,11 @@ for (const id of ids) {
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", `out/${id}-still.png`, "-q:v", "3", `${dir}/cover.jpg`]);
   writeFileSync(`${dir}/caption.txt`, `${social.caption ?? ""}\n\n${social.hashtags ?? ""}\n`);
   writeFileSync(`${dir}/alt.txt`, `${social.alt ?? ""}\n`);
+}
+// The index lists every kit folder, not only the ones rebuilt this run.
+for (const id of readdirSync("posting").filter((f) => /^take-\d+$/.test(f) && existsSync(`posting/${f}/video.mp4`)).sort()) {
+  const script = JSON.parse(readFileSync(`script/${id}.json`, "utf8"));
+  const dir = `posting/${id}`;
   const secs = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", `${dir}/video.mp4`]).toString()).toFixed(1);
   rows.push(`| ${script.title} | \`${dir}/\` | ${secs} s |`);
 }

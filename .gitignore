@@ -18,3 +18,4 @@ script/*--*.json
 public/voice/*--*
 public/captions/*--*
 !script/take-01--voicebox.json
+scripts/__pycache__/

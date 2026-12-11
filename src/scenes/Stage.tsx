@@ -37,6 +37,8 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
   const talking = ch.talking === "speech" ? s > sp0 && s < sp1 - 0.1 : Boolean(ch.talking);
   const ice =
     ch.ice === true ? 1 : ch.ice === "form" ? Math.min(1, ramp(frame, [f(sp1 - 0.25), f(sp1 + 0.25)], [0, 1], Easing.out(Easing.back(1.4)))) : ch.ice === "melt" ? 1 - ramp(frame, [f(0.15), f(1.2)], [0, 1], linear) : 0;
+  const poseAt = ch.poseAt === undefined ? sp1 : ch.poseAt < 0 ? scene.durationSec + ch.poseAt : ch.poseAt;
+  const pose = ch.poseTo && s >= poseAt ? ch.poseTo : ch.pose;
   const sneeze = ch.pose === "sneeze" ? ramp(frame, [f(sp0 + 0.2), f(sp1 + 0.2)], [0, 1], linear) : 0;
 
   const bubbleShow = scene.bubble ? (scene.bubbleFrom ? 1 : Math.min(1, pop(frame, fps, scene.bubble === "ramble" || scene.bubble === "bullets" ? 0.15 : 0.6, 10))) : 0;
@@ -58,7 +60,7 @@ export const Stage: React.FC<SceneProps> = ({ scene }) => {
         style={{ left: FRAME_LEFT, top: FRAME_TOP }}
         daylight={scene.window === "night" ? 0 : 1}
         setting={scene.setting}
-        character={{ mood, tension, pose: ch.pose, talking, sweat: ch.sweat ? ramp(frame, [f(0.4), f(1.2)]) : 0, ice, sneeze, tie: ch.tie, look: ch.look }}
+        character={{ mood, tension, pose, talking, sweat: ch.sweat ? ramp(frame, [f(0.4), f(1.2)]) : 0, ice, sneeze, tie: ch.tie, look: ch.look }}
         overlay={
           <>
             {scene.dream ? <DreamClouds show={ramp(frame, [0, f(0.6)])} /> : null}

@@ -1,0 +1,144 @@
+{
+  "id": "take-11",
+  "title": "Last Retake",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
+  },
+  "timing": {
+    "leadInSec": 0.15,
+    "tailSec": 0.25,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "hook": true,
+      "headline": "One retake *left*.",
+      "slate": "TAKE 02",
+      "question": "Tell us about a time you led a team.",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "Last retake. Go.",
+      "voiceInstructions": "Quick and punchy, straight in, no warm-up.",
+      "slateNote": "last retake",
+      "startSec": 0.0,
+      "durationSec": 2.4,
+      "speechStartSec": 0.15,
+      "speechSec": 1.806
+    },
+    {
+      "id": "s2-worse",
+      "type": "stage",
+      "headline": "Take *two*.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.5,
+        "tensionTo": 1,
+        "pose": "talk",
+        "talking": "speech",
+        "sweat": true,
+        "ice": "form"
+      },
+      "rec": true,
+      "slate": "TAKE 02",
+      "slateNote": "last retake",
+      "timer": {
+        "kind": "answer",
+        "from": 3,
+        "to": 19,
+        "limit": 60
+      },
+      "holdSec": 0.6,
+      "narration": "Dream job on the line. Take one was fine. Take two? Worse.",
+      "voiceInstructions": "Tense and building, then a flat, defeated beat on 'Worse.'",
+      "startSec": 2.4,
+      "durationSec": 5.286,
+      "speechStartSec": 2.55,
+      "speechSec": 4.286
+    },
+    {
+      "id": "s3-practice",
+      "type": "practice",
+      "headline": "Retake it *here*.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04"
+      ],
+      "poses": [
+        "talk",
+        "think",
+        "thumbs"
+      ],
+      "checklist": [
+        "Delivery",
+        "Structure"
+      ],
+      "window": "night",
+      "narration": "Rewind. Rehearse it first, with Own Your Take. Do your retakes there.",
+      "voiceInstructions": "Snappy and encouraging, like flipping a switch on 'Rewind.'",
+      "startSec": 7.686,
+      "durationSec": 5.639,
+      "speechStartSec": 7.836,
+      "speechSec": 5.239
+    },
+    {
+      "id": "s4-real",
+      "type": "stage",
+      "headline": "The *real* one.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "narration": "So when it's real? First take. No panic.",
+      "voiceInstructions": "Relaxed and confident, easy on 'No panic.'",
+      "startSec": 13.325,
+      "durationSec": 3.876,
+      "speechStartSec": 13.475,
+      "speechSec": 3.476
+    },
+    {
+      "id": "s5-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 17.201,
+      "durationSec": 6.96,
+      "speechStartSec": 17.351,
+      "speechSec": 5.56
+    }
+  ],
+  "thumbnail": {
+    "scene": "s1-question",
+    "at": 0.6
+  },
+  "social": {
+    "caption": "\"Tell us about a time you led a team.\"\n\nYour first take was fine. The retake had to be better, and somehow it was worse. Do your retakes in practice, so the real one is your first take, no panic.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "alt": "Cartoon stick figure gets more tense on a last retake until they freeze in ice, then practises and records a calm first take."
+  },
+  "durationSec": 24.161
+}

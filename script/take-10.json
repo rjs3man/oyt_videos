@@ -1,0 +1,133 @@
+{
+  "id": "take-10",
+  "title": "The Resume Speedrun",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3
+  },
+  "timing": {
+    "leadInSec": 0.15,
+    "tailSec": 0.25,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "hook": true,
+      "headline": "Forty-five *seconds*.",
+      "slate": "TAKE 01",
+      "question": "Walk me through your resume.",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "Walk me through your resume. Forty-five seconds.",
+      "voiceInstructions": "Quick and punchy, straight in, no warm-up."
+    },
+    {
+      "id": "s2-tour",
+      "type": "stage",
+      "headline": "The *scenic* route.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.45,
+        "tensionTo": 0.9,
+        "pose": "talk",
+        "talking": "speech",
+        "sweat": true
+      },
+      "rec": "stop",
+      "timer": {
+        "kind": "answer",
+        "from": 30,
+        "to": 45,
+        "limit": 45
+      },
+      "bubble": "ramble",
+      "bubbleLines": [
+        "Freshman year...",
+        "Then that club...",
+        "Then sophomore year..."
+      ],
+      "stamp": "CUT!",
+      "holdSec": 0.5,
+      "narration": "Freshman year. The club. Sophomore year... cut! Still sophomore year.",
+      "voiceInstructions": "Speeding up with each item, then sudden and punchy on 'cut!', then deadpan on 'Still sophomore year.'"
+    },
+    {
+      "id": "s3-practice",
+      "type": "practice",
+      "headline": "Trim the *tour*.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04"
+      ],
+      "poses": [
+        "talk",
+        "think",
+        "thumbs"
+      ],
+      "checklist": [
+        "Time use",
+        "Structure"
+      ],
+      "window": "night",
+      "narration": "Rewind. Rehearse it first, with Own Your Take. Watch it back. Keep three stops.",
+      "voiceInstructions": "Snappy and encouraging, like flipping a switch on 'Rewind.'",
+      "playbackRate": "1.5×"
+    },
+    {
+      "id": "s4-real",
+      "type": "stage",
+      "headline": "The *real* one.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "narration": "Now? Three stops. Thirty-eight seconds.",
+      "voiceInstructions": "Calm and quietly proud.",
+      "bubble": "bullets",
+      "timer": {
+        "kind": "answer",
+        "from": 20,
+        "to": 38,
+        "limit": 45
+      }
+    },
+    {
+      "id": "s5-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take."
+    }
+  ],
+  "thumbnail": {
+    "scene": "s1-question",
+    "at": 0.6
+  },
+  "social": {
+    "caption": "\"Walk me through your resume.\"\n\nForty-five seconds, and you're still in sophomore year when the clock runs out. Watch your answer back at 1.5x. Keep the three stops that matter.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "alt": "Cartoon stick figure narrates their resume year by year until the 45-second clock cuts them off, then practises and finishes three stops in 38 seconds."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "take-12",
+  "title": "The Vanishing Story",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
+  },
+  "timing": {
+    "leadInSec": 0.15,
+    "tailSec": 0.25,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "hook": true,
+      "headline": "A time you *failed*.",
+      "slate": "TAKE 01",
+      "question": "Tell us about a time you failed.",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "Failed? Oh, you've got a great one.",
+      "voiceInstructions": "Quick and punchy, straight in, no warm-up.",
+      "startSec": 0.0,
+      "durationSec": 3.008,
+      "speechStartSec": 0.15,
+      "speechSec": 2.608
+    },
+    {
+      "id": "s2-gone",
+      "type": "stage",
+      "headline": "Gone. *Poof*.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.4,
+        "tensionTo": 0.85,
+        "pose": "think"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 2,
+        "to": 12,
+        "limit": 60
+      },
+      "bubble": "tumbleweed",
+      "holdSec": 0.5,
+      "narration": "Dream job on the line. You had the perfect story. Now? Gone.",
+      "voiceInstructions": "Confident at first, then flat and deadpan on 'Gone.'",
+      "startSec": 3.008,
+      "durationSec": 5.017,
+      "speechStartSec": 3.158,
+      "speechSec": 4.117
+    },
+    {
+      "id": "s3-practice",
+      "type": "practice",
+      "headline": "Say it *out loud*.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04"
+      ],
+      "poses": [
+        "talk",
+        "think",
+        "thumbs"
+      ],
+      "checklist": [
+        "Specificity",
+        "Impact"
+      ],
+      "window": "night",
+      "narration": "Rewind. Rehearse it first, with Own Your Take. Tell your best stories out loud.",
+      "voiceInstructions": "Snappy and encouraging, like flipping a switch on 'Rewind.'",
+      "startSec": 8.026,
+      "durationSec": 4.998,
+      "speechStartSec": 8.176,
+      "speechSec": 4.598
+    },
+    {
+      "id": "s4-real",
+      "type": "stage",
+      "headline": "The *real* one.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech",
+        "poseTo": "thumbs",
+        "poseAt": -0.8
+      },
+      "rec": true,
+      "narration": "Now? It shows up. Right on cue.",
+      "voiceInstructions": "Bright and pleased, a little triumphant on 'Right on cue.'",
+      "bubble": "bullets",
+      "startSec": 13.024,
+      "durationSec": 2.999,
+      "speechStartSec": 13.174,
+      "speechSec": 2.599
+    },
+    {
+      "id": "s5-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 16.023,
+      "durationSec": 6.96,
+      "speechStartSec": 16.173,
+      "speechSec": 5.56
+    }
+  ],
+  "thumbnail": {
+    "scene": "s1-question",
+    "at": 0.6
+  },
+  "social": {
+    "caption": "\"Tell us about a time you failed.\"\n\nYou had the perfect story this morning. Then the red light came on and it was gone. Tell your best stories out loud until they come back on their own.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "alt": "Cartoon stick figure reaches for a story and gets a tumbleweed, then practises telling it out loud and gives a thumbs up when it comes back on cue."
+  },
+  "durationSec": 22.983
+}

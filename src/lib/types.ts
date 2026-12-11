@@ -16,6 +16,8 @@ export type Scene = {
   slateNote?: string;
   question?: string;
   prepSec?: number;
+  /** Question scene only: show the card face-up and the prep timer running from the first frame (a scroll-stopping hook). */
+  hook?: boolean;
   answerSec?: number;
   window?: "day" | "night";
   stamp?: string;
@@ -39,6 +41,10 @@ export type Scene = {
     tension?: number;
     tensionTo?: number;
     pose?: Pose;
+    /** Switch to this pose partway through the scene (stage only). */
+    poseTo?: Pose;
+    /** When poseTo starts: seconds into the scene; negative counts back from the scene's end. Default: speech end. */
+    poseAt?: number;
     /** true: talks the whole scene; "speech": only while the narrator speaks. */
     talking?: boolean | "speech";
     sweat?: boolean;

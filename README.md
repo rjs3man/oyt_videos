@@ -85,7 +85,7 @@ The arc that works: **the moment that goes wrong → rewind → practice montage
 | `type` | What it shows | Fields |
 |---|---|---|
 | `stage` | The webcam scene, built from parts. Use it for almost anything. | `headline`, `window` (`day`/`night`), `slate`, `slateNote`, `character`, `rec`, `timer`, `bubble`, `card`, `stamp`, `chip`, `badge`, `lens` |
-| `question` | The question card flips over and the prep ring counts down. | `headline`, `slate`, `question`, `prepSec`, `window` |
+| `question` | The question card flips over and the prep ring counts down. `"hook": true` shows the card and a running timer from the first frame (best opener). | `headline`, `slate`, `slateNote`, `question`, `prepSec`, `hook`, `window` |
 | `freeze` | REC on, a tumbleweed in the thought bubble, then they freeze in ice. | `headline`, `answerSec`, `window`, `holdSec` |
 | `wrap` | The timer runs out and the slate claps a stamp. | `headline`, `slate`, `stamp`, `window` |
 | `rewind` | The picture shakes, the timecode runs backwards and day turns to night. REWIND changes to PRACTICE. | `headline`, `chip`, `melt` (thaw the ice, default true) |
@@ -96,7 +96,7 @@ The arc that works: **the moment that goes wrong → rewind → practice montage
 
 `stage` parts:
 
-- `character`: `mood` (`tense`/`calm`), `tension` → `tensionTo` (0 calm … 1 tense, across the scene), `pose` (`rest`, `talk`, `wave`, `thumbs`, `think`, `flail`, `sneeze`), `talking` (`true`, or `"speech"` for only while the narrator talks), `sweat`, `ice` (`true`, `"form"`, `"melt"`).
+- `character`: `mood` (`tense`/`calm`), `tension` → `tensionTo` (0 calm … 1 tense, across the scene), `pose` (`rest`, `talk`, `wave`, `thumbs`, `think`, `flail`, `sneeze`), `talking` (`true`, or `"speech"` for only while the narrator talks), `sweat`, `ice` (`true`, `"form"`, `"melt"`), `poseTo` + `poseAt` (switch pose partway; `poseAt` in seconds, negative counts back from the scene's end, default the end of speech).
 - `rec`: `true`, `false`, or `"stop"` (it switches off near the end).
 - `timer`: `{ "kind": "answer", "from": 0, "to": 45, "limit": 60 }`, or `{ "kind": "prep", "from": 30, "to": 0 }`.
 - `bubble`: `tumbleweed` (blank mind), `question` (???), `crickets` (chirp. chirp.), `ramble` (a speech bubble that won't stop), `bullets` (three clear points).

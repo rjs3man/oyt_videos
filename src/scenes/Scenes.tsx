@@ -40,15 +40,19 @@ const Centered: React.FC<{ top: number; children: React.ReactNode }> = ({ top, c
 /** 1. The real interview: hidden question, prep timer. */
 const Question: React.FC<SceneProps> = ({ scene }) => {
   const { frame, fps, s, D, f } = useScene(scene);
-  const enter = ramp(frame, [0, f(0.35)]);
-  const cardIn = pop(frame, fps, 1.2);
-  const flip = ramp(frame, [f(1.8), f(2.3)], [0, 1], Easing.inOut(Easing.cubic));
-  const ringIn = pop(frame, fps, 2.5);
+  const hook = Boolean(scene.hook);
+  const enter = hook ? 1 : ramp(frame, [0, f(0.35)]);
+  // Hook mode: the card is face-up and readable on frame 1, the prep ring already counting down.
+  const cardIn = hook ? 1 : pop(frame, fps, 1.2);
+  const flip = hook ? 1 : ramp(frame, [f(1.8), f(2.3)], [0, 1], Easing.inOut(Easing.cubic));
+  const ringStart = hook ? 0 : 2.5;
+  const ringIn = hook ? 1 : pop(frame, fps, 2.5);
   const prep = scene.prepSec ?? 30;
-  const remaining = prep * (1 - ramp(frame, [f(2.5), f(D)], [0, 1], (t) => t));
+  // Hook: counts down in real time from just under the limit; otherwise it races to zero over the scene.
+  const remaining = hook ? Math.max(0, prep - 1.5 - s) : prep * (1 - ramp(frame, [f(ringStart), f(D)], [0, 1], (t) => t));
   return (
     <AbsoluteFill>
-      <Headline text={scene.headline ?? ""} />
+      <Headline text={scene.headline ?? ""} at={hook ? -1 : undefined} />
       <WebcamFrame
         style={{ left: FRAME_LEFT, top: FRAME_TOP, opacity: enter, scale: String(0.94 + 0.06 * enter) }}
         daylight={scene.window === "night" ? 0 : 1}
@@ -58,10 +62,10 @@ const Question: React.FC<SceneProps> = ({ scene }) => {
         <QuestionCard flip={flip} text={scene.question ?? "Tell us about a time you solved a hard problem."} />
       </div>
       {ringIn > 0.01 ? <PrepRing remaining={remaining} total={prep} style={{ ...TIMER_POS, top: 500, scale: String(ringIn) }} /> : null}
-      <Slate text={scene.slate ?? "TAKE 01"} timecodeSec={s} clapAt={0.4} style={{ ...SLATE_POS, scale: String(0.82 * pop(frame, fps, 0)) }} />
-      <Sfx name="pop" at={1.2} volume={0.35} />
-      <Sfx name="flip" at={1.8} volume={0.4} />
-      <Sfx name="pop" at={2.5} volume={0.3} />
+      <Slate text={scene.slate ?? "TAKE 01"} note={scene.slateNote} timecodeSec={s} clapAt={hook ? 0.15 : 0.4} style={{ ...SLATE_POS, scale: String(0.82 * (hook ? 1 : pop(frame, fps, 0))) }} />
+      {hook ? null : <Sfx name="pop" at={1.2} volume={0.35} />}
+      {hook ? null : <Sfx name="flip" at={1.8} volume={0.4} />}
+      {hook ? null : <Sfx name="pop" at={2.5} volume={0.3} />}
     </AbsoluteFill>
   );
 };

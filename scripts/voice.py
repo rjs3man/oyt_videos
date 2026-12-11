@@ -48,8 +48,23 @@ def spoken(text: str) -> str:
     return re.sub(r"\s*\[[a-z ]+\]\s*", " ", text).strip()
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(m) -> str:
+    """Whisper writes numbers as digits ("12", "45"); spell 0-99 out so they match the script."""
+    n = int(m.group(0))
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    return m.group(0)
+
+
 def words(text: str) -> list[str]:
     import re
+    text = re.sub(r"\b\d{1,2}\b", number_words, text)
     text = re.sub(r"\bah,? ?choo\b", "achoo", spoken(text).lower())
     text = re.sub(r"own ?your ?take ?(\.|dot) ?com", "own your take dot com", text)
     text = re.sub(r"\bownyourtake\b", "own your take", text)

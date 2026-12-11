@@ -68,10 +68,10 @@ export const ThoughtBubble: React.FC<{ show: number; roll: number }> = ({ show, 
 };
 
 /** Big headline in Mona Sans, wide and heavy. Words wrapped in *stars* get a teal scribble underline. */
-export const Headline: React.FC<{ text: string; at?: number; top?: number; size?: number }> = ({ text, at = 0.08, top = 236, size = 86 }) => {
+export const Headline: React.FC<{ text: string; at?: number; top?: number; size?: number }> = ({ text, at = 0.08, top = 236, size = 86 }) /* at < 0: fully shown from frame 0 */ => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = ramp(frame, [Math.round(at * fps), Math.round((at + 0.4) * fps)]);
+  const p = at < 0 ? 1 : ramp(frame, [Math.round(at * fps), Math.round((at + 0.4) * fps)]);
   // Keep hyphenated words together ("mid-sentence") with an invisible word joiner.
   const parts = text.replace(/(\w)-(\w)/g, "$1-\u2060$2").split(/(\*[^*]+\*)/g).filter(Boolean);
   return (

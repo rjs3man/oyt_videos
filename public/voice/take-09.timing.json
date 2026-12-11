@@ -1,0 +1,140 @@
+{
+  "id": "take-09",
+  "title": "Why Us?",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
+  },
+  "timing": {
+    "leadInSec": 0.15,
+    "tailSec": 0.25,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "hook": true,
+      "headline": "*Why* us?",
+      "slate": "TAKE 01",
+      "question": "Why do you want to work here?",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "Why us?",
+      "voiceInstructions": "Quick and punchy, straight in, no warm-up.",
+      "startSec": 0.0,
+      "durationSec": 2.4,
+      "speechStartSec": 0.15,
+      "speechSec": 1.076
+    },
+    {
+      "id": "s2-copy",
+      "type": "stage",
+      "headline": "Twelve *applications*.",
+      "window": "day",
+      "character": {
+        "mood": "tense",
+        "tension": 0.55,
+        "tensionTo": 0.95,
+        "pose": "flail",
+        "sweat": true
+      },
+      "rec": true,
+      "cards": [
+        "Why us?",
+        "Why us?",
+        "Why us?"
+      ],
+      "stamp": "COPY. PASTE.",
+      "holdSec": 0.5,
+      "narration": "Twelve applications. Dream job on the line. Your answer? Fits all twelve.",
+      "voiceInstructions": "Building up, then dry and deadpan on 'Fits all twelve.'",
+      "startSec": 2.4,
+      "durationSec": 5.667,
+      "speechStartSec": 2.55,
+      "speechSec": 4.767
+    },
+    {
+      "id": "s3-practice",
+      "type": "practice",
+      "headline": "Make it *theirs*.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04"
+      ],
+      "poses": [
+        "talk",
+        "think",
+        "thumbs"
+      ],
+      "checklist": [
+        "Specificity",
+        "Relevance",
+        "Structure"
+      ],
+      "window": "night",
+      "narration": "Rewind. Rehearse it first, with Own Your Take. Find one reason that's only theirs.",
+      "voiceInstructions": "Snappy and encouraging, like flipping a switch on 'Rewind.'",
+      "startSec": 8.067,
+      "durationSec": 5.807,
+      "speechStartSec": 8.217,
+      "speechSec": 5.407
+    },
+    {
+      "id": "s4-real",
+      "type": "stage",
+      "headline": "The *real* one.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "narration": "Now it sounds like you mean it.",
+      "voiceInstructions": "Warm and sincere, with a small smile.",
+      "startSec": 13.874,
+      "durationSec": 2.4,
+      "speechStartSec": 14.024,
+      "speechSec": 1.316
+    },
+    {
+      "id": "s5-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 16.274,
+      "durationSec": 6.96,
+      "speechStartSec": 16.424,
+      "speechSec": 5.56
+    }
+  ],
+  "thumbnail": {
+    "scene": "s1-question",
+    "at": 0.6
+  },
+  "social": {
+    "caption": "\"Why do you want to work here?\"\n\nTwelve applications this week, and one answer that could be about any of them. Find the one reason that only fits this place. Say it out loud. Tighten it.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "alt": "Cartoon stick figure flails as the same question card flips again and again and gets stamped COPY. PASTE., then practises a specific answer and delivers it calmly."
+  },
+  "durationSec": 23.234
+}

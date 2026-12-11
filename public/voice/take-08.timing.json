@@ -1,0 +1,145 @@
+{
+  "id": "take-08",
+  "title": "The Weakness",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "voicebox",
+    "model": "qwen-custom-voice-1.7B",
+    "pick": "qwen_custom_voice:Aiden",
+    "instructions": "Casual, warm and upbeat, like telling a friend a funny story. Quick, natural pacing with real pauses at the punctuation.",
+    "maxTries": 3,
+    "used": "qwen_custom_voice:Aiden"
+  },
+  "timing": {
+    "leadInSec": 0.15,
+    "tailSec": 0.25,
+    "minSceneSec": 2.4
+  },
+  "scenes": [
+    {
+      "id": "s1-question",
+      "type": "question",
+      "hook": true,
+      "headline": "The *weakness* question.",
+      "slate": "TAKE 01",
+      "question": "What's your greatest weakness?",
+      "prepSec": 30,
+      "window": "day",
+      "narration": "Greatest weakness? Easy.",
+      "voiceInstructions": "Quick and punchy, straight in, no warm-up.",
+      "startSec": 0.0,
+      "durationSec": 2.687,
+      "speechStartSec": 0.15,
+      "speechSec": 2.287
+    },
+    {
+      "id": "s2-classic",
+      "type": "stage",
+      "headline": "The *classic*.",
+      "window": "day",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "timer": {
+        "kind": "answer",
+        "from": 2,
+        "to": 14,
+        "limit": 60
+      },
+      "bubble": "ramble",
+      "bubbleLines": [
+        "I'm a perfectionist.",
+        "I work too hard.",
+        "I care too much."
+      ],
+      "stamp": "HEARD IT.",
+      "holdSec": 0.4,
+      "narration": "I'm a perfectionist. I care... too much. Dream job on the line. Everyone says that.",
+      "voiceInstructions": "Smug and confident on the first two lines, then flat and deadpan on 'Everyone says that.'",
+      "startSec": 2.687,
+      "durationSec": 6.608,
+      "speechStartSec": 2.837,
+      "speechSec": 5.808
+    },
+    {
+      "id": "s3-practice",
+      "type": "practice",
+      "headline": "Practice *first*.",
+      "takes": [
+        "TAKE 02",
+        "TAKE 03",
+        "TAKE 04"
+      ],
+      "poses": [
+        "talk",
+        "think",
+        "thumbs"
+      ],
+      "checklist": [
+        "Specificity",
+        "Relevance"
+      ],
+      "window": "night",
+      "narration": "Rewind. Rehearse it first, with Own Your Take. Pick a real one.",
+      "voiceInstructions": "Snappy and encouraging, like flipping a switch on 'Rewind.'",
+      "startSec": 9.295,
+      "durationSec": 4.598,
+      "speechStartSec": 9.445,
+      "speechSec": 4.198
+    },
+    {
+      "id": "s4-real",
+      "type": "stage",
+      "headline": "The *real* one.",
+      "window": "day",
+      "slate": "TAKE 01",
+      "slateNote": "the real one",
+      "character": {
+        "mood": "calm",
+        "pose": "talk",
+        "talking": "speech"
+      },
+      "rec": true,
+      "narration": "One real weakness. One real fix.",
+      "voiceInstructions": "Calm, sure and brisk, a little satisfied on 'One real fix.'",
+      "bubble": "bullets",
+      "startSec": 13.893,
+      "durationSec": 3.159,
+      "speechStartSec": 14.043,
+      "speechSec": 2.759
+    },
+    {
+      "id": "s5-end",
+      "type": "end",
+      "logo": "Own Your Take",
+      "button": "Try a free take",
+      "url": "ownyourtake.com",
+      "note": "Free to start.",
+      "holdSec": 1.0,
+      "narration": "Your dream job deserves your best take. Try a free take at Own Your Take dot com.",
+      "voiceInstructions": "Warm, confident and inspiring on the first sentence, then a friendly, smiling call to action.",
+      "tagline": "Your *dream job* deserves your best take.",
+      "startSec": 17.053,
+      "durationSec": 6.96,
+      "speechStartSec": 17.203,
+      "speechSec": 5.56
+    }
+  ],
+  "thumbnail": {
+    "scene": "s1-question",
+    "at": 0.6
+  },
+  "social": {
+    "caption": "\"What's your greatest weakness?\"\n\nIf your answer is \"I'm a perfectionist,\" the person watching has heard it all week. Pick a real one. Say what you're doing about it. Practice it out loud until it sounds like you.\n\nYour dream job deserves your best take. Try a free take at ownyourtake.com (link in bio).",
+    "hashtags": "#interviewprep #videointerview #onewayinterview #jobsearch #internship #careertips #college #recruiting #publicspeaking",
+    "alt": "Cartoon stick figure gives the classic perfectionist answer and gets stamped HEARD IT, then practises and gives one real weakness and one real fix."
+  },
+  "durationSec": 24.013
+}

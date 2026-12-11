@@ -1,0 +1,362 @@
+[
+  {
+    "text": "Greatest",
+    "startMs": 630,
+    "endMs": 830,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " weakness?",
+    "startMs": 1070,
+    "endMs": 2090,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Easy.",
+    "startMs": 2150,
+    "endMs": 2587,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "I'm",
+    "startMs": 2870,
+    "endMs": 3090,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 3050,
+    "endMs": 3250,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " perfectionist.",
+    "startMs": 3510,
+    "endMs": 4470,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "I",
+    "startMs": 4410,
+    "endMs": 4610,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " care...",
+    "startMs": 4730,
+    "endMs": 4930,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "too",
+    "startMs": 5210,
+    "endMs": 5410,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " much.",
+    "startMs": 5670,
+    "endMs": 6410,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Dream",
+    "startMs": 6430,
+    "endMs": 6630,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " job",
+    "startMs": 6630,
+    "endMs": 6830,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " on",
+    "startMs": 6770,
+    "endMs": 6970,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " the",
+    "startMs": 6930,
+    "endMs": 7130,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " line.",
+    "startMs": 7170,
+    "endMs": 7810,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Everyone",
+    "startMs": 7870,
+    "endMs": 8070,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " says",
+    "startMs": 8230,
+    "endMs": 8430,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " that.",
+    "startMs": 8585,
+    "endMs": 8795,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Rewind.",
+    "startMs": 9650,
+    "endMs": 10530,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Rehearse",
+    "startMs": 10430,
+    "endMs": 10750,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " it",
+    "startMs": 10750,
+    "endMs": 10950,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " first,",
+    "startMs": 11070,
+    "endMs": 11270,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "with",
+    "startMs": 11530,
+    "endMs": 11730,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " Own",
+    "startMs": 11830,
+    "endMs": 12030,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " Your",
+    "startMs": 11990,
+    "endMs": 12190,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " Take.",
+    "startMs": 12290,
+    "endMs": 12930,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Pick",
+    "startMs": 12850,
+    "endMs": 13050,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 13030,
+    "endMs": 13230,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " real",
+    "startMs": 13150,
+    "endMs": 13350,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " one.",
+    "startMs": 13450,
+    "endMs": 13793,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "One",
+    "startMs": 14250,
+    "endMs": 14450,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " real",
+    "startMs": 14470,
+    "endMs": 14670,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " weakness.",
+    "startMs": 14890,
+    "endMs": 15730,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "One",
+    "startMs": 15730,
+    "endMs": 15930,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " real",
+    "startMs": 16090,
+    "endMs": 16290,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " fix.",
+    "startMs": 16510,
+    "endMs": 16952,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Your",
+    "startMs": 17310,
+    "endMs": 17510,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " dream",
+    "startMs": 17630,
+    "endMs": 17830,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " job",
+    "startMs": 17950,
+    "endMs": 18150,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "deserves",
+    "startMs": 18410,
+    "endMs": 18610,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " your",
+    "startMs": 18730,
+    "endMs": 18930,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " best",
+    "startMs": 19090,
+    "endMs": 19290,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " take.",
+    "startMs": 19490,
+    "endMs": 20250,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Try",
+    "startMs": 20190,
+    "endMs": 20390,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " a",
+    "startMs": 20470,
+    "endMs": 20670,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " free",
+    "startMs": 20610,
+    "endMs": 20810,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " take",
+    "startMs": 20950,
+    "endMs": 21150,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "at",
+    "startMs": 21230,
+    "endMs": 21430,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": " ownyourtake.com.",
+    "startMs": 21430,
+    "endMs": 22550,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]

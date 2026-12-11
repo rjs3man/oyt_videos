@@ -52,7 +52,7 @@ const Ramble: React.FC<{ p: number; lines?: string[] }> = ({ p, lines: custom })
             y={y + 52 + i * lineH - scroll}
             fontFamily={BODY_FONT}
             fontWeight={800}
-            fontSize={29}
+            fontSize={Math.min(29, (w - 44) / (t.length * 0.56))} // long custom lines shrink to fit the bubble
             fill={i >= n - 1 ? C.teal : C.ink}
             opacity={i === n ? slide : 1}
           >
